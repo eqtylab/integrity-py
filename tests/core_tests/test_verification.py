@@ -6,6 +6,12 @@ from pathlib import Path
 from eqty_sdk import verify_statement, verify_vc, verify_vc_detailed
 
 MANIFEST_PATH = Path(__file__).parents[2] / "src/indexer/testdata/simple.json"
+# A credential registration from before ssi 0.16: its credential has
+# `issuanceDate`, and the statement was hashed under the W3C contexts that
+# credential was signed against.
+LEGACY_REGISTRATION_PATH = (
+    Path(__file__).parents[1] / "fixtures/legacy-credential-registration.json"
+)
 
 # A known-good credential over a did:key issuer. Its `issuanceDate` routes it
 # through the pre-ssi-0.16 verifier, so this also covers the legacy path.
@@ -101,6 +107,12 @@ class VerifyStatementTests(unittest.TestCase):
         for statement in self.statements:
             with self.subTest(id=statement["@id"]):
                 self.assertTrue(verify_statement(json.dumps(statement)))
+
+    def test_legacy_credential_registration(self):
+        registration = json.loads(LEGACY_REGISTRATION_PATH.read_text())
+        self.assertTrue(verify_statement(json.dumps(registration)))
+        registration["credential"]["issuanceDate"] = "2025-10-03T20:12:41Z"
+        self.assertFalse(verify_statement(json.dumps(registration)))
 
     def test_tampered_statement(self):
         tampered = {**self.statement, "timestamp": "2026-07-13T00:00:00Z"}
@@ -239,8 +251,9 @@ class VerifyVcAtTests(unittest.TestCase):
         tampered = {**DATED_VC, "id": "urn:uuid:00000000-0000-4000-8000-000000000000"}
         self.assertFalse(verify_vc(json.dumps(tampered), at=DATED_INSIDE))
 
-    def test_legacy_credentials_are_verified_as_without_at(self):
-        self.assertTrue(verify_vc(json.dumps(VALID_VC), at="2000-01-01T00:00:00Z"))
+    def test_legacy_credentials_are_judged_at_at(self):
+        self.assertFalse(verify_vc(json.dumps(VALID_VC), at="2000-01-01T00:00:00Z"))
+        self.assertTrue(verify_vc(json.dumps(VALID_VC), at="2026-06-01T00:00:00Z"))
 
     def test_at_must_be_rfc3339(self):
         with self.assertRaises(ValueError):
@@ -325,9 +338,12 @@ class VerifyVcDetailedTests(unittest.TestCase):
         # Checked at `at`, whether accepted or rejected.
         self.assertTrue(at_applied(DATED_VC, at=DATED_INSIDE))
         self.assertTrue(at_applied(DATED_VC))
-        # A credential with `issuanceDate` is judged now: valid, but not at `at`.
+        # A credential with `issuanceDate` is judged at `at` too.
         legacy = verify_vc_detailed(json.dumps(VALID_VC), at="2000-01-01T00:00:00Z")
-        self.assertEqual((legacy["valid"], legacy["at_applied"]), (True, False))
+        self.assertEqual(
+            (legacy["valid"], legacy["reason"], legacy["at_applied"]),
+            (False, "not_yet_valid", True),
+        )
         self.assertTrue(at_applied(VALID_VC))
         # Never checked: the dates were not judged at all.
         garbled = json.loads(json.dumps(DATED_VC))

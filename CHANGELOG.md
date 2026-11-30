@@ -25,8 +25,21 @@ changes since the preceding stable tag.
   and differ from the default `from_object` CID for the same value.
   ([#82](https://github.com/eqtylab/integrity-py/pull/82))
 
+### Changed
+
+- `integrity` from `v0.0.19` to the release with
+  [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70). Pinned to that PR's
+  commit until it's released.
+- `verify_vc` and `verify_vc_detailed` judge a credential with `issuanceDate` at `at`
+  too, as any other: `at_applied` is no longer `False` for them.
+- **Breaking:** `verify_vc_detailed` no longer reports `legacy_rejected`. A credential with
+  `issuanceDate` that does not verify gets the specific reason, such as
+  `invalid_signature`.
+
 ### Fixed
 
+- `verify_statement` returns `True` for a credential registration whose credential
+  has `issuanceDate`. Before, every such registration returned `False`.
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing
   key instead of building one before every credential, so writing a manifest
   through a notary is faster: a request with 14 credentials dropped from 919 ms
