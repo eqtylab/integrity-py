@@ -199,6 +199,7 @@ class RustStubParser:
                     "properties": {},
                     "methods": [],
                     "classattrs": {},
+                    "classattr_docs": {},
                 },
             )
             class_info["name"] = py_name
@@ -208,9 +209,10 @@ class RustStubParser:
             block, _, _ = self._extract_block(content, match.end())
             if block:
                 if match.group("kind") == "enum":
-                    variants = self._parse_enum_variants(block)
-                    for variant in variants:
+                    for variant, variant_doc in self._parse_enum_variants(block):
                         class_info["classattrs"].setdefault(variant, py_name)
+                        if variant_doc:
+                            class_info["classattr_docs"][variant] = variant_doc
                 else:
                     properties = self._parse_struct_getters(block)
                     for prop_name, prop_type, prop_doc in properties:
@@ -254,15 +256,21 @@ class RustStubParser:
         return properties
 
     @staticmethod
-    def _parse_enum_variants(block: str) -> List[str]:
+    def _parse_enum_variants(block: str) -> List[Tuple[str, str]]:
+        """Each variant's name and the `///` comment above it."""
         variants = []
+        doc_lines: List[str] = []
         for line in block.splitlines():
             stripped = line.strip()
-            if not stripped or stripped.startswith("///") or stripped.startswith("#"):
+            if stripped.startswith("///"):
+                doc_lines.append(stripped[3:].strip())
+                continue
+            if not stripped or stripped.startswith("#"):
                 continue
             match = re.match(r"(\w+)\s*(?:=|,)", stripped)
             if match:
-                variants.append(match.group(1))
+                variants.append((match.group(1), " ".join(doc_lines)))
+            doc_lines = []
         return variants
 
     def _extract_pymethods(self, content: str):
@@ -473,8 +481,17 @@ class RustStubParser:
         # them. Blank lines separate attributes, but a blank line once the doc
         # block has started means the block ended, so stop rather than pulling in
         # an unrelated comment further up.
+        # An attribute over several lines, such as `#[pyo3(\n signature = ...,\n)]`, is
+        # skipped from its `)]` up to its `#[`.
+        in_attribute = False
         for line in reversed(lines_before):
             line = line.strip()
+            if in_attribute:
+                in_attribute = not line.startswith("#[")
+                continue
+            if line.endswith(")]") and not line.startswith("#"):
+                in_attribute = True
+                continue
             if line.startswith("///"):
                 doc_lines.insert(0, line[3:].strip())
             elif line.startswith("//"):
@@ -965,6 +982,9 @@ class StubGenerator:
             if class_info["classattrs"]:
                 for name, attr_type in class_info["classattrs"].items():
                     lines.append(f"    {name}: {attr_type}")
+                    attr_doc = class_info.get("classattr_docs", {}).get(name)
+                    if attr_doc:
+                        lines.append(f'    """{attr_doc}"""')
                 lines.append("")
 
             if class_info["properties"]:

@@ -5,6 +5,7 @@ use crate::{
     config::create_vc_for_statement, resolve_skip_proof, resolve_timestamp, with_cfg, Context, CID,
 };
 
+/// Registers a data statement for the CIDs in `data`.
 #[pyfunction]
 #[pyo3(signature = (data, *, _skip_proof=None, context=None))]
 pub fn add_data_statement(

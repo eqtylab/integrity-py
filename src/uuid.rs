@@ -51,6 +51,7 @@ impl UUID {
         Ok(chars[idx as usize].to_string())
     }
 
+    /// Whether the UUID string, `urn:uuid:` included, starts with `prefix`.
     fn startswith(&self, prefix: &str) -> bool {
         self.uuid.starts_with(prefix)
     }

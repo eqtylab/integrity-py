@@ -78,7 +78,10 @@ class CID:
     def __repr__(self) -> str: ...
     def __len__(self) -> int: ...
     def __getitem__(self, index: Any) -> str: ...
-    def startswith(self, prefix: str) -> bool: ...
+    def startswith(self, prefix: str) -> bool:
+        """Whether the CID string, `urn:cid:` included, starts with `prefix`."""
+        ...
+
     def __eq__(self, other: Any) -> bool: ...
 
 class Config:
@@ -179,11 +182,19 @@ class DID:
         """DID string used for registration."""
         ...
 
-    def __init__(self, did: str, **kwargs: Any) -> None: ...
+    def __init__(self, did: str, **kwargs: Any) -> None:
+        """Registers `did` in the default context with a DID statement, and a metadata statement holding the keyword arguments as JSON."""
+        ...
+
     @staticmethod
-    def from_signer(signer: Signer, **kwargs: Any) -> DID: ...
+    def from_signer(signer: Signer, **kwargs: Any) -> DID:
+        """Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved."""
+        ...
+
     @staticmethod
-    def from_did_string(did: str, **kwargs: Any) -> DID: ...
+    def from_did_string(did: str, **kwargs: Any) -> DID:
+        """The same as the constructor."""
+        ...
 
 class Entity:
     """Represents an unhashed entity with a UUID identifier.  Entities are used to represent objects that don't have a content-based identifier (CID) but need a unique identifier for tracking purposes."""
@@ -208,15 +219,21 @@ class Entity:
 
 class PyAssociationType:
     Certifies: PyAssociationType
+    """Indicates the subject certifies the association target."""
     Includes: PyAssociationType
+    """Indicates the subject includes the association target."""
     IsInstanceOf: PyAssociationType
+    """Indicates the subject is an instance of the association target."""
 
 class SIGNER_ALGORITHMS:
     """Supported signer algorithm identifiers."""
 
     ED25519: SIGNER_ALGORITHMS
+    """Ed25519 signature algorithm."""
     SECP256K1: SIGNER_ALGORITHMS
+    """Secp256k1 signature algorithm."""
     SECP256R1: SIGNER_ALGORITHMS
+    """Secp256r1 (P-256) signature algorithm."""
 
 class Service:
     """Service for connecting to the Integrity Service API."""
@@ -242,13 +259,19 @@ class Signer:
         """Returns the DID key of the signer.  # Returns * `&str` - The signer's DID key string"""
         ...
 
-    def __init__(self, name: str, did_key: str) -> None: ...
+    def __init__(self, name: str, did_key: str) -> None:
+        """Makes a signer handle from a name and DID key, without creating or loading a key. To create or load a signer, use `Signer.new`, `Signer.load` or `Signer.load_or_create`."""
+        ...
+
     @staticmethod
     def new(
         algorithm: Optional[SIGNER_ALGORITHMS] = None,
         name: Optional[str] = None,
         _load_if_exists: Optional[bool] = None,
-    ) -> Signer: ...
+    ) -> Signer:
+        """Creates a new local signer and persists it to disk.  Use this when you want the SDK to generate a fresh signing key for the current workflow. The returned signer can be passed to `set_active_signer(...)` so higher-level SDK operations emit signed statements and attestations automatically.  If `name` is provided, the signer is stored under that name; creating a second signer under a name that already exists raises `ValueError`. To reuse a persisted signer instead, use `Signer.load_or_create(...)`. If no algorithm is provided, Ed25519 is used."""
+        ...
+
     @staticmethod
     def load(name: str) -> Signer:
         """Loads a signer that was previously persisted under `name`.  Raises `LookupError` if no such signer exists. Use `Signer.load_or_create(...)` to create one when it is missing.  This works for any persisted signer regardless of how it was created, including `auth_service` and `vcomp_notary` signers."""
@@ -281,7 +304,9 @@ class Signer:
         private_key: str,
         name: Optional[str] = None,
         _load_if_exists: Optional[bool] = None,
-    ) -> Signer: ...
+    ) -> Signer:
+        """Imports a signer from a base64-encoded private key and persists it.  Use this when you already have key material that should be reused by the SDK instead of generating a fresh signer with `Signer.new(...)`. The `algorithm` must match the provided private key bytes.  If `name` is provided, the signer is stored under that name. When `_load_if_exists=True`, an existing signer with the same name is loaded instead of importing the provided private key."""
+        ...
 
 class UUID:
     """A simple wrapper around a UUID string.  Provides a typed wrapper for UUID strings with property access and string conversion."""
@@ -298,7 +323,10 @@ class UUID:
     def __repr__(self) -> str: ...
     def __len__(self) -> int: ...
     def __getitem__(self, index: Any) -> str: ...
-    def startswith(self, prefix: str) -> bool: ...
+    def startswith(self, prefix: str) -> bool:
+        """Whether the UUID string, `urn:uuid:` included, starts with `prefix`."""
+        ...
+
     def __eq__(self, other: Any) -> bool: ...
 
 _CID = CID
@@ -365,7 +393,10 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers an association statement: `subject` relates to each CID in `association` in the way `association_type` names."""
+        ...
+
     @staticmethod
     def add_computation_statement(
         inputs: List[_CID],
@@ -376,19 +407,31 @@ class statements:
         executed_on: Optional[str] = None,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a computation statement that links the `inputs` CIDs to the `outputs` CIDs, with `computation` as the CID of the code that ran, if given. `operated_by` defaults to the active signer's DID. With a notary signer, `operated_by` and `executed_on` default to the notary's."""
+        ...
+
     @staticmethod
     def add_data_statement(
         data: List[_CID], *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a data statement for the CIDs in `data`."""
+        ...
+
     @staticmethod
     def add_did_statement(
         did: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a DID statement for `did`."""
+        ...
+
     @staticmethod
     def add_entity_statement(
         entity: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers an entity statement for `entity`."""
+        ...
+
     @staticmethod
     def add_governance_statement(
         subject: str,
@@ -396,7 +439,10 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a governance statement that links `subject` to `document`, the CID of a governance document such as a finalized `Declaration`."""
+        ...
+
     @staticmethod
     def add_metadata_statement(
         subject: str,
@@ -404,11 +450,17 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a metadata statement that attaches `metadata`, a JSON string, to `subject`, and saves the JSON to the blob store. Fails if `metadata` is not valid JSON."""
+        ...
+
     @staticmethod
     def add_vc_statement(
         subject: str, *, timestamp: Optional[str] = None, context: Optional[_Context] = None
-    ) -> _CID: ...
+    ) -> _CID:
+        """Issues a verifiable credential for `subject` with the active signer, and registers it as a credential statement. Returns that statement's CID only, with no separate proof."""
+        ...
+
     @staticmethod
     def add_storage_statement(
         data: str,
@@ -429,7 +481,9 @@ class statements:
     @staticmethod
     def add_model_signing_statement(
         collection_cid: str, model_signing_name: str, *, context: Optional[_Context] = None
-    ) -> _CID: ...
+    ) -> _CID:
+        """Signs the model files in the collection `collection_cid` with the active signer, as an in-toto statement in a Sigstore bundle, and registers the bundle as a statement. `model_signing_name` names the model in the in-toto statement. Returns that statement's CID only, with no separate proof."""
+        ...
 
 # Stream module
 class stream:

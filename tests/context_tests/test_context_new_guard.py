@@ -15,10 +15,10 @@ class TestContextNewGuard(unittest.TestCase):
         self.assertEqual(ctx.name, "root")
 
     def test_context_new_raises_on_instance(self):
-        gov_ctx = Context.from_uuid(uuid.UUID("00000000-0000-0000-0000-000000000001"))
+        guardian_ctx = Context.from_uuid(uuid.UUID("00000000-0000-0000-0000-000000000001"))
 
         with self.assertRaises(TypeError):
-            gov_ctx.new("child")
+            guardian_ctx.new("child")
 
 
 if __name__ == "__main__":

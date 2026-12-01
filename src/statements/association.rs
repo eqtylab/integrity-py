@@ -29,6 +29,8 @@ impl From<PyAssociationType> for AssociationType {
     }
 }
 
+/// Registers an association statement: `subject` relates to each CID in `association` in the
+/// way `association_type` names.
 #[pyfunction]
 #[pyo3(signature = (subject, association, association_type, *, _skip_proof=None, context=None))]
 pub fn add_association_statement(

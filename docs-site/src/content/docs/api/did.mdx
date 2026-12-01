@@ -10,11 +10,22 @@ In `eqty_sdk`, DIDs matter because signed statements, signer identities, and rel
 Most users do not need to construct DIDs manually very often, but it is useful to understand that they are the identity layer behind signers and signed provenance records.
 
 {/* generated api eqty_sdk._rust.DID */}
+```python
+DID(did: str, **kwargs: Any)
+```
+
 DID object
+
+**Functions:**
+
+- [**from_signer**](#eqty_sdk_rustdidfrom_signer) – Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved.
+- [**from_did_string**](#eqty_sdk_rustdidfrom_did_string) – The same as the constructor.
 
 **Attributes:**
 
 - [**did**](#eqty_sdk_rustdiddid) (`str`) – DID string used for registration.
+
+Registers `did` in the default context with a DID statement, and a metadata statement holding the keyword arguments as JSON.
 
 ## `eqty_sdk._rust.DID.did`
 
@@ -23,4 +34,20 @@ did: str
 ```
 
 DID string used for registration.
+
+## `eqty_sdk._rust.DID.from_signer`
+
+```python
+from_signer(signer: Signer, **kwargs: Any) -> DID
+```
+
+Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved.
+
+## `eqty_sdk._rust.DID.from_did_string`
+
+```python
+from_did_string(did: str, **kwargs: Any) -> DID
+```
+
+The same as the constructor.
 {/* end generated */}

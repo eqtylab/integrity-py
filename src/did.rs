@@ -23,12 +23,17 @@ pub struct DID {
 
 #[pymethods]
 impl DID {
+    /// Registers `did` in the default context with a DID statement, and a metadata statement
+    /// holding the keyword arguments as JSON.
     #[new]
     #[pyo3(signature = (did, **kwargs))]
     fn new(py: Python, did: String, kwargs: Option<&Bound<'_, PyDict>>) -> PyResult<Self> {
         build_did(py, did, None, kwargs)
     }
 
+    /// Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary
+    /// signer, registers the notary's own credentials in place of the DID statement. Raises
+    /// `ValueError` if no signer of that name is saved.
     #[staticmethod]
     #[pyo3(signature = (signer, **kwargs))]
     fn from_signer(
@@ -40,6 +45,7 @@ impl DID {
         build_did(py, did, Some(signer), kwargs)
     }
 
+    /// The same as the constructor.
     #[staticmethod]
     #[pyo3(signature = (did, **kwargs))]
     fn from_did_string(

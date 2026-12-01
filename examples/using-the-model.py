@@ -6,7 +6,7 @@ from eqty_sdk import CID, Computation, Context, Dataset, Model, Signer, init, se
 # UUID from `creating-the-model.py` actual UUID will vary
 model_context_uuid = UUID("fea03473-4614-464f-a2de-3cbfdef603bb")
 
-# Recreate the same default subcontext under the Governance Studio project.
+# Recreate the same default subcontext under the Guardian project.
 model_ctx = Context.from_uuid(model_context_uuid)
 ctx = Context.with_parent(model_ctx).new("Using the Model")
 cfg = init(default_context=ctx)

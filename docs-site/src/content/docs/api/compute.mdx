@@ -9,155 +9,94 @@ This matters when exporting or viewing a manifest from a context: the compute no
 
 Most users will interact with compute through the `@compute` decorator, but the `Computation` object is useful when you want to construct or inspect computation metadata directly. Reach for it when you need more explicit control over the computation node itself, such as naming a computation, attaching metadata outside the decorator flow, or working with lineage structures in a more programmatic way.
 
-{/* generated api eqty_sdk.compute */}
-**Modules:**
+{/* generated api eqty_sdk.compute.decorator.compute */}
+## `eqty_sdk.compute.decorator.compute`
 
-- [**computation**](#eqty_sdkcomputecomputation) –
-- [**compute**](#eqty_sdkcomputecompute) –
+```python
+compute(metadata: Optional[Dict[str, Any]] = None, ctx: Optional[Context] = None, _store: Optional[bool] = None, **compute_kwargs: Any)
+```
+
+Records each call of the decorated function as a computation.
+
+A call registers the function's arguments as input assets and its return value as output
+assets, links them with a computation statement, and attaches `metadata` to that statement.
+The function's source code is registered as a code asset. The function must return a value.
+Async functions work too, and so do async generators, whose chunks are recorded as a stream.
+
+**Parameters:**
+
+- **metadata** (`Optional[Dict[str, Any]]`) – The computation's metadata, such as `name` and `description`. An
+  `output_type` of `"dataset"` or `"model"` registers the return value as that type
+  of asset; otherwise it is a custom asset.
+- **ctx** (`Optional[Context]`) – The context to record into, in place of the active one.
+- **\_store** (`Optional[bool]`) – Whether to save the hashed values to the blob store.
+- \*\***compute_kwargs** (`Any`) – Passed to `Compute`. `_skip_proof=True` skips the signed proofs.
+{/* end generated */}
+
+{/* generated api eqty_sdk.compute */}
+Recording computations: the `@compute` decorator, and `Computation` to build one by hand.
 
 **Classes:**
 
 - [**Compute**](#eqty_sdkcomputecompute) – A wrapper class to hold and execute a function.
-- [**Computation**](#eqty_sdkcomputecomputation) –
-
-## `eqty_sdk.compute.compute`
-
-**Classes:**
-
-- [**Compute**](#eqty_sdkcomputecomputecompute) – A wrapper class to hold and execute a function.
-
-### `eqty_sdk.compute.compute.Compute`
-
-```python
-Compute(func: Callable[..., Any], metadata: Optional[Dict[str, Any]] = None, _store: Optional[bool] = None, ctx: Optional[Context] = None, **kwargs)
-```
-
-A wrapper class to hold and execute a function.
-
-This class is used to wrap a function and execute it with the provided arguments.
-
-Args:
-func: The function to be wrapped.
-metadata: Additional metadata associated with the computation.
-
-## `eqty_sdk.compute.computation`
-
-**Classes:**
-
-- [**Computation**](#eqty_sdkcomputecomputationcomputation) –
-
-### `eqty_sdk.compute.computation.Computation`
-
-```python
-Computation()
-```
-
-**Functions:**
-
-- [**add_input_cid**](#eqty_sdkcomputecomputationcomputationadd_input_cid) – Adds the CID(s) to the computations input list.
-- [**add_input_path**](#eqty_sdkcomputecomputationcomputationadd_input_path) – Resolves the provide path(s) and adds the computed CID(s) to the computations input list.
-- [**add_input_object**](#eqty_sdkcomputecomputationcomputationadd_input_object) – Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations input list.
-- [**add_output_cid**](#eqty_sdkcomputecomputationcomputationadd_output_cid) – Adds the CID(s) to the computations output list.
-- [**add_output_path**](#eqty_sdkcomputecomputationcomputationadd_output_path) – Resolves the provide path(s) and adds the computed CID(s) to the computations output list.
-- [**add_output_object**](#eqty_sdkcomputecomputationcomputationadd_output_object) – Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations output list.
-- [**set_computation_cid**](#eqty_sdkcomputecomputationcomputationset_computation_cid) – Sets the computation CID with the provided cid.
-- [**set_computation_path**](#eqty_sdkcomputecomputationcomputationset_computation_path) – Resolves the path; cids the contents, then sets the computations CID.
-- [**set_computation_object**](#eqty_sdkcomputecomputationcomputationset_computation_object) – Serializes the obj, then calculates the CID for the serialized bytes and sets the computations cid.
-- [**finalize**](#eqty_sdkcomputecomputationcomputationfinalize) – Creates the computation statement, and adds a metadata statement for the computation statement.
-
-#### `eqty_sdk.compute.computation.Computation.add_input_cid`
-
-```python
-add_input_cid(cid: Union[List[CID], CID]) -> Computation
-```
-
-Adds the CID(s) to the computations input list.
-
-#### `eqty_sdk.compute.computation.Computation.add_input_path`
-
-```python
-add_input_path(path: Union[List[Path], List[str], Path, str]) -> Computation
-```
-
-Resolves the provide path(s) and adds the computed CID(s) to the computations input list.
-
-#### `eqty_sdk.compute.computation.Computation.add_input_object`
-
-```python
-add_input_object(obj: Union[List[Any], Any]) -> Computation
-```
-
-Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations input list.
-
-#### `eqty_sdk.compute.computation.Computation.add_output_cid`
-
-```python
-add_output_cid(cid: Union[List[CID], CID]) -> Computation
-```
-
-Adds the CID(s) to the computations output list.
-
-#### `eqty_sdk.compute.computation.Computation.add_output_path`
-
-```python
-add_output_path(path: Union[List[Path], List[str], Path, str]) -> Computation
-```
-
-Resolves the provide path(s) and adds the computed CID(s) to the computations output list.
-
-#### `eqty_sdk.compute.computation.Computation.add_output_object`
-
-```python
-add_output_object(obj: Union[List[Any], Any]) -> Computation
-```
-
-Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations output list.
-
-#### `eqty_sdk.compute.computation.Computation.set_computation_cid`
-
-```python
-set_computation_cid(cid: CID) -> Computation
-```
-
-Sets the computation CID with the provided cid.
-
-#### `eqty_sdk.compute.computation.Computation.set_computation_path`
-
-```python
-set_computation_path(path: Union[Path, str]) -> Computation
-```
-
-Resolves the path; cids the contents, then sets the computations CID.
-
-#### `eqty_sdk.compute.computation.Computation.set_computation_object`
-
-```python
-set_computation_object(obj: Any) -> Computation
-```
-
-Serializes the obj, then calculates the CID for the serialized bytes and sets the computations cid.
-
-#### `eqty_sdk.compute.computation.Computation.finalize`
-
-```python
-finalize() -> Computation
-```
-
-Creates the computation statement, and adds a metadata statement for the computation statement.
+- [**Computation**](#eqty_sdkcomputecomputation) – A computation recorded by hand, for when `@compute` does not fit.
 
 ## `eqty_sdk.compute.Compute`
 
 ```python
-Compute(func: Callable[..., Any], metadata: Optional[Dict[str, Any]] = None, _store: Optional[bool] = None, ctx: Optional[Context] = None, **kwargs)
+Compute(func: Callable[..., Any], metadata: Optional[Dict[str, Any]] = None, _store: Optional[bool] = None, ctx: Optional[Context] = None, **kwargs: Any)
 ```
 
 A wrapper class to hold and execute a function.
 
 This class is used to wrap a function and execute it with the provided arguments.
 
-Args:
-func: The function to be wrapped.
-metadata: Additional metadata associated with the computation.
+**Parameters:**
+
+- **func** (`Callable[..., Any]`) – The function to be wrapped.
+- **metadata** (`Optional[Dict[str, Any]]`) – Additional metadata associated with the computation.
+- **\_store** (`Optional[bool]`) – Whether to save the hashed values to the blob store.
+- **ctx** (`Optional[Context]`) – The context to record into, in place of the active one.
+- \*\***kwargs** (`Any`) – `_skip_proof=True` skips the signed proofs.
+
+**Attributes:**
+
+- [**name**](#eqty_sdkcomputecomputename) (`str`) – The computation's name, from `metadata["name"]`; `None` if it has none.
+- [**cid**](#eqty_sdkcomputecomputecid) (`str`) – The CID of the wrapped function's source code.
+- [**source_code**](#eqty_sdkcomputecomputesource_code) (`str`) – The wrapped function's source code.
+- [**metadata**](#eqty_sdkcomputecomputemetadata) – The computation's metadata.
+
+### `eqty_sdk.compute.Compute.name`
+
+```python
+name: str
+```
+
+The computation's name, from `metadata["name"]`; `None` if it has none.
+
+### `eqty_sdk.compute.Compute.cid`
+
+```python
+cid: str
+```
+
+The CID of the wrapped function's source code.
+
+### `eqty_sdk.compute.Compute.source_code`
+
+```python
+source_code: str
+```
+
+The wrapped function's source code.
+
+### `eqty_sdk.compute.Compute.metadata`
+
+```python
+metadata = Metadata(**metadata)
+```
+
+The computation's metadata.
 
 ## `eqty_sdk.compute.Computation`
 
@@ -165,8 +104,14 @@ metadata: Additional metadata associated with the computation.
 Computation()
 ```
 
+A computation recorded by hand, for when `@compute` does not fit.
+
+Add its inputs, outputs and code, then call `finalize()`.
+
 **Functions:**
 
+- [**new**](#eqty_sdkcomputecomputationnew) – Makes a computation in the active context.
+- [**with_context**](#eqty_sdkcomputecomputationwith_context) – Returns a factory whose `new()` makes a computation in `ctx`.
 - [**add_input_cid**](#eqty_sdkcomputecomputationadd_input_cid) – Adds the CID(s) to the computations input list.
 - [**add_input_path**](#eqty_sdkcomputecomputationadd_input_path) – Resolves the provide path(s) and adds the computed CID(s) to the computations input list.
 - [**add_input_object**](#eqty_sdkcomputecomputationadd_input_object) – Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations input list.
@@ -177,6 +122,29 @@ Computation()
 - [**set_computation_path**](#eqty_sdkcomputecomputationset_computation_path) – Resolves the path; cids the contents, then sets the computations CID.
 - [**set_computation_object**](#eqty_sdkcomputecomputationset_computation_object) – Serializes the obj, then calculates the CID for the serialized bytes and sets the computations cid.
 - [**finalize**](#eqty_sdkcomputecomputationfinalize) – Creates the computation statement, and adds a metadata statement for the computation statement.
+
+Raises `TypeError`. Use `Computation.new()` or `Computation.with_context(ctx).new()`.
+
+### `eqty_sdk.compute.Computation.new`
+
+```python
+new(**kwargs) -> Computation
+```
+
+Makes a computation in the active context.
+
+`_skip_proof=True` skips the signed proofs, `_store=True` saves the hashed values to the
+blob store, and any other keyword arguments become the computation's metadata.
+
+### `eqty_sdk.compute.Computation.with_context`
+
+```python
+with_context(ctx: Context)
+```
+
+Returns a factory whose `new()` makes a computation in `ctx`.
+
+Its `new()` takes the same arguments as `Computation.new()`.
 
 ### `eqty_sdk.compute.Computation.add_input_cid`
 
