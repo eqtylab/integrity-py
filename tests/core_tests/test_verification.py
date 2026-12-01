@@ -8,10 +8,9 @@ from eqty_sdk import verify_statement, verify_vc, verify_vc_detailed
 MANIFEST_PATH = Path(__file__).parents[2] / "src/indexer/testdata/simple.json"
 # A credential registration from before ssi 0.16: its credential has
 # `issuanceDate`, and the statement was hashed under the W3C contexts that
-# credential was signed against.
-LEGACY_REGISTRATION_PATH = (
-    Path(__file__).parents[1] / "fixtures/legacy-credential-registration.json"
-)
+# credential was signed against. Not under tests/fixtures, which
+# examples/model-signing.py signs as a model.
+LEGACY_REGISTRATION_PATH = Path(__file__).parent / "fixtures/legacy-credential-registration.json"
 
 # A known-good credential over a did:key issuer. Its `issuanceDate` makes it a
 # legacy credential, so this also covers the legacy path.
