@@ -16,6 +16,8 @@ changes since the preceding stable tag.
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-01
+
 ### Added
 
 - `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
@@ -37,6 +39,7 @@ changes since the preceding stable tag.
   through a notary is faster: a request with 14 credentials dropped from 919 ms
   to 305 ms, close to the 287 ms it takes with a local key. Key rotation is
   still detected before each credential.
+  ([#123](https://github.com/eqtylab/integrity-py/pull/123))
 - The API reference shows class constructors, such as
   `Declaration(subject_line, statement)`, and methods and attributes that have no
   docstring, such as `Declaration.finalize()` and the `@compute` decorator.
@@ -413,7 +416,8 @@ Initial stable tag in this repository, establishing the Rust-backed Python SDK.
   [#26](https://github.com/eqtylab/integrity-py/pull/26),
   [#27](https://github.com/eqtylab/integrity-py/pull/27))
 
-[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...main
+[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.6.0...main
+[2.6.0]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...v2.6.0
 [2.5.1]: https://github.com/eqtylab/integrity-py/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/eqtylab/integrity-py/compare/v2.4.2...v2.5.0
 [2.4.2]: https://github.com/eqtylab/integrity-py/compare/v2.4.1...v2.4.2
