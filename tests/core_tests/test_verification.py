@@ -13,8 +13,8 @@ LEGACY_REGISTRATION_PATH = (
     Path(__file__).parents[1] / "fixtures/legacy-credential-registration.json"
 )
 
-# A known-good credential over a did:key issuer. Its `issuanceDate` routes it
-# through the pre-ssi-0.16 verifier, so this also covers the legacy path.
+# A known-good credential over a did:key issuer. Its `issuanceDate` makes it a
+# legacy credential, so this also covers the legacy path.
 VALID_VC = {
     "@context": ["https://www.w3.org/ns/credentials/v2", "https://w3id.org/security/v2"],
     "id": "urn:uuid:cf35933b-b49d-4b18-82ee-0e594912ec87",
