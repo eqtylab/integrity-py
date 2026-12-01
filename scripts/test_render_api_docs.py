@@ -38,7 +38,7 @@ class Signatures(unittest.TestCase):
 
     def test_unannotated_kwargs_do_not_inherit_the_previous_type(self) -> None:
         cases = {
-            "eqty_sdk.asset.asset.TypedAsset.from_object": "from_object(obj: Any, _store: Optional[bool] = None, **kwargs) -> TypedAssetT",
+            "eqty_sdk.asset.asset.TypedAsset.from_object": "from_object(obj: Any, _store: Optional[bool] = None, is_json: bool = False, **kwargs) -> TypedAssetT",
             "eqty_sdk.asset.asset.TypedAsset.from_cid": "from_cid(cid: CID, **kwargs) -> TypedAssetT",
             "eqty_sdk.statements.Association": "new(subject: CID | DID | UUID, association_type: PyAssociationType, **kwargs) -> Association",
         }
