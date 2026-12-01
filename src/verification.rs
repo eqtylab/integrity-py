@@ -437,8 +437,8 @@ pub fn verify_vc(
 ///   verifies, so the proof could not be completed.
 /// - `unresolved_context`: a JSON-LD context the credential names is neither
 ///   embedded nor supplied in `contexts`, so it did not load.
-/// - `unresolved_key`: the issuer's DID did not resolve, or its document has no
-///   such key.
+/// - `unresolved_key`: the key the proof names did not resolve: its DID did not
+///   resolve, or the DID's document has no such key.
 /// - `unverifiable`: the proof could not be completed, for a reason none of the
 ///   above names.
 #[pyfunction]
