@@ -32,8 +32,8 @@ def __cid_path__(path: Union[str, Path], _store: Optional[bool] = None) -> CID:
 
 
 class Computation:
-    # `new()` and `with_context()` build instances with object.__new__, which skips this.
-    def __new__(cls, *args, **kwargs):
+    def __init__(self):
+        """Raises `TypeError`. Use `Computation.new()` or `Computation.with_context(ctx).new()`."""
         raise TypeError("Use Computation.new() to create instances of this class.")
 
     def __init_internal__(

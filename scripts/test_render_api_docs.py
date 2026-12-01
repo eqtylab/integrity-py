@@ -341,6 +341,10 @@ class CodeTags(unittest.TestCase):
         out = r.mdx_safe(r"<code>[Optional](#typing.Optional)\[[UUID](#uuid.UUID)\]</code>", {})
         self.assertEqual(out, "`Optional[UUID]`")
 
+    def test_entries_without_a_description_lose_the_dash(self) -> None:
+        out = r.mdx_safe("- [**cid**](#x) –\n- [**to_json**](#y) – Convert to JSON.\n", {})
+        self.assertEqual(out, "- [**cid**](#x)\n- [**to_json**](#y) – Convert to JSON.\n")
+
     def test_brackets_that_are_not_links_are_kept(self) -> None:
         out = r.mdx_safe(
             r"<code>[Callable](#typing.Callable)\[..., [Any](#typing.Any)\]</code>", {}

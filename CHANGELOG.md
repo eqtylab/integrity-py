@@ -25,12 +25,6 @@ changes since the preceding stable tag.
   and differ from the default `from_object` CID for the same value.
   ([#82](https://github.com/eqtylab/integrity-py/pull/82))
 
-### Changed
-
-- Copying or pickling a `Computation` raises `TypeError`, as calling
-  `Computation()` already did. Use `Computation.new()`.
-  ([#131](https://github.com/eqtylab/integrity-py/pull/131))
-
 ### Fixed
 
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing

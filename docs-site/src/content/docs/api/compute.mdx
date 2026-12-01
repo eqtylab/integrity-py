@@ -21,7 +21,7 @@ compute(metadata: Optional[Dict[str, Any]] = None, ctx: Optional[Context] = None
 **Classes:**
 
 - [**Compute**](#eqty_sdkcomputecompute) – A wrapper class to hold and execute a function.
-- [**Computation**](#eqty_sdkcomputecomputation) –
+- [**Computation**](#eqty_sdkcomputecomputation)
 
 ## `eqty_sdk.compute.Compute`
 
@@ -40,10 +40,10 @@ This class is used to wrap a function and execute it with the provided arguments
 
 **Attributes:**
 
-- [**name**](#eqty_sdkcomputecomputename) (`str`) –
-- [**cid**](#eqty_sdkcomputecomputecid) (`str`) –
-- [**source_code**](#eqty_sdkcomputecomputesource_code) (`str`) –
-- [**metadata**](#eqty_sdkcomputecomputemetadata) –
+- [**name**](#eqty_sdkcomputecomputename) (`str`)
+- [**cid**](#eqty_sdkcomputecomputecid) (`str`)
+- [**source_code**](#eqty_sdkcomputecomputesource_code) (`str`)
+- [**metadata**](#eqty_sdkcomputecomputemetadata)
 
 ### `eqty_sdk.compute.Compute.name`
 
@@ -71,10 +71,14 @@ metadata = Metadata(**metadata)
 
 ## `eqty_sdk.compute.Computation`
 
+```python
+Computation()
+```
+
 **Functions:**
 
-- [**new**](#eqty_sdkcomputecomputationnew) –
-- [**with_context**](#eqty_sdkcomputecomputationwith_context) –
+- [**new**](#eqty_sdkcomputecomputationnew)
+- [**with_context**](#eqty_sdkcomputecomputationwith_context)
 - [**add_input_cid**](#eqty_sdkcomputecomputationadd_input_cid) – Adds the CID(s) to the computations input list.
 - [**add_input_path**](#eqty_sdkcomputecomputationadd_input_path) – Resolves the provide path(s) and adds the computed CID(s) to the computations input list.
 - [**add_input_object**](#eqty_sdkcomputecomputationadd_input_object) – Serializes the obj(s), then calculates the CID for the serialized bytes. The CID(s) are appended to the computations input list.
@@ -85,6 +89,8 @@ metadata = Metadata(**metadata)
 - [**set_computation_path**](#eqty_sdkcomputecomputationset_computation_path) – Resolves the path; cids the contents, then sets the computations CID.
 - [**set_computation_object**](#eqty_sdkcomputecomputationset_computation_object) – Serializes the obj, then calculates the CID for the serialized bytes and sets the computations cid.
 - [**finalize**](#eqty_sdkcomputecomputationfinalize) – Creates the computation statement, and adds a metadata statement for the computation statement.
+
+Raises `TypeError`. Use `Computation.new()` or `Computation.with_context(ctx).new()`.
 
 ### `eqty_sdk.compute.Computation.new`
 

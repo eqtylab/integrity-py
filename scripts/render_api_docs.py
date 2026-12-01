@@ -30,6 +30,8 @@ griffe2md writes Markdown for MkDocs. These rewrites make it MDX and make it fit
   4. Signatures: see fix_signatures.
   5. `<code>X</code>` spans become `X` in backticks; MDX parses the tag as JSX, which archives
      strip.
+  6. A list entry for a name with no docstring, such as `- [**cid**](#...) –`, loses the dash
+     that would have come before its description.
 """
 
 from __future__ import annotations
@@ -106,6 +108,7 @@ OPEN = re.compile(r"^\{/\* generated ", re.M)
 END = re.compile(r"^\{/\* end generated \*/\}$", re.M)
 CODE_TAG = re.compile(r"<code>(.*?)</code>")
 MD_ESCAPE = re.compile(r"\\([\[\]_*])")
+EMPTY_DESCRIPTION = re.compile(r"^(- .*) –$", re.M)
 
 
 def slug(text: str) -> str:
@@ -118,6 +121,7 @@ def mdx_safe(markdown: str, heading_ids: dict[str, str]) -> str:
     markdown = CODE_XREF.sub(r"`\1`", markdown)
     markdown = CODE_SPAN.sub(lambda m: LINK_IN_CODE.sub(r"\1", m.group(0)), markdown)
     markdown = CODE_TAG.sub(lambda m: "`" + MD_ESCAPE.sub(r"\1", m.group(1)) + "`", markdown)
+    markdown = EMPTY_DESCRIPTION.sub(r"\1", markdown)
     return ANCHOR.sub(
         lambda m: f"](#{heading_ids[m.group(1)]})" if m.group(1) in heading_ids else m.group(0),
         markdown,
