@@ -422,7 +422,10 @@ pub fn verify_vc(
 ///   excludes the time it was judged at (now, or `at`). Its signature was not
 ///   checked, because dates are validated first; verify again with `at` inside
 ///   its validity period to check it.
-/// - `invalid_signature`: the signature does not verify under the issuer's key.
+/// - `invalid_signature`: the signature does not verify under the key the proof
+///   names.
+/// - `issuer_key_mismatch`: no proof was made with a key of the credential's
+///   `issuer`, so the credential could have been signed by anyone.
 /// - `missing_proof`: the credential has no proof.
 /// - `invalid_proof`: the proof does not fit the key or algorithm it names.
 /// - `malformed`: the credential does not parse as a credential (for example a
@@ -434,8 +437,8 @@ pub fn verify_vc(
 ///   verifies, so the proof could not be completed.
 /// - `unresolved_context`: a JSON-LD context the credential names is neither
 ///   embedded nor supplied in `contexts`, so it did not load.
-/// - `unresolved_key`: the issuer's DID did not resolve, or its document has no
-///   such key.
+/// - `unresolved_key`: the key the proof names did not resolve: its DID did not
+///   resolve, or the DID's document has no such key.
 /// - `unverifiable`: the proof could not be completed, for a reason none of the
 ///   above names.
 #[pyfunction]

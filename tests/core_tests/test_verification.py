@@ -70,6 +70,30 @@ DATED_VC = {
 DATED_FROM, DATED_UNTIL = DATED_VC["validFrom"], DATED_VC["validUntil"]
 DATED_INSIDE = "2026-09-30T18:56:58Z"
 
+# A credential naming the issuer of Explorer's `storage.json` credentials, but
+# signed by an unrelated key. Its signature is valid; its issuer is not who signed.
+FORGED_ISSUER_VC = {
+    "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/security/v2",
+        {"@vocab": "https://eqtylab.io/terms/"},
+    ],
+    "id": "urn:uuid:00000000-0000-4000-8000-000000000324",
+    "type": ["VerifiableCredential"],
+    "credentialSubject": {
+        "id": "urn:cid:bafkr4ibthuzk3zug7ghmx63yjqaiu6rx4hhfdv3453j5bodskgw57bx2ya"
+    },
+    "issuer": "did:key:z6Mkk6iAif99BkYeXVoWhjcjfUqj9k9DtKXABCjojfMKE9gC",
+    "validFrom": "2025-01-01T00:00:00Z",
+    "proof": {
+        "type": "Ed25519Signature2018",
+        "created": "2026-12-01T14:35:47.348068306Z",
+        "verificationMethod": "did:key:z6MknADVMVhuGW5fPcL4LnHuxuQBBE6L7f47p4BhyEQAmjZq#z6MknADVMVhuGW5fPcL4LnHuxuQBBE6L7f47p4BhyEQAmjZq",
+        "proofPurpose": "assertionMethod",
+        "jws": "eyJhbGciOiJFZERTQSIsImNyaXQiOlsiYjY0Il0sImI2NCI6ZmFsc2V9..8iqetDtQJ8ES2CbFP-pt-sEOAaG0A99ZzQEKndYu9gBoyuVBY1oEF0Ob0uNq_Pl9CRtYmvCH4hOQZer_c9hQCQ",
+    },
+}
+
 # A context this build does not embed, so it can only be resolved when the
 # caller supplies it.
 CUSTOM_CONTEXT_URI = "https://example.invalid/custom-context"
@@ -297,6 +321,10 @@ class VerifyVcDetailedTests(unittest.TestCase):
         tampered = {**DATED_VC, "id": "urn:uuid:00000000-0000-4000-8000-000000000000"}
         self.assertEqual(self.reason(tampered, at=DATED_INSIDE), "invalid_signature")
         self.assertEqual(self.reason(tampered), "expired")
+
+    def test_a_credential_not_signed_by_its_issuer(self):
+        self.assertFalse(verify_vc(json.dumps(FORGED_ISSUER_VC)))
+        self.assertEqual(self.reason(FORGED_ISSUER_VC), "issuer_key_mismatch")
 
     def test_subject_mismatch(self):
         self.assertEqual(self.reason(VALID_VC, "urn:cid:some-other-statement"), "subject_mismatch")
