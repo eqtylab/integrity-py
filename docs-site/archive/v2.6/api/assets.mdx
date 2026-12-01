@@ -1,0 +1,252 @@
+---
+title: "Assets"
+description: "Assets are the main way to register inputs, outputs, documents, models, and other tracked objects in the SDK."
+---
+
+Assets are the main way to register inputs, outputs, documents, models, and other tracked objects in the SDK.
+
+## Built-In Asset Types
+
+The SDK includes these built-in asset categories:
+
+{/* generated file docs/generated/built-in-asset-types.md */}
+- `Agent`
+- `Benchmark`
+- `BenchmarkResult`
+- `Binary`
+- `Certificate`
+- `Code`
+- `Configuration`
+- `Credential`
+- `Custom`
+- `Database`
+- `Dataset`
+- `Document`
+- `Guardrail`
+- `Media`
+- `Model`
+- `Prompt`
+- `Reasoning`
+- `Skill`
+- `SystemPrompt`
+- `Token`
+- `Tool`
+{/* end generated */}
+
+These types all follow the same construction pattern.
+
+> **Use factory methods, not direct constructors.** Do not instantiate typed assets directly
+> (for example, do not call `Binary(...)` or `Dataset(...)`). Their displayed Python
+> constructors are internal implementation details. Create assets with `from_object(...)`,
+> `from_path(...)`, or `from_cid(...)` instead.
+
+`Binary` is intended for compiled binary programs and similar executable artifacts that you want
+to register as part of a lineage graph.
+
+## Public constructors
+
+Most built-in asset types support these constructors:
+
+- `.from_object(...)`
+- `.from_path(...)`
+- `.from_cid(...)`
+- `.with_context(ctx).from_object(...)`
+- `.with_context(ctx).from_path(...)`
+- `.with_context(ctx).from_cid(...)`
+
+Conceptually:
+
+- `from_object(...)`: hash and register an in-memory Python object
+- `from_path(...)`: hash and register a file or directory on disk
+- `from_cid(...)`: create an asset wrapper around an existing CID
+- `with_context(...)`: do the same thing, but attach it to a specific context
+
+## `Custom`
+
+Use `Custom` when none of the built-in asset categories fit your domain object.
+
+You can use the default custom type:
+
+```python
+from eqty_sdk import Custom
+
+asset = Custom.from_object({"kind": "prompt-template"}, name="Prompt Template")
+```
+
+Or provide your own asset type label:
+
+```python
+from eqty_sdk import Custom
+
+asset = Custom.from_object(
+    {"kind": "feature-store-table"},
+    asset_type="FeatureStoreTable",
+    name="Customer Features",
+)
+```
+
+The same pattern works with `from_path(...)` and `from_cid(...)`.
+
+## Metadata Via `**kwargs`
+
+Any extra keyword arguments passed to an asset constructor are stored as metadata on that asset.
+
+Common examples include:
+
+- `name`
+- `description`
+- domain-specific fields like `owner`, `source`, `version`, or `input`
+
+```python
+from eqty_sdk import Dataset
+
+dataset = Dataset.from_object(
+    [1, 2, 3],
+    name="Training Rows",
+    description="Rows used for the baseline experiment",
+    owner="ml-team",
+    version="2026-03-20",
+)
+```
+
+Those values are included in the metadata statement the SDK creates for the asset.
+
+## Serialization Notes
+
+For `from_object(...)`, the SDK hashes a serialized representation of the object.
+
+Built-in support includes:
+
+- strings
+- numbers
+- lists
+- dicts
+- filesystem paths
+- objects with `serialize_for_hashing()`
+
+For a complex type that should be registered as its own content, implement
+`serialize_for_hashing()` and return a stable `bytes` representation. The SDK
+hashes those bytes to create the asset's CID:
+
+```python
+class PromptTemplate:
+    def __init__(self, text: str):
+        self.text = text
+
+    def serialize_for_hashing(self) -> bytes:
+        return self.text.encode("utf-8")
+```
+
+Use this with `Dataset.from_object(...)`, another typed asset's
+`from_object(...)`, or the `Computation` builder's object methods.
+
+### Canonical JSON with `is_json=True`
+
+By default, a dict or list is hashed as the bytes of `json.dumps(obj)`, so the
+same data with a different key order or whitespace gets a different CID. Pass
+`is_json=True` to canonicalize the value with
+[JCS (RFC 8785)](https://www.rfc-editor.org/rfc/rfc8785) before hashing instead:
+
+```python
+from eqty_sdk import Document
+
+request = Document.from_object({"model": "llama", "messages": []}, is_json=True)
+
+# a string is parsed as encoded JSON, so these get the same CID as above
+same = Document.from_object('{"messages":[],"model":"llama"}', is_json=True)
+```
+
+Use this when the CID has to match one computed by another system over the same
+JSON, such as a request or response body hashed by a service.
+
+`is_json=True` produces a different CID from the default for the same value: the
+CID is taken over the JCS bytes and uses the JSON-JCS codec, where the default
+uses the raw-binary codec. A string passed with `is_json=True` must be valid JSON.
+
+`is_json` is accepted by every typed asset's `from_object(...)`, by
+`.with_context(ctx).from_object(...)`, and by `Custom.from_object(...)`. The
+`Computation` builder's object methods and `@compute`'s automatic conversion of
+arguments and return values always use the default hashing. To record JCS-hashed
+JSON there, create the asset first and pass it to the `@compute` function, or pass
+its `cid` to the builder's `add_input_cid(...)`, `add_output_cid(...)` or
+`set_computation_cid(...)`.
+
+## Adapt Runtime Values for `@compute`
+
+`to_eqty_asset()` is different from `serialize_for_hashing()`. It is an adapter
+for a value passed to a `@compute` function, and it must return an SDK `Asset`.
+Use it when the runtime value is a handle or view over a different artifact that
+should appear in lineage.
+
+For example, a Spark DataFrame may be backed by a Parquet directory. The
+compute function can keep receiving the DataFrame, while the lineage graph
+records the on-disk dataset:
+
+```python
+from pathlib import Path
+
+from eqty_sdk import Dataset
+
+
+class ParquetBackedDataFrame:
+    def __init__(self, dataframe, parquet_path: Path):
+        self.dataframe = dataframe
+        self.parquet_path = parquet_path
+
+    def to_eqty_asset(self) -> Dataset:
+        return Dataset.from_path(self.parquet_path, name="Training Data")
+```
+
+`to_eqty_asset()` is recognized only for `@compute` inputs. It does not hash the
+wrapper object and is not used by `from_object(...)` or the `Computation`
+builder. See [Spark Parquet Input](../examples/custom-serialize.mdx) for a
+complete example.
+
+## Factory Method Reference
+
+The factory methods below are available on every built-in typed asset class,
+including `Binary`, `Dataset`, `Document`, `Model`, and `Prompt`.
+
+{/* generated api eqty_sdk.asset.asset.TypedAsset.from_object */}
+### `eqty_sdk.asset.asset.TypedAsset.from_object`
+
+```python
+from_object(obj: Any, _store: Optional[bool] = None, is_json: bool = False, **kwargs) -> TypedAssetT
+```
+
+Create and register this asset type from an in-memory Python object.
+
+If `is_json` is set, `obj` (a dict/list, or a JSON-encoded string) is
+canonicalized with JCS before hashing, so the resulting CID is stable
+regardless of key order or formatting.
+{/* end generated */}
+
+{/* generated api eqty_sdk.asset.asset.TypedAsset.from_path */}
+### `eqty_sdk.asset.asset.TypedAsset.from_path`
+
+```python
+from_path(path: Union[str, PathLike[str]], _store: Optional[bool] = None, **kwargs) -> TypedAssetT
+```
+
+Create and register this asset type from a file or directory path.
+{/* end generated */}
+
+{/* generated api eqty_sdk.asset.asset.TypedAsset.from_cid */}
+### `eqty_sdk.asset.asset.TypedAsset.from_cid`
+
+```python
+from_cid(cid: CID, **kwargs) -> TypedAssetT
+```
+
+Create and register this asset type from an existing content identifier.
+{/* end generated */}
+
+{/* generated api eqty_sdk.asset.asset.TypedAsset.with_context */}
+### `eqty_sdk.asset.asset.TypedAsset.with_context`
+
+```python
+with_context(ctx: Context) -> Any
+```
+
+Return factory methods that register this asset in `ctx`.
+{/* end generated */}
