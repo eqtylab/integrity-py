@@ -52,7 +52,7 @@ class Signatures(unittest.TestCase):
         md = self.render("eqty_sdk.compute")
         self.assertNotRegex(md, re.compile(r"^Compute\(.*\) -> None$", re.M))
         self.assertRegex(
-            md, re.compile(r"^Compute\(func: Callable\[\.\.\., Any\], .*\*\*kwargs\)$", re.M)
+            md, re.compile(r"^Compute\(func: Callable\[\.\.\., Any\], .*\*\*kwargs: Any\)$", re.M)
         )
 
     def test_a_function_that_returns_none_keeps_it(self) -> None:

@@ -8,26 +8,36 @@ description: "Reference for eqty_sdk.Declaration."
 Declaration(subject_line: str, statement: str)
 ```
 
+A governance document: a statement, with the CIDs of its controls and attachments.
+
+Build it, call `finalize()`, then link it to an asset with `add_declaration()`, which
+records a governance statement.
+
+**Parameters:**
+
+- **subject_line** (`str`) – A one-line summary of the declaration.
+- **statement** (`str`) – The text of the declaration.
+
 **Functions:**
 
-- [**new**](#eqty_sdkdeclarationnew)
+- [**new**](#eqty_sdkdeclarationnew) – The same as the constructor.
 - [**add_attachment_cid**](#eqty_sdkdeclarationadd_attachment_cid) – Appends the CID to the attachment cid list of the declaration.
 - [**add_control_cid**](#eqty_sdkdeclarationadd_control_cid) – Appends the CID to the control cid list of the declaration.
 - [**add_extra**](#eqty_sdkdeclarationadd_extra) – Adds or Overwrites the key/value in the extra field of the declaration.
-- [**finalize**](#eqty_sdkdeclarationfinalize)
-- [**cid**](#eqty_sdkdeclarationcid)
+- [**finalize**](#eqty_sdkdeclarationfinalize) – Stamps the declaration with the time and the signer, and computes its CID.
+- [**cid**](#eqty_sdkdeclarationcid) – The CID that `finalize()` computed. Raises `RuntimeError` before `finalize()`.
 - [**to_dict**](#eqty_sdkdeclarationto_dict) – Convert to dictionary, omitting empty/None values.
 - [**to_json**](#eqty_sdkdeclarationto_json) – Convert to JSON string.
 
 **Attributes:**
 
-- [**subject_line**](#eqty_sdkdeclarationsubject_line) (`str`)
-- [**statement**](#eqty_sdkdeclarationstatement) (`str`)
-- [**submitted_at**](#eqty_sdkdeclarationsubmitted_at) (`Optional[str]`)
-- [**submitted_by**](#eqty_sdkdeclarationsubmitted_by) (`Optional[str]`)
-- [**control_cid**](#eqty_sdkdeclarationcontrol_cid) (`List[str]`)
-- [**attachment_cid**](#eqty_sdkdeclarationattachment_cid) (`List[str]`)
-- [**extra**](#eqty_sdkdeclarationextra) (`Dict[str, str]`)
+- [**subject_line**](#eqty_sdkdeclarationsubject_line) (`str`) – A one-line summary of the declaration.
+- [**statement**](#eqty_sdkdeclarationstatement) (`str`) – The text of the declaration.
+- [**submitted_at**](#eqty_sdkdeclarationsubmitted_at) (`Optional[str]`) – When `finalize()` was called, as an RFC 3339 UTC timestamp; `None` before then.
+- [**submitted_by**](#eqty_sdkdeclarationsubmitted_by) (`Optional[str]`) – The DID key of the signer that was active at `finalize()`; `None` before then.
+- [**control_cid**](#eqty_sdkdeclarationcontrol_cid) (`List[str]`) – The CIDs of the controls the declaration concerns.
+- [**attachment_cid**](#eqty_sdkdeclarationattachment_cid) (`List[str]`) – The CIDs of the declaration's attachments.
+- [**extra**](#eqty_sdkdeclarationextra) (`Dict[str, str]`) – Any other fields, by name.
 
 ## `eqty_sdk.Declaration.subject_line`
 
@@ -35,11 +45,15 @@ Declaration(subject_line: str, statement: str)
 subject_line: str
 ```
 
+A one-line summary of the declaration.
+
 ## `eqty_sdk.Declaration.statement`
 
 ```python
 statement: str
 ```
+
+The text of the declaration.
 
 ## `eqty_sdk.Declaration.submitted_at`
 
@@ -47,11 +61,15 @@ statement: str
 submitted_at: Optional[str] = field(default=None, init=False)
 ```
 
+When `finalize()` was called, as an RFC 3339 UTC timestamp; `None` before then.
+
 ## `eqty_sdk.Declaration.submitted_by`
 
 ```python
 submitted_by: Optional[str] = field(default=None, init=False)
 ```
+
+The DID key of the signer that was active at `finalize()`; `None` before then.
 
 ## `eqty_sdk.Declaration.control_cid`
 
@@ -59,11 +77,15 @@ submitted_by: Optional[str] = field(default=None, init=False)
 control_cid: List[str] = field(default_factory=list, init=False)
 ```
 
+The CIDs of the controls the declaration concerns.
+
 ## `eqty_sdk.Declaration.attachment_cid`
 
 ```python
 attachment_cid: List[str] = field(default_factory=list, init=False)
 ```
+
+The CIDs of the declaration's attachments.
 
 ## `eqty_sdk.Declaration.extra`
 
@@ -71,11 +93,15 @@ attachment_cid: List[str] = field(default_factory=list, init=False)
 extra: Dict[str, str] = field(default_factory=dict, init=False)
 ```
 
+Any other fields, by name.
+
 ## `eqty_sdk.Declaration.new`
 
 ```python
 new(subject_line: str, statement: str) -> Declaration
 ```
+
+The same as the constructor.
 
 ## `eqty_sdk.Declaration.add_attachment_cid`
 
@@ -107,11 +133,18 @@ Adds or Overwrites the key/value in the extra field of the declaration.
 finalize() -> Declaration
 ```
 
+Stamps the declaration with the time and the signer, and computes its CID.
+
+The signer is the active signer's DID key. The declaration's JSON is saved to the blob
+store. Call it after the last change.
+
 ## `eqty_sdk.Declaration.cid`
 
 ```python
 cid() -> CID
 ```
+
+The CID that `finalize()` computed. Raises `RuntimeError` before `finalize()`.
 
 ## `eqty_sdk.Declaration.to_dict`
 

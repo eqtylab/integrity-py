@@ -1,3 +1,5 @@
+"""`Computation`, for recording a computation by hand."""
+
 import logging
 from pathlib import Path
 from typing import Any, List, Optional, Union, cast
@@ -32,6 +34,11 @@ def __cid_path__(path: Union[str, Path], _store: Optional[bool] = None) -> CID:
 
 
 class Computation:
+    """A computation recorded by hand, for when `@compute` does not fit.
+
+    Add its inputs, outputs and code, then call `finalize()`.
+    """
+
     def __init__(self):
         """Raises `TypeError`. Use `Computation.new()` or `Computation.with_context(ctx).new()`."""
         raise TypeError("Use Computation.new() to create instances of this class.")
@@ -53,6 +60,11 @@ class Computation:
 
     @classmethod
     def new(cls, **kwargs) -> "Computation":
+        """Makes a computation in the active context.
+
+        `_skip_proof=True` skips the signed proofs, `_store=True` saves the hashed values to the
+        blob store, and any other keyword arguments become the computation's metadata.
+        """
         _skip_proof = kwargs.pop("_skip_proof", None)
         _store = kwargs.pop("_store", None)
         ctx = get_active_context()
@@ -64,6 +76,11 @@ class Computation:
 
     @staticmethod
     def with_context(ctx: Context):
+        """Returns a factory whose `new()` makes a computation in `ctx`.
+
+        Its `new()` takes the same arguments as `Computation.new()`.
+        """
+
         class _Factory:
             def new(self, **kwargs) -> "Computation":
                 _skip_proof = kwargs.pop("_skip_proof", None)

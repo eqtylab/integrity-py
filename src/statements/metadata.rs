@@ -11,6 +11,8 @@ use crate::{
     config::create_vc_for_statement, resolve_skip_proof, resolve_timestamp, with_cfg, Context, CID,
 };
 
+/// Registers a metadata statement that attaches `metadata`, a JSON string, to `subject`, and
+/// saves the JSON to the blob store. Fails if `metadata` is not valid JSON.
 #[pyfunction]
 #[pyo3(signature = (subject, metadata, *, _skip_proof=None, context=None))]
 pub fn add_metadata_statement(

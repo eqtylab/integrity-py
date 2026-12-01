@@ -51,6 +51,7 @@ impl CID {
         Ok(chars[idx as usize].to_string())
     }
 
+    /// Whether the CID string, `urn:cid:` included, starts with `prefix`.
     fn startswith(&self, prefix: &str) -> bool {
         self.cid.starts_with(prefix)
     }

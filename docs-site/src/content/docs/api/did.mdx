@@ -18,12 +18,14 @@ DID object
 
 **Functions:**
 
-- [**from_signer**](#eqty_sdk_rustdidfrom_signer)
-- [**from_did_string**](#eqty_sdk_rustdidfrom_did_string)
+- [**from_signer**](#eqty_sdk_rustdidfrom_signer) – Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved.
+- [**from_did_string**](#eqty_sdk_rustdidfrom_did_string) – The same as the constructor.
 
 **Attributes:**
 
 - [**did**](#eqty_sdk_rustdiddid) (`str`) – DID string used for registration.
+
+Registers `did` in the default context with a DID statement, and a metadata statement holding the keyword arguments as JSON.
 
 ## `eqty_sdk._rust.DID.did`
 
@@ -39,9 +41,13 @@ DID string used for registration.
 from_signer(signer: Signer, **kwargs: Any) -> DID
 ```
 
+Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved.
+
 ## `eqty_sdk._rust.DID.from_did_string`
 
 ```python
 from_did_string(did: str, **kwargs: Any) -> DID
 ```
+
+The same as the constructor.
 {/* end generated */}
