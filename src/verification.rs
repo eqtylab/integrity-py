@@ -4,7 +4,7 @@ use anyhow::{anyhow, Result};
 use chrono::{DateTime, Utc};
 use integrity::{
     cid::{blake3::blake3_cid, multicodec},
-    json_ld::to_nquads::jsonld_to_nquads,
+    json_ld::{legacy::statement_context_overrides, to_nquads::jsonld_to_nquads_with_overrides},
     nquads::canonicalize_nquads,
     vc,
 };
@@ -129,12 +129,17 @@ async fn statement_id_matches(
         return malformed("statement '@id' is not a string");
     };
 
-    let nquads = jsonld_to_nquads(statement, contexts).await.map_err(|e| {
-        anyhow!(
-            "failed to canonicalize statement: {e:#}. A context that is not embedded in this \
+    // A statement embedding a legacy credential was hashed under the W3C
+    // contexts that credential was signed against.
+    let overrides = statement_context_overrides(&statement);
+    let nquads = jsonld_to_nquads_with_overrides(statement, contexts, overrides)
+        .await
+        .map_err(|e| {
+            anyhow!(
+                "failed to canonicalize statement: {e:#}. A context that is not embedded in this \
              build must be supplied via contexts="
-        )
-    })?;
+            )
+        })?;
     let canon_nquads = canonicalize_nquads(nquads)?;
     let cid = blake3_cid(multicodec::RDFC_1_0, canon_nquads.as_bytes())?;
 
@@ -255,9 +260,7 @@ async fn vc_rejection(
     }
 
     let outcome = vc::verify_vc_with_date_time(vc_json, contexts, at).await;
-    // integrity's `at_applied` with no time is just "was it checked", and parses
-    // nothing; the legacy half is read from the value parsed above.
-    let at_applied = vc::at_applied(vc_json, None, &outcome) && !(at.is_some() && is_legacy(&vc));
+    let at_applied = vc::at_applied(vc_json, at, &outcome);
     let rejection = outcome.err().map(|e| {
         log::debug!("VC proof did not verify: {e:#}");
         rejection_of(&e)
@@ -276,24 +279,6 @@ async fn vc_verifies(
         .await?
         .0
         .is_none())
-}
-
-/// Whether a credential is a legacy (pre-ssi-0.16) one, checked on the
-/// already-parsed value: it has `issuanceDate` and lists the W3C VC 2.0 context
-/// in an `@context` array. This is the same rule as integrity's
-/// `vc::is_legacy_vc`, and a test checks that the two agree. A legacy
-/// credential's dates are always judged at the current time, so `at` has no
-/// effect on it.
-fn is_legacy(vc: &Value) -> bool {
-    vc.get("issuanceDate").is_some()
-        && vc
-            .get("@context")
-            .and_then(Value::as_array)
-            .is_some_and(|contexts| {
-                contexts
-                    .iter()
-                    .any(|c| c.as_str() == Some("https://www.w3.org/ns/credentials/v2"))
-            })
 }
 
 /// The `at` argument: an RFC 3339 string or a timezone-aware `datetime`.
@@ -397,9 +382,7 @@ pub fn verify_statement(
 /// the proof, so without it a credential that has since expired returns `False`
 /// with its signature never checked. Pass a time inside its validity period, such
 /// as the proof's `created` when that falls inside it, to learn whether it was
-/// genuinely signed and in force then. `at` has no effect on credentials with `issuanceDate`:
-/// they are checked by an older verifier that always judges dates at the current time, so the
-/// result is the same as without `at`. `verify_vc_detailed` reports this as `at_applied: False`.
+/// genuinely signed and in force then.
 /// Raises `ValueError` if `at` is a string that is not an RFC 3339 timestamp or a naive
 /// `datetime`, and `TypeError` if it is neither a string nor a `datetime`.
 #[pyfunction]
@@ -429,9 +412,7 @@ pub fn verify_vc(
 /// whether the credential's dates were judged at `at` (or now, without `at`). It
 /// is False when the credential was never checked (`malformed`,
 /// `subject_mismatch`, or `unverifiable` when verification failed for an
-/// internal reason before any check), and when `at` was given but the credential has
-/// `issuanceDate`: its verifier judges dates only now, so `valid: True` then means
-/// valid now, not at `at`.
+/// internal reason before any check).
 ///
 /// Every reason is a rejection, never "not checked": a credential's suite,
 /// contexts, key and shape are part of it, so an altered credential can produce
@@ -457,8 +438,6 @@ pub fn verify_vc(
 ///   such key.
 /// - `unverifiable`: the proof could not be completed, for a reason none of the
 ///   above names.
-/// - `legacy_rejected`: a credential with `issuanceDate` failed the legacy
-///   verifier.
 #[pyfunction]
 #[pyo3(signature = (vc_json, statement_id=None, contexts=None, at=None))]
 pub fn verify_vc_detailed<'py>(
@@ -492,6 +471,7 @@ pub fn verify_vc_detailed<'py>(
 #[cfg(test)]
 mod tests {
     use integrity::{
+        json_ld::to_nquads::jsonld_to_nquads,
         lineage::models::statements::{DataStatement, Statement},
         signer::{Ed25519Signer, SignerType},
         vc as core_vc,
@@ -828,25 +808,6 @@ mod tests {
         assert!(!get_runtime()
             .block_on(vc_verifies(&vc_json, None, None, None))
             .unwrap());
-    }
-
-    #[test]
-    fn the_legacy_check_matches_integrity() {
-        let v2 = "https://www.w3.org/ns/credentials/v2";
-        for vc in [
-            json!({"@context": [v2], "issuanceDate": "2026-05-14T13:43:44Z"}),
-            json!({"@context": [v2, {"x": "urn:x"}], "issuanceDate": "2026-05-14T13:43:44Z"}),
-            json!({"@context": ["https://www.w3.org/2018/credentials/v1"], "issuanceDate": "x"}),
-            json!({"@context": v2, "issuanceDate": "2026-05-14T13:43:44Z"}),
-            json!({"@context": [v2], "validFrom": "2026-05-14T13:43:44Z"}),
-            json!({"issuanceDate": "2026-05-14T13:43:44Z"}),
-        ] {
-            assert_eq!(
-                is_legacy(&vc),
-                core_vc::is_legacy_vc(&vc.to_string()),
-                "{vc}"
-            );
-        }
     }
 
     #[test]
