@@ -29,6 +29,7 @@ changes since the preceding stable tag.
 
 - Copying or pickling a `Computation` raises `TypeError`, as calling
   `Computation()` already did. Use `Computation.new()`.
+  ([#131](https://github.com/eqtylab/integrity-py/pull/131))
 
 ### Fixed
 
@@ -40,6 +41,7 @@ changes since the preceding stable tag.
 - The API reference shows class constructors, such as
   `Declaration(subject_line, statement)`, and methods and attributes that have no
   docstring, such as `Declaration.finalize()` and the `@compute` decorator.
+  ([#131](https://github.com/eqtylab/integrity-py/pull/131))
 
 ## [2.5.1] - 2026-11-05
 
