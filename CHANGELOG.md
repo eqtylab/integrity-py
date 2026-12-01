@@ -41,6 +41,7 @@ changes since the preceding stable tag.
 - `integrity` to the release with
   [eqtylab/integrity#71](https://github.com/eqtylab/integrity/pull/71). Pinned to that PR's
   commit until it's released.
+  ([#129](https://github.com/eqtylab/integrity-py/pull/129))
 
 ### Fixed
 
@@ -58,6 +59,7 @@ changes since the preceding stable tag.
 - `verify_vc` returns `False`, and `verify_vc_detailed` gives the new reason
   `issuer_key_mismatch`, for a credential not signed by a key of its `issuer`. Before, a
   credential naming any issuer verified when signed by any key.
+  ([#129](https://github.com/eqtylab/integrity-py/pull/129))
 
 ## [2.5.1] - 2026-11-05
 
