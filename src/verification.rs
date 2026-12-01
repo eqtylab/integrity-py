@@ -422,7 +422,10 @@ pub fn verify_vc(
 ///   excludes the time it was judged at (now, or `at`). Its signature was not
 ///   checked, because dates are validated first; verify again with `at` inside
 ///   its validity period to check it.
-/// - `invalid_signature`: the signature does not verify under the issuer's key.
+/// - `invalid_signature`: the signature does not verify under the key the proof
+///   names.
+/// - `issuer_key_mismatch`: no proof was made with a key of the credential's
+///   `issuer`, so the credential could have been signed by anyone.
 /// - `missing_proof`: the credential has no proof.
 /// - `invalid_proof`: the proof does not fit the key or algorithm it names.
 /// - `malformed`: the credential does not parse as a credential (for example a

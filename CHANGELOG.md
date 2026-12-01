@@ -38,6 +38,9 @@ changes since the preceding stable tag.
   `issuanceDate` that does not verify gets the specific reason, such as
   `invalid_signature`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- `integrity` to the release with
+  [eqtylab/integrity#71](https://github.com/eqtylab/integrity/pull/71). Pinned to that PR's
+  commit until it's released.
 
 ### Fixed
 
@@ -49,6 +52,12 @@ changes since the preceding stable tag.
   through a notary is faster: a request with 14 credentials dropped from 919 ms
   to 305 ms, close to the 287 ms it takes with a local key. Key rotation is
   still detected before each credential.
+
+### Security
+
+- `verify_vc` returns `False`, and `verify_vc_detailed` gives the new reason
+  `issuer_key_mismatch`, for a credential not signed by a key of its `issuer`. Before, a
+  credential naming any issuer verified when signed by any key.
 
 ## [2.5.1] - 2026-11-05
 
