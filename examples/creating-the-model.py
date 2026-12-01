@@ -4,10 +4,10 @@ from uuid import UUID
 from eqty_sdk import Context, Model, Signer, compute, init, set_active_signer
 from eqty_sdk.asset import Asset, Configuration, Dataset, Document
 
-gov_studio_project = UUID("00000000-0000-0000-0000-000000000000")
+guardian_project = UUID("00000000-0000-0000-0000-000000000000")
 
-# Create a local subcontext under the Governance Studio project and make it the default.
-project_ctx = Context.from_uuid(gov_studio_project)
+# Create a local subcontext under the Guardian project and make it the default.
+project_ctx = Context.from_uuid(guardian_project)
 model_ctx = Context.with_parent(project_ctx).new("Model Context")
 print(model_ctx)
 cfg = init(default_context=model_ctx)
