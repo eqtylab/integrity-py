@@ -63,9 +63,10 @@ new(subject: CID | DID | UUID, association_type: PyAssociationType, **kwargs) ->
 
 Create a new `Association` builder for the given subject and type.
 
-Args:
-subject: The `CID`, `DID`, or `UUID` the association is about.
-association_type: One of the `ASSOCIATION_TYPES` values.
+**Parameters:**
+
+- **subject** (`CID | DID | UUID`) – The `CID`, `DID`, or `UUID` the association is about.
+- **association_type** (`PyAssociationType`) – One of the `ASSOCIATION_TYPES` values.
 
 #### `eqty_sdk.statements.Association.with_context`
 

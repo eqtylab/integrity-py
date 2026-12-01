@@ -25,6 +25,11 @@ changes since the preceding stable tag.
   and differ from the default `from_object` CID for the same value.
   ([#82](https://github.com/eqtylab/integrity-py/pull/82))
 
+### Changed
+
+- Copying or pickling a `Computation` raises `TypeError`, as calling
+  `Computation()` already did. Use `Computation.new()`.
+
 ### Fixed
 
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing
@@ -32,6 +37,9 @@ changes since the preceding stable tag.
   through a notary is faster: a request with 14 credentials dropped from 919 ms
   to 305 ms, close to the 287 ms it takes with a local key. Key rotation is
   still detected before each credential.
+- The API reference shows class constructors, such as
+  `Declaration(subject_line, statement)`, and methods and attributes that have no
+  docstring, such as `Declaration.finalize()` and the `@compute` decorator.
 
 ## [2.5.1] - 2026-11-05
 

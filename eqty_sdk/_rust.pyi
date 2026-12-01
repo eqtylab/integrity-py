@@ -242,7 +242,10 @@ class Signer:
         """Returns the DID key of the signer.  # Returns * `&str` - The signer's DID key string"""
         ...
 
-    def __init__(self, name: str, did_key: str) -> None: ...
+    def __init__(self, name: str, did_key: str) -> None:
+        """Makes a signer handle from a name and DID key, without creating or loading a key. To create or load a signer, use `Signer.new`, `Signer.load` or `Signer.load_or_create`."""
+        ...
+
     @staticmethod
     def new(
         algorithm: Optional[SIGNER_ALGORITHMS] = None,

@@ -58,6 +58,24 @@ class Signatures(unittest.TestCase):
     def test_a_function_that_returns_none_keeps_it(self) -> None:
         self.assertIn("purge_blob_store() -> None", self.render("eqty_sdk.purge_blob_store"))
 
+    def test_classes_show_their_constructor_without_their_heading(self) -> None:
+        md = self.render("eqty_sdk.Declaration")
+        self.assertTrue(
+            md.startswith("```python\nDeclaration(subject_line: str, statement: str)\n")
+        )
+        self.assertNotRegex(md, re.compile(r"^#+ `eqty_sdk\.Declaration`$", re.M))
+        # The members keep the level they had without the dropped heading.
+        self.assertRegex(md, re.compile(r"^## `eqty_sdk\.Declaration\.to_json`$", re.M))
+
+    def test_a_class_signature_without_the_heading_can_be_turned_off(self) -> None:
+        md = r.render(self.pkg, "eqty_sdk.Declaration", {"show_root_signature": False})
+        self.assertNotIn("Declaration(subject_line", md)
+
+    def test_google_args_sections_become_parameter_lists(self) -> None:
+        md = self.render("eqty_sdk.compute")
+        self.assertIn("**Parameters:**", md)
+        self.assertNotRegex(md, re.compile(r"^Args:$", re.M))
+
     def test_signatures_stay_on_one_line_when_black_is_installed(self) -> None:
         md = self.render("eqty_sdk._rust.statements.add_association_statement")
         fence = re.search(r"```python\n(.*?)\n```", md, re.S)
@@ -322,6 +340,12 @@ class CodeTags(unittest.TestCase):
     def test_code_tags_become_backtick_spans(self) -> None:
         out = r.mdx_safe(r"<code>[Optional](#typing.Optional)\[[UUID](#uuid.UUID)\]</code>", {})
         self.assertEqual(out, "`Optional[UUID]`")
+
+    def test_brackets_that_are_not_links_are_kept(self) -> None:
+        out = r.mdx_safe(
+            r"<code>[Callable](#typing.Callable)\[..., [Any](#typing.Any)\]</code>", {}
+        )
+        self.assertEqual(out, "`Callable[..., Any]`")
 
 
 if __name__ == "__main__":

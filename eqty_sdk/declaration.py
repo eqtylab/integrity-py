@@ -14,21 +14,12 @@ class Declaration:
     subject_line: str
     statement: str
 
-    submitted_at: Optional[str] = None
-    submitted_by: Optional[str] = None
-    control_cid: List[str] = field(default_factory=list)
-    attachment_cid: List[str] = field(default_factory=list)
-    extra: Dict[str, str] = field(default_factory=dict)
+    submitted_at: Optional[str] = field(default=None, init=False)
+    submitted_by: Optional[str] = field(default=None, init=False)
+    control_cid: List[str] = field(default_factory=list, init=False)
+    attachment_cid: List[str] = field(default_factory=list, init=False)
+    extra: Dict[str, str] = field(default_factory=dict, init=False)
     _cid: Optional[CID] = field(default=None, init=False, repr=False)
-
-    def __init__(self, subject_line: str, statement: str):
-        self.subject_line = subject_line
-        self.statement = statement
-        self.submitted_by = None
-        self.attachment_cid = []
-        self.control_cid = []
-        self.extra = {}
-        self._cid = None
 
     @staticmethod
     def new(subject_line: str, statement: str) -> "Declaration":

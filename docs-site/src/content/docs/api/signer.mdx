@@ -31,6 +31,10 @@ set_active_signer(signer)
 ## Signer
 
 {/* generated api eqty_sdk._rust.Signer */}
+```python
+Signer(name: str, did_key: str)
+```
+
 Python-exposed signer information. Contains the name and DID key of a cryptographic signer.
 
 **Functions:**
@@ -46,6 +50,8 @@ Python-exposed signer information. Contains the name and DID key of a cryptograp
 
 - [**name**](#eqty_sdk_rustsignername) (`str`) – Returns the human-readable name of the signer. # Returns * `&str` - The signer's name
 - [**did_key**](#eqty_sdk_rustsignerdid_key) (`str`) – Returns the DID key of the signer. # Returns * `&str` - The signer's DID key string
+
+Makes a signer handle from a name and DID key, without creating or loading a key. To create or load a signer, use `Signer.new`, `Signer.load` or `Signer.load_or_create`.
 
 ### `eqty_sdk._rust.Signer.name`
 
