@@ -27,9 +27,8 @@ changes since the preceding stable tag.
 
 ### Changed
 
-- `integrity` from `v0.0.19` to the release with
-  [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70). Pinned to that PR's
-  commit until it's released.
+- `integrity` from `v0.0.19` to `v0.0.22`, which includes
+  [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70).
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
 - `verify_vc` and `verify_vc_detailed` judge a credential with `issuanceDate` at `at`
   too, as any other: `at_applied` is no longer `False` for them.
