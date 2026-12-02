@@ -16,22 +16,6 @@ changes since the preceding stable tag.
 
 ## [Unreleased]
 
-## [2.6.0] - 2026-12-01
-
-### Added
-
-- `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
-  and `Custom` canonicalizes a dict, list or JSON string with JCS (RFC 8785)
-  before hashing, so the CID ignores key order and formatting and matches JCS
-  CIDs computed elsewhere for the same JSON. These CIDs use the JSON-JCS codec
-  and differ from the default `from_object` CID for the same value.
-  ([#82](https://github.com/eqtylab/integrity-py/pull/82))
-
-### Changed
-
-- The docs, examples and package description call Governance Studio by its new
-  name, Guardian. ([#131](https://github.com/eqtylab/integrity-py/pull/131))
-
 ### Fixed
 
 - A manifest no longer includes credentials issued in other contexts. A signer now reuses
@@ -50,6 +34,25 @@ changes since the preceding stable tag.
   manifest file is written buffered, and a statement is stored with its credential in one
   transaction (a typical request manifest went from 145 fsyncs to 69). If signing fails,
   the statement is no longer stored without its credential.
+
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
+  and `Custom` canonicalizes a dict, list or JSON string with JCS (RFC 8785)
+  before hashing, so the CID ignores key order and formatting and matches JCS
+  CIDs computed elsewhere for the same JSON. These CIDs use the JSON-JCS codec
+  and differ from the default `from_object` CID for the same value.
+  ([#82](https://github.com/eqtylab/integrity-py/pull/82))
+
+### Changed
+
+- The docs, examples and package description call Governance Studio by its new
+  name, Guardian. ([#131](https://github.com/eqtylab/integrity-py/pull/131))
+
+### Fixed
+
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing
   key instead of building one before every credential, so writing a manifest
   through a notary is faster: a request with 14 credentials dropped from 919 ms
