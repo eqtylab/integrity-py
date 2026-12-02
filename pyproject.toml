@@ -38,7 +38,7 @@ build-backend = "maturin"
 [project]
 name = "eqty_sdk"
 version = "0.0.0" # replaced from the release tag by release.yml
-description = "Python SDK for generating cryptographically verifiable manifests, modeling asset lineage, signing outputs, and integrating with Governance Studio."
+description = "Python SDK for generating cryptographically verifiable manifests, modeling asset lineage, signing outputs, and integrating with Guardian."
 readme = { file = "pypi-readme.md", content-type = "text/markdown" }
 license = "Apache-2.0"
 license-files = ["LICENSE"]

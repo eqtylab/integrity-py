@@ -1,3 +1,5 @@
+"""`Compute`, which `@compute` runs a function through."""
+
 import inspect
 import json
 import logging
@@ -26,21 +28,27 @@ class Compute:
     Args:
         func: The function to be wrapped.
         metadata: Additional metadata associated with the computation.
+        _store: Whether to save the hashed values to the blob store.
+        ctx: The context to record into, in place of the active one.
+        **kwargs: `_skip_proof=True` skips the signed proofs.
 
     """
 
     @property
     def name(self) -> str:
+        """The computation's name, from `metadata["name"]`; `None` if it has none."""
         value = self.metadata.name
         return cast(str, value)
 
     @property
     def cid(self) -> str:
+        """The CID of the wrapped function's source code."""
         value = self._cid
         return cast(str, value)
 
     @property
     def source_code(self) -> str:
+        """The wrapped function's source code."""
         return self._source_code
 
     def __init__(
@@ -49,7 +57,7 @@ class Compute:
         metadata: Optional[Dict[str, Any]] = None,
         _store: Optional[bool] = None,
         ctx: Optional[Context] = None,
-        **kwargs,
+        **kwargs: Any,
     ) -> None:
         logger.debug("Initalizing Compute")
 
@@ -59,6 +67,7 @@ class Compute:
             metadata = {}
 
         self.metadata = Metadata(**metadata)
+        """The computation's metadata."""
 
         self._skip_proof = kwargs.pop("_skip_proof", None)
 

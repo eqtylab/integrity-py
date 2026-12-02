@@ -16,15 +16,6 @@ changes since the preceding stable tag.
 
 ## [Unreleased]
 
-### Added
-
-- `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
-  and `Custom` canonicalizes a dict, list or JSON string with JCS (RFC 8785)
-  before hashing, so the CID ignores key order and formatting and matches JCS
-  CIDs computed elsewhere for the same JSON. These CIDs use the JSON-JCS codec
-  and differ from the default `from_object` CID for the same value.
-  ([#82](https://github.com/eqtylab/integrity-py/pull/82))
-
 ### Changed
 
 - `integrity` from `v0.0.19` to `v0.0.22`, which includes
@@ -43,11 +34,35 @@ changes since the preceding stable tag.
 - `verify_statement` returns `True` for a credential registration whose credential
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
+  and `Custom` canonicalizes a dict, list or JSON string with JCS (RFC 8785)
+  before hashing, so the CID ignores key order and formatting and matches JCS
+  CIDs computed elsewhere for the same JSON. These CIDs use the JSON-JCS codec
+  and differ from the default `from_object` CID for the same value.
+  ([#82](https://github.com/eqtylab/integrity-py/pull/82))
+
+### Changed
+
+- The docs, examples and package description call Governance Studio by its new
+  name, Guardian. ([#131](https://github.com/eqtylab/integrity-py/pull/131))
+
+### Fixed
+
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing
   key instead of building one before every credential, so writing a manifest
   through a notary is faster: a request with 14 credentials dropped from 919 ms
   to 305 ms, close to the 287 ms it takes with a local key. Key rotation is
   still detected before each credential.
+  ([#123](https://github.com/eqtylab/integrity-py/pull/123))
+- The API reference shows class constructors, such as
+  `Declaration(subject_line, statement)`, and methods and attributes that have no
+  docstring, such as `Declaration.finalize()` and the `@compute` decorator.
+  ([#131](https://github.com/eqtylab/integrity-py/pull/131))
 
 ## [2.5.1] - 2026-11-05
 
@@ -420,7 +435,8 @@ Initial stable tag in this repository, establishing the Rust-backed Python SDK.
   [#26](https://github.com/eqtylab/integrity-py/pull/26),
   [#27](https://github.com/eqtylab/integrity-py/pull/27))
 
-[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...main
+[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.6.0...main
+[2.6.0]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...v2.6.0
 [2.5.1]: https://github.com/eqtylab/integrity-py/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/eqtylab/integrity-py/compare/v2.4.2...v2.5.0
 [2.4.2]: https://github.com/eqtylab/integrity-py/compare/v2.4.1...v2.4.2
