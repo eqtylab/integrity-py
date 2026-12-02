@@ -410,9 +410,9 @@ pub fn verify_vc(
 /// a dict: `valid` (bool), `reason` (None when valid, otherwise a code), `detail`
 /// (the verifier's message, or None) and `at_applied` (bool). `at_applied` says
 /// whether the credential's dates were judged at `at` (or now, without `at`). It
-/// is False when the credential was never checked (`malformed`,
-/// `subject_mismatch`, or `unverifiable` when verification failed for an
-/// internal reason before any check).
+/// is False when they never were: `malformed`, `subject_mismatch`,
+/// `issuer_key_mismatch` (checked before the dates), or `unverifiable` when
+/// verification failed for an internal reason before any check.
 ///
 /// Every reason is a rejection, never "not checked": a credential's suite,
 /// contexts, key and shape are part of it, so an altered credential can produce
@@ -425,7 +425,8 @@ pub fn verify_vc(
 /// - `invalid_signature`: the signature does not verify under the key the proof
 ///   names.
 /// - `issuer_key_mismatch`: no proof was made with a key of the credential's
-///   `issuer`, so the credential could have been signed by anyone.
+///   `issuer`, so the credential could have been signed by anyone. Its dates
+///   and signature were not checked.
 /// - `missing_proof`: the credential has no proof.
 /// - `invalid_proof`: the proof does not fit the key or algorithm it names.
 /// - `malformed`: the credential does not parse as a credential (for example a

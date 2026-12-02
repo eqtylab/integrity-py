@@ -12,7 +12,7 @@ name = "eqty_sdk"
 crate-type = ["cdylib"]
 
 [dependencies]
-integrity = { git = "https://github.com/eqtylab/integrity", rev = "1a4ac61b745c2cae31dde02f57a53ee6bf15eba5", default-features = false, features = ["cid", "jsonld", "vc", "dsse", "lineage", "signer-ed25519", "signer-p256", "signer-secp256k1", "signer-auth-service", "signer-vcomp-notary", "blob-local", "intoto-attestation", "sigstore", "model-signing"] }
+integrity = { git = "https://github.com/eqtylab/integrity", rev = "e22a2ab0459eb1d46370295fa2c957f7345820d6", default-features = false, features = ["cid", "jsonld", "vc", "dsse", "lineage", "signer-ed25519", "signer-p256", "signer-secp256k1", "signer-auth-service", "signer-vcomp-notary", "blob-local", "intoto-attestation", "sigstore", "model-signing"] }
 
 anyhow = { version = "1", features = ["backtrace"] }
 async-trait = "0.1"

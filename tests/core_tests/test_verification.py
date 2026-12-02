@@ -324,7 +324,9 @@ class VerifyVcDetailedTests(unittest.TestCase):
 
     def test_a_credential_not_signed_by_its_issuer(self):
         self.assertFalse(verify_vc(json.dumps(FORGED_ISSUER_VC)))
-        self.assertEqual(self.reason(FORGED_ISSUER_VC), "issuer_key_mismatch")
+        result = verify_vc_detailed(json.dumps(FORGED_ISSUER_VC))
+        self.assertEqual(result["reason"], "issuer_key_mismatch")
+        self.assertFalse(result["at_applied"])
 
     def test_subject_mismatch(self):
         self.assertEqual(self.reason(VALID_VC, "urn:cid:some-other-statement"), "subject_mismatch")

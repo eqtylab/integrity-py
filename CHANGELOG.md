@@ -57,8 +57,9 @@ changes since the preceding stable tag.
 ### Security
 
 - `verify_vc` returns `False`, and `verify_vc_detailed` gives the new reason
-  `issuer_key_mismatch`, for a credential not signed by a key of its `issuer`. Before, a
-  credential naming any issuer verified when signed by any key.
+  `issuer_key_mismatch`, for a credential not signed by a key of its `issuer`. It is checked
+  before the dates, so `at_applied` is `False` for it. Before, a credential naming any
+  issuer verified when signed by any key.
   ([#129](https://github.com/eqtylab/integrity-py/pull/129))
 
 ## [2.5.1] - 2026-11-05
