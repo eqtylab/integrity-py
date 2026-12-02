@@ -6,6 +6,7 @@ use crate::{
     CID,
 };
 
+/// Registers a DID statement for `did`.
 #[pyfunction]
 #[pyo3(signature = (did, *, _skip_proof=None, context=None))]
 pub fn add_did_statement(

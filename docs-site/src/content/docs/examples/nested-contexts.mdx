@@ -1,9 +1,9 @@
 ---
 title: "Nested Contexts"
-description: "Use this example when a Governance Studio project should be the root of the graph tree, but you still want local subcontexts below it for project-level state and individual runs."
+description: "Use this example when a Guardian project should be the root of the graph tree, but you still want local subcontexts below it for project-level state and individual runs."
 ---
 
-Use this example when a Governance Studio project should be the root of the graph tree, but you still want local subcontexts below it for project-level state and individual runs.
+Use this example when a Guardian project should be the root of the graph tree, but you still want local subcontexts below it for project-level state and individual runs.
 
 Context graphs are built hierarchically. If data is registered in a parent graph and then referenced by CID in a child graph, the child graph can automatically pull that parent data into its own lineage. This is useful for keeping higher-level shared assets, such as project specs, prompts, or baseline models, in a parent context while allowing multiple child contexts to reuse them without re-registering the same logical object in each graph.
 
@@ -19,10 +19,10 @@ from uuid import UUID
 from eqty_sdk import Context, Model, Signer, compute, init, set_active_signer
 from eqty_sdk.asset import Asset, Configuration, Dataset, Document
 
-gov_studio_project = UUID("00000000-0000-0000-0000-000000000000")
+guardian_project = UUID("00000000-0000-0000-0000-000000000000")
 
-# Create a local subcontext under the Governance Studio project and make it the default.
-project_ctx = Context.from_uuid(gov_studio_project)
+# Create a local subcontext under the Guardian project and make it the default.
+project_ctx = Context.from_uuid(guardian_project)
 model_ctx = Context.with_parent(project_ctx).new("Model Context")
 print(model_ctx)
 cfg = init(default_context=model_ctx)
@@ -69,7 +69,7 @@ from eqty_sdk import CID, Computation, Context, Dataset, Model, Signer, init, se
 # UUID from `creating-the-model.py` actual UUID will vary
 model_context_uuid = UUID("fea03473-4614-464f-a2de-3cbfdef603bb")
 
-# Recreate the same default subcontext under the Governance Studio project.
+# Recreate the same default subcontext under the Guardian project.
 model_ctx = Context.from_uuid(model_context_uuid)
 ctx = Context.with_parent(model_ctx).new("Using the Model")
 cfg = init(default_context=ctx)
@@ -105,8 +105,8 @@ run_ctx.export(Path("./manifests/run-ctx.json"))
 
 Notes:
 
-- `Context.from_uuid(...)` takes the Governance Studio project UUID that should be the root of the graph tree.
-- `Context.with_parent(gov_ctx).new("...")` creates a local child context under the Governance Studio project. That child becomes the default context for the process in this example.
-- `Context.with_parent(cfg.get_default_context()).new("...")` creates a run-specific child context, which is therefore a grandchild of the Governance Studio project.
+- `Context.from_uuid(...)` takes the Guardian project UUID that should be the root of the graph tree.
+- `Context.with_parent(project_ctx).new("...")` creates a local child context under the Guardian project. That child becomes the default context for the process in this example.
+- `Context.with_parent(cfg.get_default_context()).new("...")` creates a run-specific child context, which is therefore a grandchild of the Guardian project.
 - The first script registers the default subcontext and its shared model to `http://localhost:3050`.
 - The second script creates a run context under that default subcontext, references the shared model by CID, and registers the run context to the same service.

@@ -5,12 +5,20 @@ description: "A UUID is a stable random identifier for objects that are not cont
 
 A UUID is a stable random identifier for objects that are not content-addressed.
 
-In `eqty_sdk`, UUIDs are useful for entities and references that need identity without being derived from file or object content. They show up in places such as `Entity`, contexts linked to Governance Studio projects, and low-level statements that need to identify something by persistent ID rather than by CID.
+In `eqty_sdk`, UUIDs are useful for entities and references that need identity without being derived from file or object content. They show up in places such as `Entity`, contexts linked to Guardian projects, and low-level statements that need to identify something by persistent ID rather than by CID.
 
 You should care about UUIDs when you are working with external system identifiers, entity-style records, or context/project mapping. If your workflow is mostly asset-based, you will usually work with CIDs more often than UUIDs.
 
 {/* generated api eqty_sdk._rust.UUID */}
+```python
+UUID(uuid: str)
+```
+
 A simple wrapper around a UUID string. Provides a typed wrapper for UUID strings with property access and string conversion.
+
+**Functions:**
+
+- [**startswith**](#eqty_sdk_rustuuidstartswith) – Whether the UUID string, `urn:uuid:` included, starts with `prefix`.
 
 **Attributes:**
 
@@ -25,4 +33,12 @@ uuid: str
 ```
 
 The formatted UUID string.
+
+## `eqty_sdk._rust.UUID.startswith`
+
+```python
+startswith(prefix: str) -> bool
+```
+
+Whether the UUID string, `urn:uuid:` included, starts with `prefix`.
 {/* end generated */}

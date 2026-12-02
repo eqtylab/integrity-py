@@ -6,6 +6,7 @@ use crate::{
     CID,
 };
 
+/// Registers a data statement for the CIDs in `data`.
 #[pyfunction]
 #[pyo3(signature = (data, *, _skip_proof=None, context=None))]
 pub fn add_data_statement(

@@ -6,6 +6,8 @@ use crate::{
     CID,
 };
 
+/// Registers a governance statement that links `subject` to `document`, the CID of a
+/// governance document such as a finalized `Declaration`.
 #[pyfunction]
 #[pyo3(signature = (subject, document, *, _skip_proof=None, context=None))]
 pub fn add_governance_statement(

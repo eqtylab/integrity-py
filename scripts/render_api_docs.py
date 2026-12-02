@@ -30,6 +30,8 @@ griffe2md writes Markdown for MkDocs. These rewrites make it MDX and make it fit
   4. Signatures: see fix_signatures.
   5. `<code>X</code>` spans become `X` in backticks; MDX parses the tag as JSX, which archives
      strip.
+  6. A list entry for a name with no docstring, such as `- [**cid**](#...) –`, loses the dash
+     that would have come before its description.
 """
 
 from __future__ import annotations
@@ -67,7 +69,8 @@ FIX_IMPORT = (
 # The options every directive starts from; a directive's own options override them.
 DEFAULTS = {
     **griffe2md.default_config,
-    "filters": ["!^_"],
+    # A module's `logger` is not part of its API.
+    "filters": ["!^_", "!^logger$"],
     "heading_level": 2,
     # griffe2md wraps any signature longer than this with Black whenever Black is importable,
     # which the Poetry dev group installs. One line per signature keeps the output the same
@@ -80,7 +83,11 @@ DEFAULTS = {
     "show_root_heading": False,
     "show_root_members_full_path": True,
     "show_signature_annotations": True,
-    "show_if_no_docstring": False,
+    "show_if_no_docstring": True,
+    # Ours, not griffe2md's; render() reads it. griffe2md writes a class's signature only
+    # under the class's own heading, which the pages hide: their title names the class. On,
+    # the signature is kept without the heading.
+    "show_root_signature": True,
 }
 
 HEADING = re.compile(r"^#{1,6} `([^`]+)`\s*$", re.M)
@@ -88,7 +95,8 @@ AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
 CODE_XREF = re.compile(r"<code>\[([^\]]+)\]\(#[^)]*\)</code>")
 # A code span can hold several cross-references, as in `Optional[UUID]`.
 CODE_SPAN = re.compile(r"<code>.*?</code>")
-LINK_IN_CODE = re.compile(r"\[([^\]]+)\]\(#[^)]*\)")
+# No `[` in the text, so that in `\[..., [Any](#typing.Any)\]` only `[Any](...)` matches.
+LINK_IN_CODE = re.compile(r"\[([^\[\]]+)\]\(#[^)]*\)")
 ANCHOR = re.compile(r"\]\(#([^)\s]+)\)")
 BLOCK = re.compile(
     r"^\{/\* generated (?P<kind>api|file) (?P<key>\S+)(?: (?P<lang>\w+))? \*/\}\n"
@@ -100,6 +108,7 @@ OPEN = re.compile(r"^\{/\* generated ", re.M)
 END = re.compile(r"^\{/\* end generated \*/\}$", re.M)
 CODE_TAG = re.compile(r"<code>(.*?)</code>")
 MD_ESCAPE = re.compile(r"\\([\[\]_*])")
+EMPTY_DESCRIPTION = re.compile(r"^(- .*) –$", re.M)
 
 
 def slug(text: str) -> str:
@@ -112,6 +121,7 @@ def mdx_safe(markdown: str, heading_ids: dict[str, str]) -> str:
     markdown = CODE_XREF.sub(r"`\1`", markdown)
     markdown = CODE_SPAN.sub(lambda m: LINK_IN_CODE.sub(r"\1", m.group(0)), markdown)
     markdown = CODE_TAG.sub(lambda m: "`" + MD_ESCAPE.sub(r"\1", m.group(1)) + "`", markdown)
+    markdown = EMPTY_DESCRIPTION.sub(r"\1", markdown)
     return ANCHOR.sub(
         lambda m: f"](#{heading_ids[m.group(1)]})" if m.group(1) in heading_ids else m.group(0),
         markdown,
@@ -233,9 +243,29 @@ def fix_signatures(obj: griffe.Object, markdown: str) -> str:
 
 
 def load_package() -> griffe.Module:
+    # Without a parser, griffe2md prints an `Args:` section as plain text.
     return griffe.load(
-        "eqty_sdk", search_paths=[str(ROOT)], find_stubs_package=True, allow_inspection=False
+        "eqty_sdk",
+        search_paths=[str(ROOT)],
+        find_stubs_package=True,
+        allow_inspection=False,
+        docstring_parser="google",
     )
+
+
+def _drop_external_imports(module: griffe.Module) -> None:
+    """Remove imports of other packages, such as `import inspect`, from `module` and the
+    modules under it. griffe2md sorts a module's members by line number before it leaves out
+    the imports, and an import of a package griffe did not load has none, so it fails. The
+    imports are never shown.
+    """
+    package = module.package.path + "."
+    for name, member in list(module.members.items()):
+        if member.is_alias:
+            if not member.target_path.startswith(package):
+                del module.members[name]
+        elif member.is_module:
+            _drop_external_imports(member)
 
 
 def load_table() -> list[dict]:
@@ -278,6 +308,7 @@ def render(
     be fixed by editing today's code or pages.
     """
     config = {**(DEFAULTS if defaults is None else defaults), **options}
+    signature = config.pop("show_root_signature", False)
 
     def fail(problem: str, advice: str) -> NoReturn:
         raise SystemExit(f"render_api_docs: {problem}." + (f" {advice}" if advise else ""))
@@ -297,7 +328,16 @@ def render(
         )
     for err in _broken_reexports(obj, config):
         fail(str(err).rstrip("."), FIX_IMPORT)
-    return fix_signatures(obj, griffe2md.render_object_docs(obj, config)).rstrip() + "\n"
+    if obj.is_module:
+        _drop_external_imports(obj)
+    if signature and obj.is_class and not config["show_root_heading"]:
+        # Render with the heading one level up, then drop it: the signature under it stays,
+        # and the members keep the levels they would have had without it.
+        config = {**config, "show_root_heading": True, "heading_level": config["heading_level"] - 1}
+        markdown = griffe2md.render_object_docs(obj, config).split("\n", 1)[1].lstrip("\n")
+    else:
+        markdown = griffe2md.render_object_docs(obj, config)
+    return fix_signatures(obj, markdown).rstrip() + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:

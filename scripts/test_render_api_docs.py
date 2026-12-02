@@ -38,7 +38,7 @@ class Signatures(unittest.TestCase):
 
     def test_unannotated_kwargs_do_not_inherit_the_previous_type(self) -> None:
         cases = {
-            "eqty_sdk.asset.asset.TypedAsset.from_object": "from_object(obj: Any, _store: Optional[bool] = None, **kwargs) -> TypedAssetT",
+            "eqty_sdk.asset.asset.TypedAsset.from_object": "from_object(obj: Any, _store: Optional[bool] = None, is_json: bool = False, **kwargs) -> TypedAssetT",
             "eqty_sdk.asset.asset.TypedAsset.from_cid": "from_cid(cid: CID, **kwargs) -> TypedAssetT",
             "eqty_sdk.statements.Association": "new(subject: CID | DID | UUID, association_type: PyAssociationType, **kwargs) -> Association",
         }
@@ -52,11 +52,29 @@ class Signatures(unittest.TestCase):
         md = self.render("eqty_sdk.compute")
         self.assertNotRegex(md, re.compile(r"^Compute\(.*\) -> None$", re.M))
         self.assertRegex(
-            md, re.compile(r"^Compute\(func: Callable\[\.\.\., Any\], .*\*\*kwargs\)$", re.M)
+            md, re.compile(r"^Compute\(func: Callable\[\.\.\., Any\], .*\*\*kwargs: Any\)$", re.M)
         )
 
     def test_a_function_that_returns_none_keeps_it(self) -> None:
         self.assertIn("purge_blob_store() -> None", self.render("eqty_sdk.purge_blob_store"))
+
+    def test_classes_show_their_constructor_without_their_heading(self) -> None:
+        md = self.render("eqty_sdk.Declaration")
+        self.assertTrue(
+            md.startswith("```python\nDeclaration(subject_line: str, statement: str)\n")
+        )
+        self.assertNotRegex(md, re.compile(r"^#+ `eqty_sdk\.Declaration`$", re.M))
+        # The members keep the level they had without the dropped heading.
+        self.assertRegex(md, re.compile(r"^## `eqty_sdk\.Declaration\.to_json`$", re.M))
+
+    def test_a_class_signature_without_the_heading_can_be_turned_off(self) -> None:
+        md = r.render(self.pkg, "eqty_sdk.Declaration", {"show_root_signature": False})
+        self.assertNotIn("Declaration(subject_line", md)
+
+    def test_google_args_sections_become_parameter_lists(self) -> None:
+        md = self.render("eqty_sdk.compute")
+        self.assertIn("**Parameters:**", md)
+        self.assertNotRegex(md, re.compile(r"^Args:$", re.M))
 
     def test_signatures_stay_on_one_line_when_black_is_installed(self) -> None:
         md = self.render("eqty_sdk._rust.statements.add_association_statement")
@@ -322,6 +340,16 @@ class CodeTags(unittest.TestCase):
     def test_code_tags_become_backtick_spans(self) -> None:
         out = r.mdx_safe(r"<code>[Optional](#typing.Optional)\[[UUID](#uuid.UUID)\]</code>", {})
         self.assertEqual(out, "`Optional[UUID]`")
+
+    def test_entries_without_a_description_lose_the_dash(self) -> None:
+        out = r.mdx_safe("- [**cid**](#x) –\n- [**to_json**](#y) – Convert to JSON.\n", {})
+        self.assertEqual(out, "- [**cid**](#x)\n- [**to_json**](#y) – Convert to JSON.\n")
+
+    def test_brackets_that_are_not_links_are_kept(self) -> None:
+        out = r.mdx_safe(
+            r"<code>[Callable](#typing.Callable)\[..., [Any](#typing.Any)\]</code>", {}
+        )
+        self.assertEqual(out, "`Callable[..., Any]`")
 
 
 if __name__ == "__main__":

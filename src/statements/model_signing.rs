@@ -13,6 +13,10 @@ use serde_json::Value;
 
 use crate::{resolve_timestamp, with_cfg, Context, CID};
 
+/// Signs the model files in the collection `collection_cid` with the active signer, as an
+/// in-toto statement in a Sigstore bundle, and registers the bundle as a statement.
+/// `model_signing_name` names the model in the in-toto statement. Returns that statement's CID
+/// only, with no separate proof.
 #[pyfunction]
 #[pyo3(signature = (collection_cid, model_signing_name, *, context=None))]
 pub fn add_model_signing_statement(

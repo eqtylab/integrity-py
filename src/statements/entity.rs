@@ -6,6 +6,7 @@ use crate::{
     CID,
 };
 
+/// Registers an entity statement for `entity`.
 #[pyfunction]
 #[pyo3(signature = (entity, *, _skip_proof=None, context=None))]
 pub fn add_entity_statement(

@@ -11,27 +11,37 @@ logger = logging.getLogger("eqty.sdk.declaration")
 
 @dataclass
 class Declaration:
+    """A governance document: a statement, with the CIDs of its controls and attachments.
+
+    Build it, call `finalize()`, then link it to an asset with `add_declaration()`, which
+    records a governance statement.
+
+    Args:
+        subject_line: A one-line summary of the declaration.
+        statement: The text of the declaration.
+
+    """
+
     subject_line: str
+    """A one-line summary of the declaration."""
     statement: str
+    """The text of the declaration."""
 
-    submitted_at: Optional[str] = None
-    submitted_by: Optional[str] = None
-    control_cid: List[str] = field(default_factory=list)
-    attachment_cid: List[str] = field(default_factory=list)
-    extra: Dict[str, str] = field(default_factory=dict)
+    submitted_at: Optional[str] = field(default=None, init=False)
+    """When `finalize()` was called, as an RFC 3339 UTC timestamp; `None` before then."""
+    submitted_by: Optional[str] = field(default=None, init=False)
+    """The DID key of the signer that was active at `finalize()`; `None` before then."""
+    control_cid: List[str] = field(default_factory=list, init=False)
+    """The CIDs of the controls the declaration concerns."""
+    attachment_cid: List[str] = field(default_factory=list, init=False)
+    """The CIDs of the declaration's attachments."""
+    extra: Dict[str, str] = field(default_factory=dict, init=False)
+    """Any other fields, by name."""
     _cid: Optional[CID] = field(default=None, init=False, repr=False)
-
-    def __init__(self, subject_line: str, statement: str):
-        self.subject_line = subject_line
-        self.statement = statement
-        self.submitted_by = None
-        self.attachment_cid = []
-        self.control_cid = []
-        self.extra = {}
-        self._cid = None
 
     @staticmethod
     def new(subject_line: str, statement: str) -> "Declaration":
+        """The same as the constructor."""
         declaration = Declaration(subject_line, statement)
         return declaration
 
@@ -51,6 +61,11 @@ class Declaration:
         return self
 
     def finalize(self) -> "Declaration":
+        """Stamps the declaration with the time and the signer, and computes its CID.
+
+        The signer is the active signer's DID key. The declaration's JSON is saved to the blob
+        store. Call it after the last change.
+        """
         self.submitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         self.submitted_by = signer.get_active_signer_did_key()
 
@@ -61,6 +76,7 @@ class Declaration:
         return self
 
     def cid(self) -> CID:
+        """The CID that `finalize()` computed. Raises `RuntimeError` before `finalize()`."""
         if self._cid is not None:
             return self._cid
         raise RuntimeError("you must call .finalize() before you can access the declarations cid.")

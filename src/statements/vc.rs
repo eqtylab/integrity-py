@@ -8,6 +8,8 @@ use pyo3::{pyfunction, PyResult, Python};
 
 use crate::{config::ActiveSigner, with_cfg, Context, CID};
 
+/// Issues a verifiable credential for `subject` with the active signer, and registers it as a
+/// credential statement. Returns that statement's CID only, with no separate proof.
 #[pyfunction]
 #[pyo3(signature = (subject, *, timestamp=None, context=None))]
 pub fn add_vc_statement(

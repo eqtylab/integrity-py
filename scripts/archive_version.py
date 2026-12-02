@@ -251,6 +251,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         defaults = {
             **r.DEFAULTS,
+            # The old site wrote no class signature without the class heading, and left out
+            # every member with no docstring.
+            "show_root_signature": False,
+            "show_if_no_docstring": False,
             **MKDOCSTRINGS,
             **renderer_options(handler["handlers"]["python"].get("options", {})),
         }

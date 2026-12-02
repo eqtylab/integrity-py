@@ -15,6 +15,8 @@ Each function writes a statement to `context`, or the default context, and retur
 ```python
 add_data_statement(data: List[_CID], *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers a data statement for the CIDs in `data`.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_association_statement */}
@@ -23,6 +25,8 @@ add_data_statement(data: List[_CID], *, _skip_proof: Optional[bool] = None, cont
 ```python
 add_association_statement(subject: str, association: List[str], association_type: _PyAssociationType, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers an association statement: `subject` relates to each CID in `association` in the way `association_type` names.
 {/* end generated */}
 
 ### Association Types
@@ -63,9 +67,10 @@ new(subject: CID | DID | UUID, association_type: PyAssociationType, **kwargs) ->
 
 Create a new `Association` builder for the given subject and type.
 
-Args:
-subject: The `CID`, `DID`, or `UUID` the association is about.
-association_type: One of the `ASSOCIATION_TYPES` values.
+**Parameters:**
+
+- **subject** (`CID | DID | UUID`) – The `CID`, `DID`, or `UUID` the association is about.
+- **association_type** (`PyAssociationType`) – One of the `ASSOCIATION_TYPES` values.
 
 #### `eqty_sdk.statements.Association.with_context`
 
@@ -98,6 +103,8 @@ Write the association statement and return `self`.
 ```python
 add_computation_statement(inputs: List[_CID], outputs: List[_CID], computation: Optional[_CID] = None, *, operated_by: Optional[str] = None, executed_on: Optional[str] = None, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers a computation statement that links the `inputs` CIDs to the `outputs` CIDs, with `computation` as the CID of the code that ran, if given. `operated_by` defaults to the active signer's DID. With a notary signer, `operated_by` and `executed_on` default to the notary's.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_did_statement */}
@@ -106,6 +113,8 @@ add_computation_statement(inputs: List[_CID], outputs: List[_CID], computation: 
 ```python
 add_did_statement(did: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers a DID statement for `did`.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_entity_statement */}
@@ -114,6 +123,8 @@ add_did_statement(did: str, *, _skip_proof: Optional[bool] = None, context: Opti
 ```python
 add_entity_statement(entity: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers an entity statement for `entity`.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_metadata_statement */}
@@ -122,6 +133,8 @@ add_entity_statement(entity: str, *, _skip_proof: Optional[bool] = None, context
 ```python
 add_metadata_statement(subject: str, metadata: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers a metadata statement that attaches `metadata`, a JSON string, to `subject`, and saves the JSON to the blob store. Fails if `metadata` is not valid JSON.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_storage_statement */}
@@ -140,6 +153,8 @@ Adds a storage statement linking data to a storage location.
 ```python
 add_governance_statement(subject: str, document: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None) -> List[_CID]
 ```
+
+Registers a governance statement that links `subject` to `document`, the CID of a governance document such as a finalized `Declaration`.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_vc_statement */}
@@ -148,6 +163,8 @@ add_governance_statement(subject: str, document: str, *, _skip_proof: Optional[b
 ```python
 add_vc_statement(subject: str, *, timestamp: Optional[str] = None, context: Optional[_Context] = None) -> _CID
 ```
+
+Issues a verifiable credential for `subject` with the active signer, and registers it as a credential statement. Returns that statement's CID only, with no separate proof.
 {/* end generated */}
 
 {/* generated api eqty_sdk._rust.statements.add_model_signing_statement */}
@@ -156,4 +173,6 @@ add_vc_statement(subject: str, *, timestamp: Optional[str] = None, context: Opti
 ```python
 add_model_signing_statement(collection_cid: str, model_signing_name: str, *, context: Optional[_Context] = None) -> _CID
 ```
+
+Signs the model files in the collection `collection_cid` with the active signer, as an in-toto statement in a Sigstore bundle, and registers the bundle as a statement. `model_signing_name` names the model in the in-toto statement. Returns that statement's CID only, with no separate proof.
 {/* end generated */}
