@@ -16,6 +16,25 @@ changes since the preceding stable tag.
 
 ## [Unreleased]
 
+### Changed
+
+- `integrity` from `v0.0.19` to `v0.0.22`, which includes
+  [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70).
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- `verify_vc` and `verify_vc_detailed` judge a credential with `issuanceDate` at `at`
+  too, as any other: `at_applied` is no longer `False` for them.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- **Breaking:** `verify_vc_detailed` no longer reports `legacy_rejected`. A credential with
+  `issuanceDate` that does not verify gets the specific reason, such as
+  `invalid_signature`.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+
+### Fixed
+
+- `verify_statement` returns `True` for a credential registration whose credential
+  has `issuanceDate`. Before, every such registration returned `False`.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+
 ## [2.6.0] - 2026-12-01
 
 ### Added

@@ -108,130 +108,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
 
 [[package]]
-name = "async-attributes"
-version = "1.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3203e79f4dd9bdda415ed03cf14dae5a2bf775c683a00f94e9cd1faf0f596e5"
-dependencies = [
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "async-channel"
-version = "1.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81953c529336010edd6d8e358f886d9581267795c61b19475b71314bffa46d35"
-dependencies = [
- "concurrent-queue",
- "event-listener 2.5.3",
- "futures-core",
-]
-
-[[package]]
-name = "async-channel"
-version = "2.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "924ed96dd52d1b75e9c1a3e6275715fd320f5f9439fb5a4a11fa51f4221158d2"
-dependencies = [
- "concurrent-queue",
- "event-listener-strategy",
- "futures-core",
- "pin-project-lite",
-]
-
-[[package]]
-name = "async-executor"
-version = "1.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c96bf972d85afc50bf5ab8fe2d54d1586b4e0b46c97c50a0c9e71e2f7bcd812a"
-dependencies = [
- "async-task",
- "concurrent-queue",
- "fastrand",
- "futures-lite",
- "pin-project-lite",
- "slab",
-]
-
-[[package]]
-name = "async-global-executor"
-version = "2.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05b1b633a2115cd122d73b955eadd9916c18c8f510ec9cd1686404c60ad1c29c"
-dependencies = [
- "async-channel 2.5.0",
- "async-executor",
- "async-io",
- "async-lock",
- "blocking",
- "futures-lite",
- "once_cell",
-]
-
-[[package]]
-name = "async-io"
-version = "2.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc"
-dependencies = [
- "autocfg",
- "cfg-if",
- "concurrent-queue",
- "futures-io",
- "futures-lite",
- "parking",
- "polling",
- "rustix",
- "slab",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "async-lock"
-version = "3.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "290f7f2596bd5b78a9fec8088ccd89180d7f9f55b94b0576823bbbdc72ee8311"
-dependencies = [
- "event-listener 5.4.1",
- "event-listener-strategy",
- "pin-project-lite",
-]
-
-[[package]]
-name = "async-std"
-version = "1.13.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c8e079a4ab67ae52b7403632e4618815d6db36d2a010cfe41b02c1b1578f93b"
-dependencies = [
- "async-attributes",
- "async-channel 1.9.0",
- "async-global-executor",
- "async-io",
- "async-lock",
- "crossbeam-utils",
- "futures-channel",
- "futures-core",
- "futures-io",
- "futures-lite",
- "gloo-timers",
- "kv-log-macro",
- "log",
- "memchr",
- "once_cell",
- "pin-project-lite",
- "pin-utils",
- "slab",
- "wasm-bindgen-futures",
-]
-
-[[package]]
-name = "async-task"
-version = "4.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de"
-
-[[package]]
 name = "async-trait"
 version = "0.1.89"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -321,12 +197,6 @@ dependencies = [
  "const-str",
  "match-lookup",
 ]
-
-[[package]]
-name = "base64"
-version = "0.12.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3441f0f7b02788e948e47f457ca01f1d7e6d92c693bc132c22b087d3141c03ff"
 
 [[package]]
 name = "base64"
@@ -421,28 +291,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "blake2b_simd"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b79834656f71332577234b50bfc009996f7449e0c056884e6a02492ded0ca2f3"
-dependencies = [
- "arrayref",
- "arrayvec 0.7.6",
- "constant_time_eq 0.4.2",
-]
-
-[[package]]
-name = "blake2s_simd"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee29928bad1e3f94c9d1528da29e07a1d3d04817ae8332de1e8b846c8439f4b3"
-dependencies = [
- "arrayref",
- "arrayvec 0.7.6",
- "constant_time_eq 0.4.2",
-]
-
-[[package]]
 name = "blake3"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -474,19 +322,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
 dependencies = [
  "generic-array",
-]
-
-[[package]]
-name = "blocking"
-version = "1.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e83f8d02be6967315521be875afa792a316e28d57b5a2d401897e2a7921b7f21"
-dependencies = [
- "async-channel 2.5.0",
- "async-task",
- "futures-io",
- "futures-lite",
- "piper",
 ]
 
 [[package]]
@@ -577,34 +412,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
 
 [[package]]
-name = "cacaos"
-version = "0.5.1"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "async-trait",
- "hex",
- "http 0.2.12",
- "iri-string 0.6.0",
- "libipld",
- "serde",
- "serde_with 2.3.3",
- "siwe",
- "thiserror 1.0.69",
- "time",
- "url",
-]
-
-[[package]]
-name = "cached"
-version = "0.30.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af4dfac631a8e77b2f327f7852bb6172771f5279c4512efe79fad6067b37be3d"
-dependencies = [
- "hashbrown 0.11.2",
- "once_cell",
-]
-
-[[package]]
 name = "cc"
 version = "1.2.56"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -676,19 +483,6 @@ checksum = "57663b653d948a338bfb3eeba9bb2fd5fcfaecb9e199e87e1eda4d9e8b240fd9"
 dependencies = [
  "ciborium-io",
  "half 2.7.1",
-]
-
-[[package]]
-name = "cid"
-version = "0.8.6"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "multibase 0.9.2",
- "multihash 0.16.3",
- "no_std_io2",
- "serde",
- "serde_bytes",
- "unsigned-varint 0.7.2",
 ]
 
 [[package]]
@@ -768,12 +562,6 @@ checksum = "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973"
 dependencies = [
  "crossbeam-utils",
 ]
-
-[[package]]
-name = "const-oid"
-version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4c78c047431fee22c1a7bb92e00ad095a02a983affe4d8a72e2a2c62c1b94f3"
 
 [[package]]
 name = "const-oid"
@@ -937,16 +725,6 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
 name = "crypto-bigint"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03c6a1d5fa1de37e071642dfa44ec552ca5b299adb128fab16138e24b548fd21"
-dependencies = [
- "generic-array",
- "subtle",
-]
-
-[[package]]
-name = "crypto-bigint"
 version = "0.4.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ef2b4b23cddf68b89b8f8069890e8c270d54e2d5fe1b143820234805e4cb17ef"
@@ -1062,16 +840,6 @@ dependencies = [
 
 [[package]]
 name = "darling"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d706e75d87e35569db781a9b5e2416cff1236a47ed380831f959382ccd5f858"
-dependencies = [
- "darling_core 0.10.2",
- "darling_macro 0.10.2",
-]
-
-[[package]]
-name = "darling"
 version = "0.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a01d95850c592940db9b8194bc39f4bc0e89dee5c4265e4b1807c34a9aba453c"
@@ -1088,20 +856,6 @@ checksum = "fc7f46116c46ff9ab3eb1597a45688b6715c6e628b5c133e288e709a29bcb4ee"
 dependencies = [
  "darling_core 0.20.11",
  "darling_macro 0.20.11",
-]
-
-[[package]]
-name = "darling_core"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0c960ae2da4de88a91b2d920c2a7233b400bc33cb28453a2987822d8392519b"
-dependencies = [
- "fnv",
- "ident_case",
- "proc-macro2",
- "quote",
- "strsim 0.9.3",
- "syn 1.0.109",
 ]
 
 [[package]]
@@ -1130,17 +884,6 @@ dependencies = [
  "quote",
  "strsim 0.11.1",
  "syn 2.0.117",
-]
-
-[[package]]
-name = "darling_macro"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9b5a2f4ac4969822c62224815d069952656cadc7084fdca9751e6d959189b72"
-dependencies = [
- "darling_core 0.10.2",
- "quote",
- "syn 1.0.109",
 ]
 
 [[package]]
@@ -1199,22 +942,11 @@ checksum = "5440d1dc8ea7cae44cda3c64568db29bfa2434aba51ae66a50c00488841a65a3"
 
 [[package]]
 name = "der"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6919815d73839e7ad218de758883aae3a257ba6759ce7a9992501efbb53d705c"
-dependencies = [
- "const-oid 0.7.1",
- "crypto-bigint 0.3.2",
- "pem-rfc7468 0.3.1",
-]
-
-[[package]]
-name = "der"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1a467a65c5e759bce6e65eaf91cc29f466cdc57cb65777bd646872a8a1fd4de"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "zeroize",
 ]
 
@@ -1224,8 +956,8 @@ version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
 dependencies = [
- "const-oid 0.9.6",
- "pem-rfc7468 0.7.0",
+ "const-oid",
+ "pem-rfc7468",
  "zeroize",
 ]
 
@@ -1251,43 +983,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "derive_builder"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2658621297f2cf68762a6f7dc0bb7e1ff2cfd6583daef8ee0fed6f7ec468ec0"
-dependencies = [
- "darling 0.10.2",
- "derive_builder_core",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "derive_builder_core"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2791ea3e372c8495c0bc2033991d76b512cd799d07491fbd6890124db9458bef"
-dependencies = [
- "darling 0.10.2",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "did-ethr"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f28d2272e4bf3454174482b51a1030b3e4192ceb2f188213aff242273e0be965"
 dependencies = [
  "hex",
- "iref 3.2.2",
+ "iref",
  "serde_json",
- "ssi-caips 0.3.0",
+ "ssi-caips",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
- "static-iref 3.0.0",
+ "ssi-jwk",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -1298,7 +1005,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2927c9aa8b64707fdcab002b3dfbb701d42519a310751c1bba2bebe2c14d4bac"
 dependencies = [
  "base64 0.22.1",
- "iref 3.2.2",
+ "iref",
  "json-patch",
  "reqwest 0.13.4",
  "serde",
@@ -1306,9 +1013,9 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-jwk",
+ "ssi-jws",
+ "ssi-jwt",
  "ssi-verification-methods",
  "thiserror 2.0.18",
 ]
@@ -1320,15 +1027,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46da6f25e148e54727851295ec7cb610f3da1d9ef3ef2a57d27db530368094bd"
 dependencies = [
  "async-trait",
- "iref 3.2.2",
+ "iref",
  "multibase 0.8.0",
  "serde_jcs 0.1.0",
  "serde_json",
- "ssi-crypto 0.2.1",
+ "ssi-crypto",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
+ "ssi-jwk",
  "ssi-verification-methods",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -1358,40 +1065,22 @@ dependencies = [
 
 [[package]]
 name = "did-method-key"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8663f0a89682282e5afb994da3bae67d48333ebc32a372bc3cdbb99c2e2cfad"
-dependencies = [
- "async-trait",
- "k256 0.13.4",
- "multibase 0.8.0",
- "p256 0.13.2",
- "serde_json",
- "simple_asn1",
- "ssi-crypto 0.1.1",
- "ssi-dids 0.1.1",
- "ssi-jwk 0.1.2",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "did-method-key"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a8835113af094aa57ece6058d99e30ced5f2897be822782b925e20a18f9f882e"
 dependencies = [
  "bs58 0.4.0",
- "iref 3.2.2",
- "k256 0.13.4",
+ "iref",
+ "k256",
  "multibase 0.9.2",
  "p256 0.13.2",
  "serde_json",
  "simple_asn1",
  "ssi-dids-core",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
+ "ssi-json-ld",
+ "ssi-jwk",
  "ssi-multicodec",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -1405,14 +1094,14 @@ dependencies = [
  "bech32",
  "bs58 0.4.0",
  "chrono",
- "iref 3.2.2",
+ "iref",
  "serde",
  "serde_json",
- "ssi-caips 0.3.0",
- "ssi-crypto 0.2.1",
+ "ssi-caips",
+ "ssi-crypto",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
- "static-iref 3.0.0",
+ "ssi-jwk",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -1425,16 +1114,16 @@ dependencies = [
  "async-trait",
  "bs58 0.4.0",
  "chrono",
- "iref 3.2.2",
+ "iref",
  "json-patch",
  "reqwest 0.13.4",
  "serde",
  "serde_json",
- "ssi-core 0.3.0",
+ "ssi-core",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "static-iref 3.0.0",
+ "ssi-jwk",
+ "ssi-jws",
+ "static-iref",
  "thiserror 2.0.18",
  "url",
 ]
@@ -1445,8 +1134,8 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e6c3e262aabe7b1fb6373048f63b7e395221c83c8750bbb4a6784811a272673"
 dependencies = [
- "http 1.4.0",
- "iref 3.2.2",
+ "http",
+ "iref",
  "reqwest 0.13.4",
  "ssi-dids-core",
  "thiserror 2.0.18",
@@ -1477,7 +1166,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
  "block-buffer 0.10.4",
- "const-oid 0.9.6",
+ "const-oid",
  "crypto-common",
  "subtle",
 ]
@@ -1655,7 +1344,7 @@ dependencies = [
  "generic-array",
  "group 0.13.0",
  "hkdf 0.12.4",
- "pem-rfc7468 0.7.0",
+ "pem-rfc7468",
  "pkcs8 0.10.2",
  "rand_core 0.6.4",
  "sec1 0.7.3",
@@ -1772,28 +1461,12 @@ dependencies = [
 
 [[package]]
 name = "event-listener"
-version = "2.5.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0206175f82b8d6bf6652ff7d71a1e27fd2e4efde587fd368662814d6ec1d9ce0"
-
-[[package]]
-name = "event-listener"
 version = "5.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e13b66accf52311f30a0db42147dadea9850cb48cd070028831ae5f5d4b856ab"
 dependencies = [
  "concurrent-queue",
  "parking",
- "pin-project-lite",
-]
-
-[[package]]
-name = "event-listener-strategy"
-version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8be9f3dfaaffdae2972880079a491a1a8bb7cbed0b8dd7a347f668b4150a3b93"
-dependencies = [
- "event-listener 5.4.1",
  "pin-project-lite",
 ]
 
@@ -1980,19 +1653,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cecba35d7ad927e23624b22ad55235f2239cfa44fd10428eecbeba6d6a717718"
 
 [[package]]
-name = "futures-lite"
-version = "2.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
-dependencies = [
- "fastrand",
- "futures-core",
- "futures-io",
- "parking",
- "pin-project-lite",
-]
-
-[[package]]
 name = "futures-macro"
 version = "0.3.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2108,30 +1768,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gloo-timers"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbb143cf96099802033e0d4f4963b19fd2e0b728bcf076cd9cf7f6634f092994"
-dependencies = [
- "futures-channel",
- "futures-core",
- "js-sys",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "grdf"
-version = "0.16.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9bbea22c05df8419a2bac76dcf144ef312c06de1db6f5d1304b1ce578890b00"
-dependencies = [
- "derivative",
- "hashbrown 0.13.2",
- "iref 2.2.3",
- "rdf-types 0.12.19",
-]
-
-[[package]]
 name = "group"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2164,7 +1800,7 @@ dependencies = [
  "fnv",
  "futures-core",
  "futures-sink",
- "http 1.4.0",
+ "http",
  "indexmap 2.13.0",
  "slab",
  "tokio",
@@ -2197,12 +1833,6 @@ checksum = "b0c35f58762feb77d74ebe43bdbc3210f09be9fe6742234d573bacc26ed92b67"
 dependencies = [
  "byteorder",
 ]
-
-[[package]]
-name = "hashbrown"
-version = "0.11.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab5ef0d4909ef3724cc8cce6ccc8572c5c817592e9285f5464f8e86f8bd3726e"
 
 [[package]]
 name = "hashbrown"
@@ -2277,12 +1907,6 @@ name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
-
-[[package]]
-name = "hermit-abi"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
 
 [[package]]
 name = "hex"
@@ -2366,17 +1990,6 @@ dependencies = [
 
 [[package]]
 name = "http"
-version = "0.2.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "601cbb57e577e2f5ef5be8e7b83f0f63994f25aa94d673e54a92d5c516d101f1"
-dependencies = [
- "bytes",
- "fnv",
- "itoa",
-]
-
-[[package]]
-name = "http"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3ba2a386d7f85a81f119ad7498ebe444d2e22c2af0b86b069416ace48b3311a"
@@ -2392,7 +2005,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1efedce1fb8e6913f23e0c92de8e62cd5b772a67e7b3946df930a62566c93184"
 dependencies = [
  "bytes",
- "http 1.4.0",
+ "http",
 ]
 
 [[package]]
@@ -2403,7 +2016,7 @@ checksum = "b021d93e26becf5dc7e1b75b1bed1fd93124b374ceb73f43d4d4eafec896a64a"
 dependencies = [
  "bytes",
  "futures-core",
- "http 1.4.0",
+ "http",
  "http-body",
  "pin-project-lite",
 ]
@@ -2431,7 +2044,7 @@ dependencies = [
  "futures-channel",
  "futures-core",
  "h2",
- "http 1.4.0",
+ "http",
  "http-body",
  "httparse",
  "httpdate",
@@ -2449,7 +2062,7 @@ version = "0.27.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3c93eb611681b207e1fe55d5a71ecf91572ec8a6705cdb6857f7d8d5242cf58"
 dependencies = [
- "http 1.4.0",
+ "http",
  "hyper",
  "hyper-util",
  "rustls",
@@ -2486,7 +2099,7 @@ dependencies = [
  "bytes",
  "futures-channel",
  "futures-util",
- "http 1.4.0",
+ "http",
  "http-body",
  "hyper",
  "ipnet",
@@ -2723,8 +2336,8 @@ dependencies = [
 
 [[package]]
 name = "integrity"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "integrity-blob",
  "integrity-cid",
@@ -2740,8 +2353,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-blob"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2754,8 +2367,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-cid"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2773,8 +2386,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-dsse"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2785,8 +2398,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-intoto-attestation"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2801,32 +2414,32 @@ dependencies = [
 
 [[package]]
 name = "integrity-jsonld"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "blake3",
  "cid 0.11.3",
  "futures",
  "include_dir",
- "iref 3.2.2",
+ "iref",
  "iroh-blake3",
- "json-ld 0.21.4",
- "json-syntax 0.12.5",
- "locspan 0.8.2",
+ "json-ld",
+ "json-syntax",
+ "locspan",
  "log",
  "nquads-syntax",
  "once_cell",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde_json",
- "ssi-json-ld 0.3.3",
+ "ssi-json-ld",
  "ssi-rdf",
 ]
 
 [[package]]
 name = "integrity-lineage-models"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2840,21 +2453,21 @@ dependencies = [
  "integrity-jsonld",
  "integrity-sigstore",
  "iroh-blake3",
- "locspan 0.8.2",
+ "locspan",
  "log",
  "nquads-syntax",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_jcs 0.2.0",
  "serde_json",
- "ssi 0.16.0",
+ "ssi",
  "utoipa",
 ]
 
 [[package]]
 name = "integrity-model-signing"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "bs58 0.5.1",
@@ -2873,8 +2486,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-signer"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2896,8 +2509,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-sigstore"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "serde",
  "serde_json",
@@ -2905,23 +2518,21 @@ dependencies = [
 
 [[package]]
 name = "integrity-vc"
-version = "0.0.19"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
+version = "0.0.22"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
 dependencies = [
  "anyhow",
  "chrono",
  "did-key",
- "did-method-key 0.2.2",
  "integrity-jsonld",
  "integrity-signer",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "log",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
- "ssi 0.16.0",
- "ssi 0.7.0",
+ "ssi",
  "ssi-status",
  "uuid",
  "xsd-types",
@@ -2946,18 +2557,6 @@ checksum = "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2"
 
 [[package]]
 name = "iref"
-version = "2.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72758dab8e7c250a8643189063072ab0abf48e27eb453e0a38bbd2d7770ee8ec"
-dependencies = [
- "hashbrown 0.13.2",
- "pct-str 1.2.0",
- "serde",
- "smallvec",
-]
-
-[[package]]
-name = "iref"
 version = "3.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "374372d9ca7331cec26f307b12552554849143e6b2077be3553576aa9aa8258c"
@@ -2972,21 +2571,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b10559a0d518effd4f2cee107f40f83acf8583dcd3e6760b9b60293b0d2c2a70"
 dependencies = [
  "base64 0.22.1",
- "pct-str 2.0.0",
+ "pct-str",
  "serde",
  "smallvec",
  "static-regular-grammar",
  "thiserror 1.0.69",
-]
-
-[[package]]
-name = "iri-string"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d0586ad318a04c73acdbad33f67969519b5452c80770c4c72059a686da48a7e"
-dependencies = [
- "memchr",
- "serde",
 ]
 
 [[package]]
@@ -3089,63 +2678,22 @@ dependencies = [
 
 [[package]]
 name = "json-ld"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e445d0986fc6a6e8bbe8b2c4ba0c847b7bebd201046cc37df645d632eb4202a"
-dependencies = [
- "contextual",
- "futures",
- "json-ld-compaction 0.12.1",
- "json-ld-context-processing 0.12.1",
- "json-ld-core 0.12.1",
- "json-ld-expansion 0.12.1",
- "json-ld-syntax 0.12.1",
- "json-syntax 0.9.6",
- "locspan 0.7.16",
- "rdf-types 0.12.19",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "json-ld"
 version = "0.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3f0afe72eef988fd8fc4341b8c8b25c00820085eb32d3e6d8db1d619e34ecbe"
 dependencies = [
  "contextual",
  "futures",
- "iref 3.2.2",
- "json-ld-compaction 0.21.4",
- "json-ld-context-processing 0.21.4",
- "json-ld-core 0.21.4",
- "json-ld-expansion 0.21.4",
+ "iref",
+ "json-ld-compaction",
+ "json-ld-context-processing",
+ "json-ld-core",
+ "json-ld-expansion",
  "json-ld-serialization",
- "json-ld-syntax 0.21.4",
- "json-syntax 0.12.5",
- "locspan 0.8.2",
- "rdf-types 0.22.5",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "json-ld-compaction"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd69243e6b268c66c9cdd6f1aab73bd0d4f6df617d53e8d77238b676a9ab01c3"
-dependencies = [
- "contextual",
- "derivative",
- "futures",
- "iref 2.2.3",
- "json-ld-context-processing 0.12.1",
- "json-ld-core 0.12.1",
- "json-ld-expansion 0.12.1",
- "json-ld-syntax 0.12.1",
- "json-syntax 0.9.6",
- "langtag 0.3.4",
- "locspan 0.7.16",
- "mown",
- "rdf-types 0.12.19",
+ "json-ld-syntax",
+ "json-syntax",
+ "locspan",
+ "rdf-types",
  "thiserror 1.0.69",
 ]
 
@@ -3159,32 +2707,15 @@ dependencies = [
  "educe 0.4.23",
  "futures",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-ld-context-processing 0.21.4",
- "json-ld-core 0.21.4",
- "json-ld-expansion 0.21.4",
- "json-ld-syntax 0.21.4",
- "json-syntax 0.12.5",
- "langtag 0.4.0",
+ "iref",
+ "json-ld-context-processing",
+ "json-ld-core",
+ "json-ld-expansion",
+ "json-ld-syntax",
+ "json-syntax",
+ "langtag",
  "mown",
- "rdf-types 0.22.5",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "json-ld-context-processing"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6162a8b000517178a4a23f546fa7fef31a0cac466393ef922a351d8e6041fb8f"
-dependencies = [
- "contextual",
- "futures",
- "iref 2.2.3",
- "json-ld-core 0.12.1",
- "json-ld-syntax 0.12.1",
- "locspan 0.7.16",
- "mown",
- "rdf-types 0.12.19",
+ "rdf-types",
  "thiserror 1.0.69",
 ]
 
@@ -3196,40 +2727,11 @@ checksum = "794733ae1552eb7252972da511dfe1c65ec793e21fd025f732534e994d0abe93"
 dependencies = [
  "contextual",
  "futures",
- "iref 3.2.2",
- "json-ld-core 0.21.4",
- "json-ld-syntax 0.21.4",
+ "iref",
+ "json-ld-core",
+ "json-ld-syntax",
  "mown",
- "rdf-types 0.22.5",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "json-ld-core"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f103ff1c30bf42b3b7d09c69cbe12869e5ad42497638c5199d83de6fd7d7b13e"
-dependencies = [
- "contextual",
- "derivative",
- "futures",
- "hashbrown 0.13.2",
- "iref 2.2.3",
- "json-ld-syntax 0.12.1",
- "json-syntax 0.9.6",
- "langtag 0.3.4",
- "locspan 0.7.16",
- "locspan-derive",
- "log",
- "mime",
- "mown",
- "once_cell",
- "permutohedron",
- "pretty_dtoa",
- "rdf-types 0.12.19",
- "ryu-js",
- "smallvec",
- "static-iref 2.0.0",
+ "rdf-types",
  "thiserror 1.0.69",
 ]
 
@@ -3244,42 +2746,21 @@ dependencies = [
  "futures",
  "hashbrown 0.13.2",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-ld-syntax 0.21.4",
- "json-syntax 0.12.5",
- "langtag 0.4.0",
+ "iref",
+ "json-ld-syntax",
+ "json-syntax",
+ "langtag",
  "linked-data",
  "log",
  "mime",
  "once_cell",
  "permutohedron",
  "pretty_dtoa",
- "rdf-types 0.22.5",
+ "rdf-types",
  "ryu-js",
  "serde",
  "smallvec",
- "static-iref 3.0.0",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "json-ld-expansion"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ec3b334e7ae66e64a139ac34f38d3559dd82e7a0deed8891d1897a933a006cc"
-dependencies = [
- "contextual",
- "derivative",
- "futures",
- "iref 2.2.3",
- "json-ld-context-processing 0.12.1",
- "json-ld-core 0.12.1",
- "json-ld-syntax 0.12.1",
- "json-syntax 0.9.6",
- "langtag 0.3.4",
- "locspan 0.7.16",
- "mown",
- "rdf-types 0.12.19",
+ "static-iref",
  "thiserror 1.0.69",
 ]
 
@@ -3293,14 +2774,14 @@ dependencies = [
  "educe 0.4.23",
  "futures",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-ld-context-processing 0.21.4",
- "json-ld-core 0.21.4",
- "json-ld-syntax 0.21.4",
- "json-syntax 0.12.5",
- "langtag 0.4.0",
+ "iref",
+ "json-ld-context-processing",
+ "json-ld-core",
+ "json-ld-syntax",
+ "json-syntax",
+ "langtag",
  "mown",
- "rdf-types 0.22.5",
+ "rdf-types",
  "thiserror 1.0.69",
 ]
 
@@ -3311,34 +2792,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ebec38a2fe2ce7dac0a7d341734a526d52c7902e9e37e6904a5eae647f09234"
 dependencies = [
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-ld-core 0.21.4",
- "json-syntax 0.12.5",
+ "iref",
+ "json-ld-core",
+ "json-syntax",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "thiserror 1.0.69",
  "xsd-types",
-]
-
-[[package]]
-name = "json-ld-syntax"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fe7e17ed956850ff813815c960dcf3ab80604d72a2590ddebf8112509fb3722"
-dependencies = [
- "contextual",
- "decoded-char",
- "derivative",
- "hashbrown 0.13.2",
- "indexmap 1.9.3",
- "iref 2.2.3",
- "json-syntax 0.9.6",
- "langtag 0.3.4",
- "locspan 0.7.16",
- "locspan-derive",
- "rdf-types 0.12.19",
- "smallvec",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -3352,11 +2812,11 @@ dependencies = [
  "educe 0.4.23",
  "hashbrown 0.13.2",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-syntax 0.12.5",
- "langtag 0.4.0",
- "locspan 0.8.2",
- "rdf-types 0.22.5",
+ "iref",
+ "json-syntax",
+ "langtag",
+ "locspan",
+ "rdf-types",
  "serde",
  "smallvec",
  "thiserror 1.0.69",
@@ -3387,25 +2847,6 @@ dependencies = [
 
 [[package]]
 name = "json-syntax"
-version = "0.9.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f2f4557e0fe320cc102bdebf9fa9471b8513e13bb34b5fc23d7e270c5f9b1cc"
-dependencies = [
- "contextual",
- "decoded-char",
- "hashbrown 0.12.3",
- "indexmap 1.9.3",
- "json-number",
- "locspan 0.7.16",
- "locspan-derive",
- "ryu-js",
- "serde",
- "smallstr",
- "smallvec",
-]
-
-[[package]]
-name = "json-syntax"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "044a68aba3f96d712f492b72be25e10f96201eaaca3207a7d6e68d6d5105fda9"
@@ -3415,26 +2856,13 @@ dependencies = [
  "hashbrown 0.12.3",
  "indexmap 1.9.3",
  "json-number",
- "locspan 0.8.2",
+ "locspan",
  "locspan-derive",
  "ryu-js",
  "serde",
  "smallstr",
  "smallvec",
  "utf8-decode",
-]
-
-[[package]]
-name = "k256"
-version = "0.11.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72c1e0b51e7ec0a97369623508396067a486bd0cbed95a2659a4b863d28cfc8b"
-dependencies = [
- "cfg-if",
- "ecdsa 0.14.8",
- "elliptic-curve 0.12.3",
- "sha2 0.10.9",
- "sha3",
 ]
 
 [[package]]
@@ -3469,21 +2897,6 @@ dependencies = [
  "primitive-types",
  "tiny-keccak",
 ]
-
-[[package]]
-name = "kv-log-macro"
-version = "1.0.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0de8b303297635ad57c9f5059fd9cee7a47f8e8daa09df0fcd07dd39fb22977f"
-dependencies = [
- "log",
-]
-
-[[package]]
-name = "langtag"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed60c85f254d6ae8450cec15eedd921efbc4d1bdf6fcf6202b9a58b403f6f805"
 
 [[package]]
 name = "langtag"
@@ -3583,81 +2996,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
 
 [[package]]
-name = "libipld"
-version = "0.14.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "async-trait",
- "cached",
- "fnv",
- "libipld-cbor",
- "libipld-cbor-derive",
- "libipld-core",
- "libipld-json",
- "libipld-macro",
- "log",
- "multihash 0.16.3",
- "parking_lot",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "libipld-cbor"
-version = "0.14.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "byteorder",
- "libipld-core",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "libipld-cbor-derive"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69ec2f49393a1347a2d95ebcb248ff75d0d47235919b678036c010a8cd927375"
-dependencies = [
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
- "synstructure 0.12.6",
-]
-
-[[package]]
-name = "libipld-core"
-version = "0.14.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "anyhow",
- "cid 0.8.6",
- "multibase 0.9.2",
- "multihash 0.16.3",
- "no_std_io2",
- "serde",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "libipld-json"
-version = "0.14.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "libipld-core",
- "multihash 0.16.3",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "libipld-macro"
-version = "0.14.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "libipld-core",
-]
-
-[[package]]
 name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3742,12 +3080,12 @@ checksum = "04fd672ff31f4a6007acbdd33e1b65e1144081ec09b4189b3d20da3997603e90"
 dependencies = [
  "educe 0.4.23",
  "im",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "linked-data-derive",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 1.0.69",
  "xsd-types",
 ]
@@ -3758,11 +3096,11 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "887a1903665b47c2dcff59682d8de1be46813819ae0337d8eaa885035762fbee"
 dependencies = [
- "iref 3.2.2",
+ "iref",
  "proc-macro-error",
  "proc-macro2",
  "quote",
- "static-iref 3.0.0",
+ "static-iref",
  "syn 2.0.117",
  "thiserror 1.0.69",
 ]
@@ -3796,16 +3134,6 @@ dependencies = [
 
 [[package]]
 name = "locspan"
-version = "0.7.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6eb541fabac50f90782ec4fafa7b0b3961adc0d1862c7c7a863dc94ed5541d73"
-dependencies = [
- "contextual",
- "hashbrown 0.13.2",
-]
-
-[[package]]
-name = "locspan"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33890449fcfac88e94352092944bf321f55e5deb4e289a6f51c87c55731200a0"
@@ -3830,9 +3158,6 @@ name = "log"
 version = "0.4.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
-dependencies = [
- "value-bag",
-]
 
 [[package]]
 name = "lru-slab"
@@ -3940,24 +3265,6 @@ dependencies = [
 
 [[package]]
 name = "multihash"
-version = "0.16.3"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "blake2b_simd 1.0.4",
- "blake2s_simd",
- "blake3",
- "digest 0.10.7",
- "multihash-derive",
- "no_std_io2",
- "serde",
- "serde-big-array",
- "sha2 0.10.9",
- "sha3",
- "unsigned-varint 0.7.2",
-]
-
-[[package]]
-name = "multihash"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cfd8a792c1694c6da4f68db0a9d707c72bd260994da179e6030a5dcee00bb815"
@@ -4009,15 +3316,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "no_std_io2"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a3564ce7035b1e4778d8cb6cacebb5d766b5e8fe5a75b9e441e33fb61a872c6"
-dependencies = [
- "memchr",
-]
-
-[[package]]
 name = "nom"
 version = "7.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4034,11 +3332,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d093a55cc878f36a9fb55d876fff1feef013c92b0d7218e6dc30aed2e6313007"
 dependencies = [
  "decoded-char",
- "iref 3.2.2",
- "langtag 0.4.0",
- "locspan 0.8.2",
- "rdf-types 0.22.5",
- "static-iref 3.0.0",
+ "iref",
+ "langtag",
+ "locspan",
+ "rdf-types",
+ "static-iref",
 ]
 
 [[package]]
@@ -4285,30 +3583,12 @@ dependencies = [
 
 [[package]]
 name = "pct-str"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77d207ec8d182c2fef45f028b9b9507770df19e89b3e14827ccd95d4a23f6003"
-dependencies = [
- "utf8-decode",
-]
-
-[[package]]
-name = "pct-str"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf1bdcc492c285a50bed60860dfa00b50baf1f60c73c7d6b435b01a2a11fd6ff"
 dependencies = [
  "thiserror 1.0.69",
  "utf8-decode",
-]
-
-[[package]]
-name = "pem-rfc7468"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01de5d978f34aa4b2296576379fcc416034702fd94117c56ffd8a1a767cefb30"
-dependencies = [
- "base64ct",
 ]
 
 [[package]]
@@ -4365,28 +3645,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
 
 [[package]]
-name = "piper"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c835479a4443ded371d6c535cbfd8d31ad92c5d23ae9770a61bc155e4992a3c1"
-dependencies = [
- "atomic-waker",
- "fastrand",
- "futures-io",
-]
-
-[[package]]
-name = "pkcs1"
-version = "0.3.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a78f66c04ccc83dd4486fd46c33896f4e17b24a7a3a6400dedc48ed0ddd72320"
-dependencies = [
- "der 0.5.1",
- "pkcs8 0.8.0",
- "zeroize",
-]
-
-[[package]]
 name = "pkcs1"
 version = "0.7.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4395,17 +3653,6 @@ dependencies = [
  "der 0.7.10",
  "pkcs8 0.10.2",
  "spki 0.7.3",
-]
-
-[[package]]
-name = "pkcs8"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7cabda3fb821068a9a4fab19a683eac3af12edf0f34b94a8be53c4972b8149d0"
-dependencies = [
- "der 0.5.1",
- "spki 0.5.4",
- "zeroize",
 ]
 
 [[package]]
@@ -4439,20 +3686,6 @@ name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
-
-[[package]]
-name = "polling"
-version = "3.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d0e4f59085d47d8241c88ead0f274e8a0cb551f3625263c05eb8dd897c34218"
-dependencies = [
- "cfg-if",
- "concurrent-queue",
- "hermit-abi",
- "pin-project-lite",
- "rustix",
- "windows-sys 0.61.2",
-]
 
 [[package]]
 name = "portable-atomic"
@@ -4886,19 +4119,6 @@ dependencies = [
 
 [[package]]
 name = "rdf-types"
-version = "0.12.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63d95f82a1f30f2d62e77b775ef4863f67ffafef1fc2c95ebfb55f3750be55df"
-dependencies = [
- "contextual",
- "iref 2.2.3",
- "langtag 0.3.4",
- "locspan 0.7.16",
- "locspan-derive",
-]
-
-[[package]]
-name = "rdf-types"
 version = "0.22.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4ccfa6b3af8f44db8d700038d47a9e8c8cc4126cdcafc069e82116903420631d"
@@ -4906,12 +4126,12 @@ dependencies = [
  "contextual",
  "educe 0.5.11",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "langtag 0.4.0",
+ "iref",
+ "langtag",
  "raw-btree",
  "replace_with",
  "slab",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 1.0.69",
 ]
 
@@ -4979,7 +4199,7 @@ dependencies = [
  "encoding_rs",
  "futures-core",
  "h2",
- "http 1.4.0",
+ "http",
  "http-body",
  "http-body-util",
  "hyper",
@@ -5021,7 +4241,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "futures-core",
- "http 1.4.0",
+ "http",
  "http-body",
  "http-body-util",
  "hyper",
@@ -5089,48 +4309,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "ripemd160"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2eca4ecc81b7f313189bf73ce724400a07da2a6dac19588b03c8bd76a2dcc251"
-dependencies = [
- "block-buffer 0.9.0",
- "digest 0.9.0",
- "opaque-debug",
-]
-
-[[package]]
-name = "rsa"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4cf22754c49613d2b3b119f0e5d46e34a2c628a937e3024b8762de4e7d8c710b"
-dependencies = [
- "byteorder",
- "digest 0.10.7",
- "num-bigint-dig",
- "num-integer",
- "num-iter",
- "num-traits",
- "pkcs1 0.3.3",
- "pkcs8 0.8.0",
- "rand_core 0.6.4",
- "smallvec",
- "subtle",
- "zeroize",
-]
-
-[[package]]
 name = "rsa"
 version = "0.9.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "digest 0.10.7",
  "num-bigint-dig",
  "num-integer",
  "num-traits",
- "pkcs1 0.7.5",
+ "pkcs1",
  "pkcs8 0.10.2",
  "rand_core 0.6.4",
  "signature 2.2.0",
@@ -5362,15 +4551,6 @@ checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
 dependencies = [
  "serde_core",
  "serde_derive",
-]
-
-[[package]]
-name = "serde-big-array"
-version = "0.3.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd31f59f6fe2b0c055371bb2f16d7f0aa7d8881676c04a55b1596d1a17cd10a4"
-dependencies = [
- "serde",
 ]
 
 [[package]]
@@ -5647,36 +4827,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "siwe"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e6d1f422a568af1e98db37c6d0427c7218459ccac39218fd15a51a34d3933af"
-dependencies = [
- "hex",
- "http 0.2.12",
- "iri-string 0.6.0",
- "k256 0.11.6",
- "rand 0.8.5",
- "sha3",
- "thiserror 1.0.69",
- "time",
-]
-
-[[package]]
-name = "siwe-recap"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afe6254970fe99274b440ba4c5e9891550939e7a3c10274029b2e8a9ab2d5c8b"
-dependencies = [
- "base64 0.12.3",
- "iri-string 0.6.0",
- "serde",
- "serde_json",
- "siwe",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "sized-chunks"
 version = "0.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5732,16 +4882,6 @@ dependencies = [
 
 [[package]]
 name = "spki"
-version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44d01ac02a6ccf3e07db148d2be087da624fea0221a16152ed01f0496a6b0a27"
-dependencies = [
- "base64ct",
- "der 0.5.1",
-]
-
-[[package]]
-name = "spki"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "67cf02bbac7a337dc36e4f5a693db6c21e7863f45070f7064577eb4367a3212b"
@@ -5785,7 +4925,7 @@ dependencies = [
  "crc",
  "crossbeam-queue",
  "either",
- "event-listener 5.4.1",
+ "event-listener",
  "futures-core",
  "futures-intrusive",
  "futures-io",
@@ -5880,7 +5020,7 @@ dependencies = [
  "once_cell",
  "percent-encoding",
  "rand 0.8.5",
- "rsa 0.9.10",
+ "rsa",
  "serde",
  "sha1",
  "sha2 0.10.9",
@@ -5971,61 +5111,29 @@ dependencies = [
 
 [[package]]
 name = "ssi"
-version = "0.7.0"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "ssi-caips 0.1.0",
- "ssi-core 0.1.0",
- "ssi-crypto 0.1.1",
- "ssi-dids 0.1.1",
- "ssi-json-ld 0.2.2",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
- "ssi-jwt 0.1.1",
- "ssi-ldp",
- "ssi-ssh 0.1.0",
- "ssi-tzkey",
- "ssi-ucan 0.1.1",
- "ssi-vc 0.2.1",
- "ssi-zcap-ld 0.1.2",
-]
-
-[[package]]
-name = "ssi"
 version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "10b05ff4a9fbbff359a22769ed926197deb3515872a6e2e14f8207f10f373a84"
 dependencies = [
  "document-features",
- "ssi-caips 0.3.0",
+ "ssi-caips",
  "ssi-claims",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-dids 0.5.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-dids",
  "ssi-eip712",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-multicodec",
  "ssi-rdf",
  "ssi-security",
- "ssi-ssh 0.3.0",
+ "ssi-ssh",
  "ssi-status",
- "ssi-ucan 0.5.0",
+ "ssi-ucan",
  "ssi-verification-methods",
- "ssi-zcap-ld 0.8.0",
+ "ssi-zcap-ld",
  "xsd-types",
-]
-
-[[package]]
-name = "ssi-caips"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da2c479690955bebece0279a5b1ab9d7d584402caed9f56ecec346d0bc63661f"
-dependencies = [
- "bs58 0.4.0",
- "ssi-jwk 0.1.2",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6037,7 +5145,7 @@ dependencies = [
  "bs58 0.4.0",
  "linked-data",
  "serde",
- "ssi-jwk 0.4.0",
+ "ssi-jwk",
  "thiserror 1.0.69",
  "xsd-types",
 ]
@@ -6049,27 +5157,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60851a11f7eb0e8fd241d91b7c254222d79092f0713708bc265eb5273aed61c7"
 dependencies = [
  "educe 0.4.23",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "linked-data",
- "locspan 0.8.2",
+ "locspan",
  "pin-project",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_json",
  "ssi-claims-core",
- "ssi-core 0.3.0",
+ "ssi-core",
  "ssi-cose",
- "ssi-crypto 0.2.1",
+ "ssi-crypto",
  "ssi-data-integrity",
  "ssi-dids-core",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
+ "ssi-jwt",
  "ssi-sd-jwt",
  "ssi-security",
- "ssi-vc 0.9.1",
+ "ssi-vc",
  "ssi-vc-jose-cose",
  "ssi-verification-methods",
  "thiserror 2.0.18",
@@ -6084,10 +5192,10 @@ dependencies = [
  "chrono",
  "educe 0.4.23",
  "serde",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
+ "ssi-core",
+ "ssi-crypto",
  "ssi-eip712",
- "ssi-json-ld 0.3.3",
+ "ssi-json-ld",
  "thiserror 2.0.18",
 ]
 
@@ -6096,17 +5204,6 @@ name = "ssi-contexts"
 version = "0.1.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d0eda75b662bc3d7a9e751292c96a71a3d9bdcfb887e0b895032a5fd23c203e"
-
-[[package]]
-name = "ssi-core"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e43f42016b80dc3e5eae8f7d2b22db3debbfe97b38e4fa449433497b3513048"
-dependencies = [
- "async-trait",
- "serde",
- "thiserror 1.0.69",
-]
 
 [[package]]
 name = "ssi-core"
@@ -6130,24 +5227,8 @@ dependencies = [
  "coset",
  "serde",
  "ssi-claims-core",
- "ssi-crypto 0.2.1",
+ "ssi-crypto",
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "ssi-crypto"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c511fdba8466006f4de1086fee5f38fd220eac5eeaf0270dbfde3e9d538030e7"
-dependencies = [
- "bs58 0.4.0",
- "digest 0.9.0",
- "k256 0.13.4",
- "keccak-hash",
- "ripemd160",
- "sha2 0.10.9",
- "thiserror 1.0.69",
- "zeroize",
 ]
 
 [[package]]
@@ -6162,15 +5243,15 @@ dependencies = [
  "ed25519-dalek 2.2.0",
  "getrandom 0.2.17",
  "hex",
- "iref 3.2.2",
- "k256 0.13.4",
+ "iref",
+ "k256",
  "keccak-hash",
  "p256 0.13.2",
  "pin-project",
  "rand 0.8.5",
  "serde",
  "sha2 0.10.9",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 1.0.69",
  "zeroize",
 ]
@@ -6182,22 +5263,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "855626a8b1fbc28365ebee12937a0e67431e137b79ada96f531b86126627189e"
 dependencies = [
  "chrono",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_json",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
+ "ssi-core",
+ "ssi-crypto",
  "ssi-data-integrity-core",
  "ssi-data-integrity-suites",
  "ssi-di-sd-primitives",
  "ssi-eip712",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-rdf",
  "ssi-security",
  "ssi-verification-methods",
@@ -6217,25 +5298,25 @@ dependencies = [
  "educe 0.4.23",
  "futures",
  "hex",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "linked-data",
- "locspan 0.8.2",
+ "locspan",
  "multibase 0.9.2",
- "rdf-types 0.22.5",
+ "rdf-types",
  "self_cell",
  "serde",
  "serde_json",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-rdf",
  "ssi-security",
  "ssi-verification-methods",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
  "xsd-types",
 ]
@@ -6255,36 +5336,36 @@ dependencies = [
  "futures",
  "getrandom 0.2.17",
  "hex",
- "iref 3.2.2",
- "json-syntax 0.12.5",
- "k256 0.13.4",
+ "iref",
+ "json-syntax",
+ "k256",
  "lazy_static",
  "linked-data",
- "locspan 0.8.2",
+ "locspan",
  "multibase 0.9.2",
  "p256 0.13.2",
  "pin-project",
  "rand 0.8.5",
- "rdf-types 0.22.5",
+ "rdf-types",
  "self_cell",
  "serde",
  "serde_cbor",
- "ssi-caips 0.3.0",
+ "ssi-caips",
  "ssi-claims-core",
  "ssi-contexts",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
+ "ssi-core",
+ "ssi-crypto",
  "ssi-data-integrity-core",
  "ssi-di-sd-primitives",
  "ssi-eip712",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-multicodec",
  "ssi-rdf",
  "ssi-security",
  "ssi-verification-methods",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
  "xsd-types",
 ]
@@ -6300,41 +5381,16 @@ dependencies = [
  "getrandom 0.2.17",
  "hex",
  "hmac 0.12.1",
- "iref 3.2.2",
+ "iref",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "sha2 0.10.9",
- "ssi-core 0.3.0",
- "ssi-json-ld 0.3.3",
+ "ssi-core",
+ "ssi-json-ld",
  "ssi-rdf",
  "thiserror 2.0.18",
  "uuid",
-]
-
-[[package]]
-name = "ssi-dids"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62e3c375b0fb2129c691e65e776c9105290ade34b56f39755f4f9c40ba98e41c"
-dependencies = [
- "anyhow",
- "async-trait",
- "bs58 0.4.0",
- "chrono",
- "derive_builder",
- "hex",
- "iref 2.2.3",
- "multibase 0.8.0",
- "serde",
- "serde_json",
- "serde_urlencoded",
- "ssi-caips 0.1.0",
- "ssi-core 0.1.0",
- "ssi-json-ld 0.2.2",
- "ssi-jwk 0.1.2",
- "static-iref 2.0.0",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6346,12 +5402,12 @@ dependencies = [
  "did-ethr",
  "did-ion",
  "did-jwk",
- "did-method-key 0.5.0",
+ "did-method-key",
  "did-pkh",
  "did-tz",
  "did-web",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
+ "ssi-jwk",
  "thiserror 2.0.18",
 ]
 
@@ -6362,7 +5418,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "490c0fb68ff756edb02b61d0a2876299cbd9855b150c1f2c223fce9d5557f52b"
 dependencies = [
  "async-trait",
- "iref 3.2.2",
+ "iref",
  "percent-encoding",
  "pin-project",
  "reqwest 0.13.4",
@@ -6370,13 +5426,13 @@ dependencies = [
  "serde_json",
  "serde_urlencoded",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-verification-methods-core",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -6388,36 +5444,14 @@ checksum = "b9bd7124d707688e6f5b0f42537978b461d0f8871a7e9a703a1a6ea378b6ddbe"
 dependencies = [
  "hex",
  "indexmap 2.13.0",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "keccak-hash",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_jcs 0.1.0",
  "serde_json",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "ssi-json-ld"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50912984a4f415dd419853d461938b2daaa428dcafb8a5dfcde8dc07371371da"
-dependencies = [
- "async-std",
- "combination",
- "futures",
- "grdf",
- "iref 2.2.3",
- "json-ld 0.12.1",
- "json-syntax 0.9.6",
- "lazy_static",
- "locspan 0.7.16",
- "rdf-types 0.12.19",
- "ssi-contexts",
- "ssi-crypto 0.1.1",
- "static-iref 2.0.0",
  "thiserror 1.0.69",
 ]
 
@@ -6428,44 +5462,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5980ec32521fbbb879c5ad90fc62f85d39a8b3b5d19ce3829250d515f7484aa5"
 dependencies = [
  "combination",
- "iref 3.2.2",
- "json-ld 0.21.4",
- "json-syntax 0.12.5",
+ "iref",
+ "json-ld",
+ "json-syntax",
  "lazy_static",
  "linked-data",
  "serde",
  "ssi-contexts",
  "ssi-rdf",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "ssi-jwk"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2d7b2b056993e04945eade2b0bbd3049f1bb65cd2fcf661ccb15b615683b384"
-dependencies = [
- "base64 0.12.3",
- "blake2b_simd 0.5.11",
- "bs58 0.4.0",
- "ed25519-dalek 2.2.0",
- "getrandom 0.2.17",
- "k256 0.13.4",
- "lazy_static",
- "multibase 0.9.2",
- "num-bigint",
- "num-derive",
- "num-traits",
- "p256 0.13.2",
- "rand 0.8.5",
- "rsa 0.6.1",
- "serde",
- "simple_asn1",
- "ssi-crypto 0.1.1",
- "thiserror 1.0.69",
- "unsigned-varint 0.7.2",
- "zeroize",
 ]
 
 [[package]]
@@ -6475,12 +5481,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8661b5d6865c305d60d7f6cba252ee1f505461d439813c4e0725d46c0d6d4848"
 dependencies = [
  "base64 0.22.1",
- "blake2b_simd 0.5.11",
+ "blake2b_simd",
  "bs58 0.4.0",
  "ed25519-dalek 2.2.0",
  "getrandom 0.2.17",
- "json-syntax 0.12.5",
- "k256 0.13.4",
+ "json-syntax",
+ "k256",
  "lazy_static",
  "linked-data",
  "multibase 0.9.2",
@@ -6494,33 +5500,10 @@ dependencies = [
  "serde_json",
  "simple_asn1",
  "ssi-claims-core",
- "ssi-crypto 0.2.1",
+ "ssi-crypto",
  "ssi-multicodec",
  "thiserror 1.0.69",
  "zeroize",
-]
-
-[[package]]
-name = "ssi-jws"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d30d8f88b2bd2f13fb0a2f8de75ad44f5062e876311ea231d64ecd0f422b50df"
-dependencies = [
- "base64 0.12.3",
- "blake2",
- "clear_on_drop",
- "ed25519-dalek 2.2.0",
- "k256 0.13.4",
- "p256 0.13.2",
- "rand 0.8.5",
- "rsa 0.6.1",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sha3",
- "ssi-crypto 0.1.1",
- "ssi-jwk 0.1.2",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6534,8 +5517,8 @@ dependencies = [
  "clear_on_drop",
  "ed25519-dalek 2.2.0",
  "hex",
- "iref 3.2.2",
- "k256 0.13.4",
+ "iref",
+ "k256",
  "linked-data",
  "p256 0.13.2",
  "rand 0.8.5",
@@ -6544,24 +5527,9 @@ dependencies = [
  "sha2 0.10.9",
  "sha3",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-jwk 0.4.0",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "ssi-jwt"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46522391b37f4b749911bb29b3960a7e2e0b9936c7debf52035f431480b40123"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
- "serde_with 2.3.3",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-jwk",
  "thiserror 1.0.69",
 ]
 
@@ -6574,53 +5542,18 @@ dependencies = [
  "async-trait",
  "chrono",
  "hashbrown 0.14.5",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "ordered-float 4.6.0",
  "serde",
  "serde_json",
  "serde_with 2.3.3",
  "slab",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "ssi-ldp"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17cae2987783f69dc6a8634d387eb3f8cfce81eff67b8710971f9c4535023afb"
-dependencies = [
- "async-trait",
- "bs58 0.4.0",
- "chrono",
- "grdf",
- "hex",
- "iref 2.2.3",
- "json-syntax 0.9.6",
- "k256 0.13.4",
- "lazy_static",
- "locspan 0.7.16",
- "multibase 0.8.0",
- "p256 0.13.2",
- "rdf-types 0.12.19",
- "serde",
- "serde_jcs 0.1.0",
- "serde_json",
- "sha2 0.10.9",
- "ssi-caips 0.1.0",
- "ssi-contexts",
- "ssi-core 0.1.0",
- "ssi-crypto 0.1.1",
- "ssi-dids 0.1.1",
- "ssi-json-ld 0.2.2",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
- "static-iref 2.0.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-jwk",
+ "ssi-jws",
  "thiserror 1.0.69",
 ]
 
@@ -6632,7 +5565,7 @@ checksum = "4fec8cbdadfc90aec4839fd79f03aa887364f5f210c3aecbf9c6f7d76ab79055"
 dependencies = [
  "csv",
  "ed25519-dalek 2.2.0",
- "k256 0.13.4",
+ "k256",
  "p256 0.13.2",
  "p384",
  "thiserror 1.0.69",
@@ -6647,11 +5580,11 @@ checksum = "c74d0aaccc80259913b4f2d456f2150ab2e8a4e8daf3b8edeaf527bb978e710b"
 dependencies = [
  "combination",
  "indexmap 2.13.0",
- "iref 3.2.2",
+ "iref",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
- "ssi-crypto 0.2.1",
+ "ssi-crypto",
 ]
 
 [[package]]
@@ -6667,10 +5600,10 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-core",
+ "ssi-jwk",
+ "ssi-jws",
+ "ssi-jwt",
  "thiserror 2.0.18",
 ]
 
@@ -6680,23 +5613,12 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f870a28eabccd4ae0e807122859bb83e36b87dd096ba01215abce524bddfc247"
 dependencies = [
- "iref 3.2.2",
+ "iref",
  "linked-data",
  "multibase 0.9.2",
  "serde",
- "static-iref 3.0.0",
+ "static-iref",
  "xsd-types",
-]
-
-[[package]]
-name = "ssi-ssh"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22967c7882e2457a2813badebf613a1b6ea3240f77ccac5c7c03858806d56618"
-dependencies = [
- "sshkeys",
- "ssi-jwk 0.1.2",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6706,7 +5628,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1462545f18d4a44e24bde1b40e7719cffa6e660dc3b3abf0b801551385152445"
 dependencies = [
  "sshkeys",
- "ssi-jwk 0.4.0",
+ "ssi-jwk",
  "thiserror 1.0.69",
 ]
 
@@ -6718,59 +5640,26 @@ checksum = "4621b76031fcfcc739afbd0fbe4536f40c3c4bb310466f5428e74f5906e0a696"
 dependencies = [
  "base64 0.22.1",
  "flate2",
- "iref 3.2.2",
+ "iref",
  "log",
  "multibase 0.9.2",
  "parking_lot",
- "rdf-types 0.22.5",
+ "rdf-types",
  "reqwest 0.13.4",
  "serde",
  "serde_json",
  "ssi-claims-core",
  "ssi-data-integrity",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
+ "ssi-jwt",
  "ssi-sd-jwt",
- "ssi-vc 0.9.1",
+ "ssi-vc",
  "ssi-vc-jose-cose",
  "ssi-verification-methods",
  "thiserror 2.0.18",
  "xsd-types",
-]
-
-[[package]]
-name = "ssi-tzkey"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe876a9fa30749b1140be05099d969c7a009b6e809d3f5b191536016a7fd480b"
-dependencies = [
- "bs58 0.4.0",
- "ed25519-dalek 2.2.0",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "ssi-ucan"
-version = "0.1.1"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "base64 0.12.3",
- "chrono",
- "libipld",
- "serde",
- "serde_json",
- "serde_with 1.14.0",
- "ssi-caips 0.1.0",
- "ssi-core 0.1.0",
- "ssi-dids 0.1.1",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
- "ssi-jwt 0.1.1",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6784,49 +5673,20 @@ dependencies = [
  "chrono",
  "cid 0.11.3",
  "hex",
- "iref 3.2.2",
+ "iref",
  "multibase 0.9.2",
  "serde",
  "serde_ipld_dagjson",
  "serde_json",
  "serde_with 1.14.0",
- "ssi-caips 0.3.0",
- "ssi-core 0.3.0",
+ "ssi-caips",
+ "ssi-core",
  "ssi-dids-core",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-jwk",
+ "ssi-jws",
+ "ssi-jwt",
  "ssi-verification-methods",
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "ssi-vc"
-version = "0.2.1"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.19#84a0b3e2d116b342962fb49a1fba3e2253517d40"
-dependencies = [
- "async-trait",
- "base64 0.12.3",
- "bitvec 0.20.4",
- "cacaos",
- "chrono",
- "flate2",
- "iref 2.2.3",
- "libipld",
- "multihash 0.16.3",
- "reqwest 0.13.4",
- "serde",
- "serde_json",
- "serde_with 2.3.3",
- "siwe-recap",
- "ssi-core 0.1.0",
- "ssi-dids 0.1.1",
- "ssi-json-ld 0.2.2",
- "ssi-jwk 0.1.2",
- "ssi-jws 0.1.1",
- "ssi-jwt 0.1.1",
- "ssi-ldp",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6840,22 +5700,22 @@ dependencies = [
  "chrono",
  "educe 0.4.23",
  "flate2",
- "iref 3.2.2",
- "json-syntax 0.12.5",
+ "iref",
+ "json-syntax",
  "linked-data",
- "rdf-types 0.22.5",
+ "rdf-types",
  "reqwest 0.13.4",
  "serde",
  "serde_json",
  "ssi-claims-core",
- "ssi-core 0.3.0",
+ "ssi-core",
  "ssi-data-integrity",
  "ssi-dids-core",
- "ssi-json-ld 0.3.3",
- "ssi-jwt 0.6.0",
+ "ssi-json-ld",
+ "ssi-jwt",
  "ssi-rdf",
  "ssi-verification-methods",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
  "xsd-types",
 ]
@@ -6872,11 +5732,11 @@ dependencies = [
  "serde_json",
  "ssi-claims-core",
  "ssi-cose",
- "ssi-json-ld 0.3.3",
- "ssi-jws 0.5.0",
- "ssi-jwt 0.6.0",
+ "ssi-json-ld",
+ "ssi-jws",
+ "ssi-jwt",
  "ssi-sd-jwt",
- "ssi-vc 0.9.1",
+ "ssi-vc",
  "thiserror 2.0.18",
  "xsd-types",
 ]
@@ -6893,28 +5753,28 @@ dependencies = [
  "educe 0.4.23",
  "futures",
  "hex",
- "iref 3.2.2",
- "json-syntax 0.12.5",
- "k256 0.13.4",
+ "iref",
+ "json-syntax",
+ "k256",
  "linked-data",
  "multibase 0.9.2",
  "p256 0.13.2",
  "pin-project",
  "rand_core 0.6.4",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "ssi-caips 0.3.0",
+ "ssi-caips",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-jwk",
+ "ssi-jws",
  "ssi-multicodec",
  "ssi-security",
  "ssi-verification-methods-core",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -6927,38 +5787,20 @@ dependencies = [
  "bs58 0.4.0",
  "educe 0.4.23",
  "hex",
- "iref 3.2.2",
+ "iref",
  "linked-data",
  "multibase 0.9.2",
- "rdf-types 0.22.5",
+ "rdf-types",
  "serde",
  "serde_json",
  "ssi-claims-core",
- "ssi-core 0.3.0",
- "ssi-crypto 0.2.1",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
- "ssi-jws 0.5.0",
- "static-iref 3.0.0",
+ "ssi-core",
+ "ssi-crypto",
+ "ssi-json-ld",
+ "ssi-jwk",
+ "ssi-jws",
+ "static-iref",
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "ssi-zcap-ld"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8380152589e8876e91bb765ce1b363909bc071788c1550bfdb730152c5b7afe"
-dependencies = [
- "async-trait",
- "iref 2.2.3",
- "serde",
- "serde_json",
- "ssi-core 0.1.0",
- "ssi-dids 0.1.1",
- "ssi-json-ld 0.2.2",
- "ssi-jwk 0.1.2",
- "ssi-ldp",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6968,20 +5810,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2c73862fbb8b1c7fa2ed5c2f09fdc02df5b30d676283ccef2324f49718cf28b"
 dependencies = [
  "async-trait",
- "iref 3.2.2",
- "json-syntax 0.12.5",
- "rdf-types 0.22.5",
+ "iref",
+ "json-syntax",
+ "rdf-types",
  "serde",
  "serde_json",
  "ssi-claims",
- "ssi-core 0.3.0",
+ "ssi-core",
  "ssi-dids-core",
  "ssi-eip712",
- "ssi-json-ld 0.3.3",
- "ssi-jwk 0.4.0",
+ "ssi-json-ld",
+ "ssi-jwk",
  "ssi-rdf",
  "ssi-verification-methods",
- "static-iref 3.0.0",
+ "static-iref",
  "thiserror 2.0.18",
 ]
 
@@ -6993,20 +5835,11 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "static-iref"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9786d4b8e9e5423fe85c57a826d7e0f0774746149a2ccd21e2104ff74b71ce7"
-dependencies = [
- "iref 2.2.3",
-]
-
-[[package]]
-name = "static-iref"
 version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3cc4068497ae43896d41174586dcdc2153a1af2c82856fb308bfaaddc28e5549"
 dependencies = [
- "iref 3.2.2",
+ "iref",
  "quote",
  "syn 2.0.117",
 ]
@@ -7050,12 +5883,6 @@ dependencies = [
 
 [[package]]
 name = "strsim"
-version = "0.9.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6446ced80d6c486436db5c078dde11a9f73d42b57fb273121e160b84f63d894c"
-
-[[package]]
-name = "strsim"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
@@ -7088,6 +5915,17 @@ name = "syn"
 version = "2.0.117"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
+name = "syn"
+version = "3.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7423,9 +6261,9 @@ dependencies = [
  "bitflags",
  "bytes",
  "futures-util",
- "http 1.4.0",
+ "http",
  "http-body",
- "iri-string 0.7.10",
+ "iri-string",
  "pin-project-lite",
  "tower",
  "tower-layer",
@@ -7586,9 +6424,9 @@ checksum = "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
 
 [[package]]
 name = "utoipa"
-version = "3.5.0"
+version = "6.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d82b1bc5417102a73e8464c686eef947bdfb99fcdfc0a4f228e81afa9526470a"
+checksum = "8765fe27aeff71012a3f90fa474cf1df863a7d0dd81ed25de4e63fff2544994f"
 dependencies = [
  "indexmap 2.13.0",
  "serde",
@@ -7598,15 +6436,14 @@ dependencies = [
 
 [[package]]
 name = "utoipa-gen"
-version = "3.5.0"
+version = "6.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05d96dcd6fc96f3df9b3280ef480770af1b7c5d14bc55192baa9b067976d920c"
+checksum = "d935f1c83fdf8b88f09bbe050d0cea78ea4afee6d7b0317403228c1200b2c8ab"
 dependencies = [
- "proc-macro-error",
  "proc-macro2",
  "quote",
  "regex",
- "syn 2.0.117",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -7620,12 +6457,6 @@ dependencies = [
  "serde_core",
  "wasm-bindgen",
 ]
-
-[[package]]
-name = "value-bag"
-version = "1.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ba6f5989077681266825251a52748b8c1d8a4ad098cc37e440103d0ea717fc0"
 
 [[package]]
 name = "vcpkg"
@@ -7850,7 +6681,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8281,7 +7112,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c5bf1ac247150da9bff673820d7dcc22bca6ab621b4ee4f76650b581aff47580"
 dependencies = [
  "chrono",
- "iref 3.2.2",
+ "iref",
  "lazy_static",
  "num-bigint",
  "num-rational",
@@ -8290,7 +7121,7 @@ dependencies = [
  "ordered-float 3.9.2",
  "pretty_dtoa",
  "serde",
- "static-iref 3.0.0",
+ "static-iref",
  "static-regular-grammar",
  "thiserror 1.0.69",
 ]
