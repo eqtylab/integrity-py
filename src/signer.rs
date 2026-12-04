@@ -78,6 +78,8 @@ impl From<KeyType> for SignerAlgorithms {
 
 #[pymethods]
 impl Signer {
+    /// Makes a signer handle from a name and DID key, without creating or loading a key. To
+    /// create or load a signer, use `Signer.new`, `Signer.load` or `Signer.load_or_create`.
     #[new]
     fn py_new(name: String, did_key: String) -> Self {
         Self { name, did_key }

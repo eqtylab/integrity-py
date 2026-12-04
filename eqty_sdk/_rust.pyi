@@ -51,7 +51,7 @@ def verify_vc(
     contexts: Optional[Dict[str, Any]] = None,
     at: Optional[Union[str, datetime]] = None,
 ) -> bool:
-    """Verifies a W3C Verifiable Credential's proof offline.  When `statement_id` is given, also checks that the credential's `credentialSubject.id` is that statement. A valid signature over some other subject says nothing about the statement in hand.  Returns `False` when the credential does not verify or is bound to a different subject. Raises `ValueError` when the input is not a credential, meaning it is not JSON, has no `credentialSubject`, or has more than one subject. Raises `RuntimeError` when the credential's DID method would need network access: only `did:key`, `did:jwk` and `did:pkh` resolve offline.  Checks the cryptographic proof only. Revocation and suspension live in the credential's status list, which is fetched over the network and is not consulted here.  `contexts` maps a JSON-LD context URI to its context document, for contexts this build does not embed. Values may be dicts or JSON strings, so a manifest's `contexts` field can be passed straight through. Note that a supplied context takes precedence over an embedded one of the same URI.  Runs fully offline. Verifying a credential re-expands it, so a context that is neither embedded nor supplied is never fetched — it reports `False`, alongside the other reasons a proof may not check out.  `at`, an RFC 3339 timestamp or a timezone-aware `datetime`, judges the credential's `validFrom` and `validUntil` at that moment instead of now. Those dates are checked before the proof, so without it a credential that has since expired returns `False` with its signature never checked. Pass a time inside its validity period, such as the proof's `created` when that falls inside it, to learn whether it was genuinely signed and in force then. `at` has no effect on credentials with `issuanceDate`: they are checked by an older verifier that always judges dates at the current time, so the result is the same as without `at`. `verify_vc_detailed` reports this as `at_applied: False`. Raises `ValueError` if `at` is a string that is not an RFC 3339 timestamp or a naive `datetime`, and `TypeError` if it is neither a string nor a `datetime`."""
+    """Verifies a W3C Verifiable Credential's proof offline.  When `statement_id` is given, also checks that the credential's `credentialSubject.id` is that statement. A valid signature over some other subject says nothing about the statement in hand.  Returns `False` when the credential does not verify or is bound to a different subject. Raises `ValueError` when the input is not a credential, meaning it is not JSON, has no `credentialSubject`, or has more than one subject. Raises `RuntimeError` when the credential's DID method would need network access: only `did:key`, `did:jwk` and `did:pkh` resolve offline.  Checks the cryptographic proof only. Revocation and suspension live in the credential's status list, which is fetched over the network and is not consulted here.  `contexts` maps a JSON-LD context URI to its context document, for contexts this build does not embed. Values may be dicts or JSON strings, so a manifest's `contexts` field can be passed straight through. Note that a supplied context takes precedence over an embedded one of the same URI.  Runs fully offline. Verifying a credential re-expands it, so a context that is neither embedded nor supplied is never fetched — it reports `False`, alongside the other reasons a proof may not check out.  `at`, an RFC 3339 timestamp or a timezone-aware `datetime`, judges the credential's `validFrom` and `validUntil` at that moment instead of now. Those dates are checked before the proof, so without it a credential that has since expired returns `False` with its signature never checked. Pass a time inside its validity period, such as the proof's `created` when that falls inside it, to learn whether it was genuinely signed and in force then. Raises `ValueError` if `at` is a string that is not an RFC 3339 timestamp or a naive `datetime`, and `TypeError` if it is neither a string nor a `datetime`."""
     ...
 
 def verify_vc_detailed(
@@ -60,7 +60,7 @@ def verify_vc_detailed(
     contexts: Optional[Dict[str, Any]] = None,
     at: Optional[Union[str, datetime]] = None,
 ) -> VcVerification:
-    """Verifies a W3C Verifiable Credential's proof offline, and says why when it does not verify.  Takes the same arguments as `verify_vc` and raises in the same cases. Returns a dict: `valid` (bool), `reason` (None when valid, otherwise a code), `detail` (the verifier's message, or None) and `at_applied` (bool). `at_applied` says whether the credential's dates were judged at `at` (or now, without `at`). It is False when the credential was never checked (`malformed`, `subject_mismatch`, or `unverifiable` when verification failed for an internal reason before any check), and when `at` was given but the credential has `issuanceDate`: its verifier judges dates only now, so `valid: True` then means valid now, not at `at`.  Every reason is a rejection, never "not checked": a credential's suite, contexts, key and shape are part of it, so an altered credential can produce any of these codes. The reason codes are:  - `expired`, `not_yet_valid`: the credential's `validUntil` / `validFrom` excludes the time it was judged at (now, or `at`). Its signature was not checked, because dates are validated first; verify again with `at` inside its validity period to check it. - `invalid_signature`: the signature does not verify under the issuer's key. - `missing_proof`: the credential has no proof. - `invalid_proof`: the proof does not fit the key or algorithm it names. - `malformed`: the credential does not parse as a credential (for example a signature that is not a JWS), or its JSON-LD does not expand. - `invalid_claims`: another claim failed validation. - `subject_mismatch`: the credential is about a subject other than `statement_id`. - `unsupported_suite`: the proof's cryptographic suite is not one this build verifies, so the proof could not be completed. - `unresolved_context`: a JSON-LD context the credential names is neither embedded nor supplied in `contexts`, so it did not load. - `unresolved_key`: the issuer's DID did not resolve, or its document has no such key. - `unverifiable`: the proof could not be completed, for a reason none of the above names. - `legacy_rejected`: a credential with `issuanceDate` failed the legacy verifier."""
+    """Verifies a W3C Verifiable Credential's proof offline, and says why when it does not verify.  Takes the same arguments as `verify_vc` and raises in the same cases. Returns a dict: `valid` (bool), `reason` (None when valid, otherwise a code), `detail` (the verifier's message, or None) and `at_applied` (bool). `at_applied` says whether the credential's dates were judged at `at` (or now, without `at`). It is False when the credential was never checked (`malformed`, `subject_mismatch`, or `unverifiable` when verification failed for an internal reason before any check).  Every reason is a rejection, never "not checked": a credential's suite, contexts, key and shape are part of it, so an altered credential can produce any of these codes. The reason codes are:  - `expired`, `not_yet_valid`: the credential's `validUntil` / `validFrom` excludes the time it was judged at (now, or `at`). Its signature was not checked, because dates are validated first; verify again with `at` inside its validity period to check it. - `invalid_signature`: the signature does not verify under the issuer's key. - `missing_proof`: the credential has no proof. - `invalid_proof`: the proof does not fit the key or algorithm it names. - `malformed`: the credential does not parse as a credential (for example a signature that is not a JWS), or its JSON-LD does not expand. - `invalid_claims`: another claim failed validation. - `subject_mismatch`: the credential is about a subject other than `statement_id`. - `unsupported_suite`: the proof's cryptographic suite is not one this build verifies, so the proof could not be completed. - `unresolved_context`: a JSON-LD context the credential names is neither embedded nor supplied in `contexts`, so it did not load. - `unresolved_key`: the issuer's DID did not resolve, or its document has no such key. - `unverifiable`: the proof could not be completed, for a reason none of the above names."""
     ...
 
 class CID:
@@ -78,7 +78,10 @@ class CID:
     def __repr__(self) -> str: ...
     def __len__(self) -> int: ...
     def __getitem__(self, index: Any) -> str: ...
-    def startswith(self, prefix: str) -> bool: ...
+    def startswith(self, prefix: str) -> bool:
+        """Whether the CID string, `urn:cid:` included, starts with `prefix`."""
+        ...
+
     def __eq__(self, other: Any) -> bool: ...
 
 class Config:
@@ -179,11 +182,19 @@ class DID:
         """DID string used for registration."""
         ...
 
-    def __init__(self, did: str, **kwargs: Any) -> None: ...
+    def __init__(self, did: str, **kwargs: Any) -> None:
+        """Registers `did` in the default context with a DID statement, and a metadata statement holding the keyword arguments as JSON."""
+        ...
+
     @staticmethod
-    def from_signer(signer: Signer, **kwargs: Any) -> DID: ...
+    def from_signer(signer: Signer, **kwargs: Any) -> DID:
+        """Registers the DID key of `signer`, a saved signer, as the constructor does. For a notary signer, registers the notary's own credentials in place of the DID statement. Raises `ValueError` if no signer of that name is saved."""
+        ...
+
     @staticmethod
-    def from_did_string(did: str, **kwargs: Any) -> DID: ...
+    def from_did_string(did: str, **kwargs: Any) -> DID:
+        """The same as the constructor."""
+        ...
 
 class Entity:
     """Represents an unhashed entity with a UUID identifier.  Entities are used to represent objects that don't have a content-based identifier (CID) but need a unique identifier for tracking purposes."""
@@ -208,15 +219,21 @@ class Entity:
 
 class PyAssociationType:
     Certifies: PyAssociationType
+    """Indicates the subject certifies the association target."""
     Includes: PyAssociationType
+    """Indicates the subject includes the association target."""
     IsInstanceOf: PyAssociationType
+    """Indicates the subject is an instance of the association target."""
 
 class SIGNER_ALGORITHMS:
     """Supported signer algorithm identifiers."""
 
     ED25519: SIGNER_ALGORITHMS
+    """Ed25519 signature algorithm."""
     SECP256K1: SIGNER_ALGORITHMS
+    """Secp256k1 signature algorithm."""
     SECP256R1: SIGNER_ALGORITHMS
+    """Secp256r1 (P-256) signature algorithm."""
 
 class Service:
     """Service for connecting to the Integrity Service API."""
@@ -242,13 +259,19 @@ class Signer:
         """Returns the DID key of the signer.  # Returns * `&str` - The signer's DID key string"""
         ...
 
-    def __init__(self, name: str, did_key: str) -> None: ...
+    def __init__(self, name: str, did_key: str) -> None:
+        """Makes a signer handle from a name and DID key, without creating or loading a key. To create or load a signer, use `Signer.new`, `Signer.load` or `Signer.load_or_create`."""
+        ...
+
     @staticmethod
     def new(
         algorithm: Optional[SIGNER_ALGORITHMS] = None,
         name: Optional[str] = None,
         _load_if_exists: Optional[bool] = None,
-    ) -> Signer: ...
+    ) -> Signer:
+        """Creates a new local signer and persists it to disk.  Use this when you want the SDK to generate a fresh signing key for the current workflow. The returned signer can be passed to `set_active_signer(...)` so higher-level SDK operations emit signed statements and attestations automatically.  If `name` is provided, the signer is stored under that name; creating a second signer under a name that already exists raises `ValueError`. To reuse a persisted signer instead, use `Signer.load_or_create(...)`. If no algorithm is provided, Ed25519 is used."""
+        ...
+
     @staticmethod
     def load(name: str) -> Signer:
         """Loads a signer that was previously persisted under `name`.  Raises `LookupError` if no such signer exists. Use `Signer.load_or_create(...)` to create one when it is missing.  This works for any persisted signer regardless of how it was created, including `auth_service` and `vcomp_notary` signers."""
@@ -281,7 +304,9 @@ class Signer:
         private_key: str,
         name: Optional[str] = None,
         _load_if_exists: Optional[bool] = None,
-    ) -> Signer: ...
+    ) -> Signer:
+        """Imports a signer from a base64-encoded private key and persists it.  Use this when you already have key material that should be reused by the SDK instead of generating a fresh signer with `Signer.new(...)`. The `algorithm` must match the provided private key bytes.  If `name` is provided, the signer is stored under that name. When `_load_if_exists=True`, an existing signer with the same name is loaded instead of importing the provided private key."""
+        ...
 
 class UUID:
     """A simple wrapper around a UUID string.  Provides a typed wrapper for UUID strings with property access and string conversion."""
@@ -298,7 +323,10 @@ class UUID:
     def __repr__(self) -> str: ...
     def __len__(self) -> int: ...
     def __getitem__(self, index: Any) -> str: ...
-    def startswith(self, prefix: str) -> bool: ...
+    def startswith(self, prefix: str) -> bool:
+        """Whether the UUID string, `urn:uuid:` included, starts with `prefix`."""
+        ...
+
     def __eq__(self, other: Any) -> bool: ...
 
 _CID = CID
@@ -365,7 +393,10 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers an association statement: `subject` relates to each CID in `association` in the way `association_type` names."""
+        ...
+
     @staticmethod
     def add_computation_statement(
         inputs: List[_CID],
@@ -376,19 +407,31 @@ class statements:
         executed_on: Optional[str] = None,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a computation statement that links the `inputs` CIDs to the `outputs` CIDs, with `computation` as the CID of the code that ran, if given. `operated_by` defaults to the active signer's DID. With a notary signer, `operated_by` and `executed_on` default to the notary's."""
+        ...
+
     @staticmethod
     def add_data_statement(
         data: List[_CID], *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a data statement for the CIDs in `data`."""
+        ...
+
     @staticmethod
     def add_did_statement(
         did: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a DID statement for `did`."""
+        ...
+
     @staticmethod
     def add_entity_statement(
         entity: str, *, _skip_proof: Optional[bool] = None, context: Optional[_Context] = None
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers an entity statement for `entity`."""
+        ...
+
     @staticmethod
     def add_governance_statement(
         subject: str,
@@ -396,7 +439,10 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a governance statement that links `subject` to `document`, the CID of a governance document such as a finalized `Declaration`."""
+        ...
+
     @staticmethod
     def add_metadata_statement(
         subject: str,
@@ -404,11 +450,17 @@ class statements:
         *,
         _skip_proof: Optional[bool] = None,
         context: Optional[_Context] = None,
-    ) -> List[_CID]: ...
+    ) -> List[_CID]:
+        """Registers a metadata statement that attaches `metadata`, a JSON string, to `subject`, and saves the JSON to the blob store. Fails if `metadata` is not valid JSON."""
+        ...
+
     @staticmethod
     def add_vc_statement(
         subject: str, *, timestamp: Optional[str] = None, context: Optional[_Context] = None
-    ) -> _CID: ...
+    ) -> _CID:
+        """Issues a verifiable credential for `subject` with the active signer, and registers it as a credential statement. Returns that statement's CID only, with no separate proof."""
+        ...
+
     @staticmethod
     def add_storage_statement(
         data: str,
@@ -429,7 +481,9 @@ class statements:
     @staticmethod
     def add_model_signing_statement(
         collection_cid: str, model_signing_name: str, *, context: Optional[_Context] = None
-    ) -> _CID: ...
+    ) -> _CID:
+        """Signs the model files in the collection `collection_cid` with the active signer, as an in-toto statement in a Sigstore bundle, and registers the bundle as a statement. `model_signing_name` names the model in the in-toto statement. Returns that statement's CID only, with no separate proof."""
+        ...
 
 # Stream module
 class stream:

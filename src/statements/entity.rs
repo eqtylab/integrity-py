@@ -5,6 +5,7 @@ use crate::{
     config::create_vc_for_statement, resolve_skip_proof, resolve_timestamp, with_cfg, Context, CID,
 };
 
+/// Registers an entity statement for `entity`.
 #[pyfunction]
 #[pyo3(signature = (entity, *, _skip_proof=None, context=None))]
 pub fn add_entity_statement(

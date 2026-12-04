@@ -16,6 +16,48 @@ changes since the preceding stable tag.
 
 ## [Unreleased]
 
+### Changed
+
+- `integrity` from `v0.0.19` to `v0.0.22`, which includes
+  [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70).
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- `verify_vc` and `verify_vc_detailed` judge a credential with `issuanceDate` at `at`
+  too, as any other: `at_applied` is no longer `False` for them.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- **Breaking:** `verify_vc_detailed` no longer reports `legacy_rejected`. A credential with
+  `issuanceDate` that does not verify gets the specific reason, such as
+  `invalid_signature`.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+
+### Fixed
+
+- `verify_statement` returns `True` for a credential registration whose credential
+  has `issuanceDate`. Before, every such registration returned `False`.
+  ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- A `vcomp_notary` signer no longer copies the notary's cached TEE manifest each
+  time the signer is copied: for every credential it signs, for model signing, and
+  each time a Python call reads the SDK config. integrity now shares the manifest
+  between copies (eqtylab/integrity#63). On an Azure SEV-SNP host the manifest is
+  63 KB and each copy took 6 µs, about 0.2 ms over the roughly 30 copies of a
+  14-credential request.
+  ([#124](https://github.com/eqtylab/integrity-py/pull/124))
+
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- `from_object(..., is_json=True)` on typed assets, `.with_context(ctx)` factories
+  and `Custom` canonicalizes a dict, list or JSON string with JCS (RFC 8785)
+  before hashing, so the CID ignores key order and formatting and matches JCS
+  CIDs computed elsewhere for the same JSON. These CIDs use the JSON-JCS codec
+  and differ from the default `from_object` CID for the same value.
+  ([#82](https://github.com/eqtylab/integrity-py/pull/82))
+
+### Changed
+
+- The docs, examples and package description call Governance Studio by its new
+  name, Guardian. ([#131](https://github.com/eqtylab/integrity-py/pull/131))
+
 ### Fixed
 
 - A `vcomp_notary` signer reuses one HTTP client to check the notary's signing
@@ -23,12 +65,11 @@ changes since the preceding stable tag.
   through a notary is faster: a request with 14 credentials dropped from 919 ms
   to 305 ms, close to the 287 ms it takes with a local key. Key rotation is
   still detected before each credential.
-- A `vcomp_notary` signer no longer copies the notary's cached TEE manifest each
-  time the signer is copied: for every credential it signs, for model signing, and
-  each time a Python call reads the SDK config. integrity now shares the manifest
-  between copies (eqtylab/integrity#63). On an Azure SEV-SNP host the manifest is
-  63 KB and each copy took 6 µs, about 0.2 ms over the roughly 30 copies of a
-  14-credential request.
+  ([#123](https://github.com/eqtylab/integrity-py/pull/123))
+- The API reference shows class constructors, such as
+  `Declaration(subject_line, statement)`, and methods and attributes that have no
+  docstring, such as `Declaration.finalize()` and the `@compute` decorator.
+  ([#131](https://github.com/eqtylab/integrity-py/pull/131))
 
 ## [2.5.1] - 2026-11-05
 
@@ -401,7 +442,8 @@ Initial stable tag in this repository, establishing the Rust-backed Python SDK.
   [#26](https://github.com/eqtylab/integrity-py/pull/26),
   [#27](https://github.com/eqtylab/integrity-py/pull/27))
 
-[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...main
+[Unreleased]: https://github.com/eqtylab/integrity-py/compare/v2.6.0...main
+[2.6.0]: https://github.com/eqtylab/integrity-py/compare/v2.5.1...v2.6.0
 [2.5.1]: https://github.com/eqtylab/integrity-py/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/eqtylab/integrity-py/compare/v2.4.2...v2.5.0
 [2.4.2]: https://github.com/eqtylab/integrity-py/compare/v2.4.1...v2.4.2

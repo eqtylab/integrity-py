@@ -9,6 +9,9 @@ use crate::{
     config::create_vc_for_statement, resolve_skip_proof, resolve_timestamp, with_cfg, Context, CID,
 };
 
+/// Registers a computation statement that links the `inputs` CIDs to the `outputs` CIDs, with
+/// `computation` as the CID of the code that ran, if given. `operated_by` defaults to the active
+/// signer's DID. With a notary signer, `operated_by` and `executed_on` default to the notary's.
 #[pyfunction]
 #[pyo3(signature = (inputs, outputs, computation=None, *, operated_by=None, executed_on=None, _skip_proof=None, context=None))]
 pub fn add_computation_statement(

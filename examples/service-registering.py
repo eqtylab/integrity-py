@@ -12,9 +12,9 @@ from eqty_sdk import (
     set_active_signer,
 )
 
-gov_studio_project = UUID("00000000-0000-0000-0000-000000000000")
-gov_ctx = Context.from_uuid(gov_studio_project)
-ctx = Context.with_parent(gov_ctx).new("My Agent v1")
+guardian_project = UUID("00000000-0000-0000-0000-000000000000")
+guardian_ctx = Context.from_uuid(guardian_project)
+ctx = Context.with_parent(guardian_ctx).new("My Agent v1")
 cfg = init(default_context=ctx)
 
 signer = Signer.new()
