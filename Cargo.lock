@@ -2028,12 +2028,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
-name = "httpdate"
-version = "1.0.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
-
-[[package]]
 name = "hyper"
 version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2047,7 +2041,6 @@ dependencies = [
  "http",
  "http-body",
  "httparse",
- "httpdate",
  "itoa",
  "pin-project-lite",
  "pin-utils",
@@ -2109,7 +2102,6 @@ dependencies = [
  "socket2",
  "system-configuration",
  "tokio",
- "tower-layer",
  "tower-service",
  "tracing",
  "windows-registry",
@@ -2336,8 +2328,8 @@ dependencies = [
 
 [[package]]
 name = "integrity"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "integrity-blob",
  "integrity-cid",
@@ -2353,8 +2345,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-blob"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2367,8 +2359,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-cid"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2386,8 +2378,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-dsse"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2398,8 +2390,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-intoto-attestation"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2414,8 +2406,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-jsonld"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2438,8 +2430,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-lineage-models"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2466,8 +2458,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-model-signing"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "bs58 0.5.1",
@@ -2486,8 +2478,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-signer"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2495,9 +2487,6 @@ dependencies = [
  "did-key",
  "form_urlencoded",
  "hex",
- "http-body-util",
- "hyper",
- "hyper-util",
  "log",
  "p256 0.13.2",
  "reqwest 0.12.28",
@@ -2509,8 +2498,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-sigstore"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "serde",
  "serde_json",
@@ -2518,8 +2507,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-vc"
-version = "0.0.22"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.22#912b5c474d0a7218611ff1a5e271e1257bd1958c"
+version = "0.0.23"
+source = "git+https://github.com/eqtylab/integrity?branch=vco-273-dont-deep-copy-the-cached-tee-manifest-when-cloning#9eb01d43861c7e0b2e22949f7bb7cde2eb3eaa4c"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6681,7 +6670,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
