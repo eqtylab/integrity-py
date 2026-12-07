@@ -491,16 +491,21 @@ impl Config {
     }
 }
 
-static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(reqwest::Client::new);
+// No redirects, matching the signer's own connection.
+static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
+    reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .expect("notary HTTP client")
+});
 
 /// Notary's current signing DID via /get_dids.
 async fn notary_container_did(url: &str) -> Result<String> {
-    let res: serde_json::Value = NOTARY_HTTP
-        .get(format!("{url}/get_dids"))
-        .send()
-        .await?
-        .json()
-        .await?;
+    let res = NOTARY_HTTP.get(format!("{url}/get_dids")).send().await?;
+    if res.status().is_redirection() {
+        bail!("notary {url} redirects /get_dids; configure the notary's final URL");
+    }
+    let res: serde_json::Value = res.json().await?;
     res.get("registeredBy")
         .and_then(|d| d.as_str())
         .map(String::from)
