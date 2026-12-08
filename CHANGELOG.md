@@ -28,6 +28,14 @@ changes since the preceding stable tag.
   `issuanceDate` that does not verify gets the specific reason, such as
   `invalid_signature`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- A `vcomp_notary` signer signs over one kept-alive connection when the notary
+  announces `x-connection-attribution: per-connection`, instead of
+  opening a connection per signature. Against a notary that does not announce
+  it, behaviour is unchanged: one connection per request. The signer, and its
+  `/get_dids` lookup before each statement, no longer follow redirects, so a
+  notary URL that redirects (for example HTTP to HTTPS) now fails; configure
+  the final URL. A key-rotation refresh reuses the signer's existing
+  connection. Via `integrity` v0.0.23's new `NotaryConnection`.
 
 ### Fixed
 
