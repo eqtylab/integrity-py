@@ -2328,8 +2328,8 @@ dependencies = [
 
 [[package]]
 name = "integrity"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "integrity-blob",
  "integrity-cid",
@@ -2345,8 +2345,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-blob"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2359,8 +2359,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-cid"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2378,8 +2378,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-dsse"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2390,8 +2390,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-intoto-attestation"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2406,8 +2406,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-jsonld"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2430,8 +2430,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-lineage-models"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -2458,8 +2458,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-model-signing"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "bs58 0.5.1",
@@ -2478,8 +2478,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-signer"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2498,8 +2498,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-sigstore"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "serde",
  "serde_json",
@@ -2507,8 +2507,8 @@ dependencies = [
 
 [[package]]
 name = "integrity-vc"
-version = "0.0.23"
-source = "git+https://github.com/eqtylab/integrity?tag=v0.0.23#2be23af42bc764ad8ce7c1047a2139bbaa36ba36"
+version = "0.0.24"
+source = "git+https://github.com/eqtylab/integrity?tag=v0.0.24#fb8faf828f7f61a620d67688a49ccf3cff0e97ab"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6670,7 +6670,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
