@@ -94,6 +94,7 @@ pub async fn put_blob(service: &Service, blob: Vec<u8>, multicodec: u64) -> Resu
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
     req_builder = req_builder
+        .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
         .body(blob)
         .query(&[("multicodec_code", multicodec)]);
 
