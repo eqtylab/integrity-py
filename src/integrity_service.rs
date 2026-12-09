@@ -159,12 +159,17 @@ const DEFAULT_REQUEST_TIMEOUT_SECS: u64 = 300;
 /// Timeout for establishing a TCP/TLS connection to the Integrity Service.
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 
+/// `User-Agent` sent on every Integrity Service request.
+const USER_AGENT: &str = "eqty-sdk-python";
+
 /// Builds the HTTP client used for Integrity Service calls.
 ///
-/// Requests time out after `EQTY_HTTP_TIMEOUT_SECS` seconds (default 300) so a
-/// stalled server can't hang registration forever.
+/// Requests carry an `eqty-sdk-python` `User-Agent`, and time out after
+/// `EQTY_HTTP_TIMEOUT_SECS` seconds (default 300) so a stalled server can't hang
+/// registration forever.
 fn http_client() -> reqwest::Client {
     reqwest::Client::builder()
+        .user_agent(USER_AGENT)
         .connect_timeout(CONNECT_TIMEOUT)
         .timeout(request_timeout())
         .build()
