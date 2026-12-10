@@ -152,7 +152,7 @@ pub async fn put_blob_batch(service: &Service, blobs: Vec<(String, String, u64)>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::http::{test_server::capture_one, USER_AGENT};
+    use crate::http::{test_server::capture_one, user_agent};
 
     fn service_at(base_path: String) -> Service {
         Service {
@@ -173,7 +173,7 @@ mod tests {
         assert!(req.request_line.starts_with("PUT /store/v1/blob?"));
         assert_eq!(
             req.headers.get("user-agent").map(String::as_str),
-            Some(USER_AGENT)
+            Some(user_agent())
         );
         assert_eq!(
             req.headers.get("content-type").map(String::as_str),
@@ -193,7 +193,7 @@ mod tests {
         assert!(req.request_line.starts_with("PUT /store/v1/jcs "));
         assert_eq!(
             req.headers.get("user-agent").map(String::as_str),
-            Some(USER_AGENT)
+            Some(user_agent())
         );
         assert_eq!(
             req.headers.get("content-type").map(String::as_str),

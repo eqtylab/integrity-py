@@ -48,7 +48,7 @@ changes since the preceding stable tag.
 - Raw blob uploads to the Integrity Service send `Content-Type: application/octet-stream`.
   ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 - Requests to the Integrity Service, the notary and the auth service signer send a
-  `User-Agent` of `eqty-sdk-python`.
+  `User-Agent` of `eqty-sdk-python/<version>`.
   ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 
 ## [2.6.0] - 2026-12-01

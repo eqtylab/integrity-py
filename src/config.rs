@@ -612,7 +612,7 @@ mod http_tests {
     use pyo3_async_runtimes::tokio::get_runtime;
 
     use super::{lock_test_config, notary_container_did, Config};
-    use crate::http::{test_server::capture_one, USER_AGENT};
+    use crate::http::{test_server::capture_one, user_agent};
 
     /// A signer loaded from disk has no HTTP client (it isn't serialized);
     /// activating it must give it the SDK client, so signing sends the User-Agent.
@@ -666,7 +666,7 @@ mod http_tests {
         assert!(req.request_line.starts_with("POST /api/v1/protected/sign "));
         assert_eq!(
             req.headers.get("user-agent").map(String::as_str),
-            Some(USER_AGENT)
+            Some(user_agent())
         );
     }
 
@@ -681,7 +681,7 @@ mod http_tests {
         assert!(req.request_line.starts_with("GET /get_dids "));
         assert_eq!(
             req.headers.get("user-agent").map(String::as_str),
-            Some(USER_AGENT)
+            Some(user_agent())
         );
     }
 }

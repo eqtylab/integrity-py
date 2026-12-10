@@ -95,6 +95,7 @@ fn _rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Initialize pyo3-log to route Rust log messages to Python's logging module
     let _ = pyo3_log::try_init();
     suppress_noisy_integrity_loggers(m.py())?;
+    http::init_user_agent(m.py());
 
     m.add_wrapped(wrap_pymodule!(entity::entity))?;
     m.add_wrapped(wrap_pymodule!(signer::signer))?;

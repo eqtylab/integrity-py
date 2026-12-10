@@ -3,16 +3,46 @@
 //! Every client the SDK builds (Integrity Service, notary, auth service signer)
 //! starts from [`client_builder`], so they all send the same `User-Agent`.
 
-use integrity::signer::SignerType;
+use std::sync::OnceLock;
 
-/// `User-Agent` sent on every SDK request.
-pub(crate) const USER_AGENT: &str = "eqty-sdk-python";
+use integrity::signer::SignerType;
+use pyo3::prelude::*;
+
+/// Product name at the start of the SDK `User-Agent`.
+const PRODUCT: &str = "eqty-sdk-python";
+
+/// `User-Agent` sent on every SDK request, set once by [`init_user_agent`].
+static USER_AGENT: OnceLock<String> = OnceLock::new();
+
+/// Sets the SDK `User-Agent` to `eqty-sdk-python/<version>`, where `<version>`
+/// is the installed `eqty_sdk` package version.
+///
+/// Called at module import, before any client is built. The Rust crate version
+/// is always `0.0.0` (releases only stamp `pyproject.toml`), so the version is
+/// read from the Python package metadata. It falls back to `unknown`.
+pub(crate) fn init_user_agent(py: Python<'_>) {
+    let version = py
+        .import("importlib.metadata")
+        .and_then(|m| m.call_method1("version", ("eqty_sdk",)))
+        .and_then(|v| v.extract::<String>())
+        .unwrap_or_else(|_| "unknown".to_owned());
+    let _ = USER_AGENT.set(format_user_agent(&version));
+}
+
+fn format_user_agent(version: &str) -> String {
+    format!("{PRODUCT}/{version}")
+}
+
+/// `User-Agent` sent on every SDK request: `eqty-sdk-python/<version>`.
+pub(crate) fn user_agent() -> &'static str {
+    USER_AGENT.get_or_init(|| format_user_agent("unknown"))
+}
 
 /// Builder for every SDK HTTP client.
 ///
 /// Sets the SDK `User-Agent`. Callers add anything specific to their service.
 pub(crate) fn client_builder() -> reqwest::ClientBuilder {
-    reqwest::Client::builder().user_agent(USER_AGENT)
+    reqwest::Client::builder().user_agent(user_agent())
 }
 
 /// A client from [`client_builder`] with no further configuration.
@@ -28,7 +58,7 @@ pub(crate) fn client() -> reqwest::Client {
 pub(crate) fn notary_signer_headers() -> Vec<(String, String)> {
     vec![(
         reqwest::header::USER_AGENT.to_string(),
-        USER_AGENT.to_owned(),
+        user_agent().to_owned(),
     )]
 }
 
@@ -135,7 +165,13 @@ mod tests {
     fn notary_signer_headers_carry_user_agent() {
         assert_eq!(
             notary_signer_headers(),
-            vec![("user-agent".to_owned(), USER_AGENT.to_owned())]
+            vec![("user-agent".to_owned(), user_agent().to_owned())]
         );
+    }
+
+    #[test]
+    fn user_agent_carries_product_and_version() {
+        assert_eq!(format_user_agent("2.6.0"), "eqty-sdk-python/2.6.0");
+        assert!(user_agent().starts_with("eqty-sdk-python/"));
     }
 }
