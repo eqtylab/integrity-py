@@ -1,4 +1,4 @@
-use std::{collections::HashMap, time::Duration};
+use std::collections::HashMap;
 
 use anyhow::{anyhow, Result};
 use base64::engine::{general_purpose::STANDARD as BASE64, Engine};
@@ -58,7 +58,7 @@ impl Service {
 
         Service {
             base_path: url,
-            client: http_client(),
+            client: crate::http::client(),
             bearer_access_token: Some(token),
         }
     }
@@ -148,41 +148,10 @@ impl Default for Service {
     fn default() -> Self {
         Service {
             base_path: "http://localhost:3050".to_owned(),
-            client: http_client(),
+            client: crate::http::client(),
             bearer_access_token: None,
         }
     }
-}
-
-/// Default overall request timeout for Integrity Service calls, in seconds.
-const DEFAULT_REQUEST_TIMEOUT_SECS: u64 = 300;
-/// Timeout for establishing a TCP/TLS connection to the Integrity Service.
-const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
-
-/// `User-Agent` sent on every Integrity Service request.
-const USER_AGENT: &str = "eqty-sdk-python";
-
-/// Builds the HTTP client used for Integrity Service calls.
-///
-/// Requests carry an `eqty-sdk-python` `User-Agent`, and time out after
-/// `EQTY_HTTP_TIMEOUT_SECS` seconds (default 300) so a stalled server can't hang
-/// registration forever.
-fn http_client() -> reqwest::Client {
-    reqwest::Client::builder()
-        .user_agent(USER_AGENT)
-        .connect_timeout(CONNECT_TIMEOUT)
-        .timeout(request_timeout())
-        .build()
-        .expect("integrity service HTTP client")
-}
-
-fn request_timeout() -> Duration {
-    let secs = std::env::var("EQTY_HTTP_TIMEOUT_SECS")
-        .ok()
-        .and_then(|v| v.trim().parse::<u64>().ok())
-        .filter(|&s| s > 0)
-        .unwrap_or(DEFAULT_REQUEST_TIMEOUT_SECS);
-    Duration::from_secs(secs)
 }
 
 fn use_batch_register() -> bool {

@@ -43,10 +43,12 @@ changes since the preceding stable tag.
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
 - Raw blob uploads to the Integrity Service send `Content-Type: application/octet-stream`.
-- Integrity Service requests send a `User-Agent` of `eqty-sdk-python`.
-- Integrity Service requests time out: 10 s to connect, and 300 s per request by
-  default, which `EQTY_HTTP_TIMEOUT_SECS` overrides. Before, a stalled server hung
-  registration forever.
+- Requests to the Integrity Service, the notary and the auth service signer send a
+  `User-Agent` of `eqty-sdk-python`.
+- Requests to the Integrity Service, the notary's key check and the auth service
+  signer time out: 10 s to connect, and 300 s per request by default, which
+  `EQTY_HTTP_TIMEOUT_SECS` overrides. Before, a stalled server hung registration
+  forever.
 
 ## [2.6.0] - 2026-12-01
 

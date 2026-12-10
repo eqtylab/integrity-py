@@ -54,9 +54,11 @@ pub mod config;
 pub mod did;
 /// Entity type for unhashed objects with UUID identifiers.
 pub mod entity;
+/// API functions for connecting to the integrity service.
+/// Shared HTTP client configuration.
+pub(crate) mod http;
 /// Indexes integrity information in sql database.
 pub mod indexer;
-/// API functions for connecting to the integrity service.
 pub mod integrity_service;
 /// Cryptographic signer creation and management.
 pub mod signer;

@@ -409,6 +409,7 @@ impl Config {
     /// * `Result<()>` - Success or error if config update fails
     pub async fn set_active_signer_async(signer: SignerType, name: Option<String>) -> Result<()> {
         let active_signer_name = name.unwrap_or_else(|| signer.get_did_doc().id.clone());
+        let signer = crate::http::with_sdk_http(signer);
         Config::update_config_async(|ctx| {
             ctx.active_signer = Some(ActiveSigner {
                 name: active_signer_name,
@@ -493,7 +494,7 @@ impl Config {
 
 // No redirects, matching the signer's own connection.
 static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
-    reqwest::Client::builder()
+    crate::http::client_builder()
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .expect("notary HTTP client")

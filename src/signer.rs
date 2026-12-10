@@ -207,7 +207,11 @@ impl Signer {
             .enable_all()
             .build()?;
 
-        let signer = rt.block_on(VCompNotarySigner::create(&url, None))?;
+        let signer = rt.block_on(VCompNotarySigner::create_with_headers(
+            &url,
+            None,
+            Some(crate::http::notary_signer_headers),
+        ))?;
         persist_vcomp_signer_data(py, signer.clone())?;
 
         let signer_type = SignerType::VCompNotarySigner(signer);
@@ -249,7 +253,12 @@ impl Signer {
             .build()?;
         log::debug!("Creating auth service signer {url:?}");
 
-        let signer = rt.block_on(AuthServiceSigner::create(api_key, url))?;
+        let signer = rt.block_on(AuthServiceSigner::create_with(
+            api_key,
+            url,
+            Some(crate::http::client()),
+            Default::default(),
+        ))?;
 
         let signer_type = SignerType::AuthService(signer);
         let signer = save_signer(&signer_type, name.as_deref())?;
