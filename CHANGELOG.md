@@ -36,12 +36,20 @@ changes since the preceding stable tag.
   notary URL that redirects (for example HTTP to HTTPS) now fails; configure
   the final URL. A key-rotation refresh reuses the signer's existing
   connection. Via `integrity` v0.0.23's new `NotaryConnection`.
+- An active `auth_service` signer keeps one HTTP client and reuses its connections
+  across signatures, instead of opening a new connection for every signature.
+  ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 
 ### Fixed
 
 - `verify_statement` returns `True` for a credential registration whose credential
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- Raw blob uploads to the Integrity Service send `Content-Type: application/octet-stream`.
+  ([#134](https://github.com/eqtylab/integrity-py/pull/134))
+- Requests to the Integrity Service, the notary and the auth service signer send a
+  `User-Agent` of `eqty-sdk-python/<version>`.
+  ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 
 ## [2.6.0] - 2026-12-01
 

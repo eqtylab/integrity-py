@@ -58,7 +58,7 @@ impl Service {
 
         Service {
             base_path: url,
-            client: reqwest::Client::new(),
+            client: crate::http::client(),
             bearer_access_token: Some(token),
         }
     }
@@ -148,7 +148,7 @@ impl Default for Service {
     fn default() -> Self {
         Service {
             base_path: "http://localhost:3050".to_owned(),
-            client: reqwest::Client::new(),
+            client: crate::http::client(),
             bearer_access_token: None,
         }
     }

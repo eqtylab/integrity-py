@@ -54,6 +54,8 @@ pub mod config;
 pub mod did;
 /// Entity type for unhashed objects with UUID identifiers.
 pub mod entity;
+/// Shared HTTP client configuration.
+pub(crate) mod http;
 /// Indexes integrity information in sql database.
 pub mod indexer;
 /// API functions for connecting to the integrity service.
@@ -93,6 +95,7 @@ fn _rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Initialize pyo3-log to route Rust log messages to Python's logging module
     let _ = pyo3_log::try_init();
     suppress_noisy_integrity_loggers(m.py())?;
+    http::init_user_agent(m.py());
 
     m.add_wrapped(wrap_pymodule!(entity::entity))?;
     m.add_wrapped(wrap_pymodule!(signer::signer))?;

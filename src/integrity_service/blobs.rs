@@ -94,6 +94,7 @@ pub async fn put_blob(service: &Service, blob: Vec<u8>, multicodec: u64) -> Resu
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
     req_builder = req_builder
+        .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
         .body(blob)
         .query(&[("multicodec_code", multicodec)]);
 
@@ -145,5 +146,58 @@ pub async fn put_blob_batch(service: &Service, blobs: Vec<(String, String, u64)>
         Err(anyhow!(
             "Put Blob batch request failed with status {status}: {content}"
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::http::{test_server::capture_one, user_agent};
+
+    fn service_at(base_path: String) -> Service {
+        Service {
+            base_path,
+            ..Service::default()
+        }
+    }
+
+    #[tokio::test]
+    async fn put_blob_sends_user_agent_and_octet_stream_content_type() {
+        let (url, server) = capture_one(r#"{"cid":"bafy"}"#).await;
+
+        put_blob(&service_at(url), vec![0, 1, 2, 3], 0x55)
+            .await
+            .unwrap();
+
+        let req = server.await.unwrap();
+        assert!(req.request_line.starts_with("PUT /store/v1/blob?"));
+        assert_eq!(
+            req.headers.get("user-agent").map(String::as_str),
+            Some(user_agent())
+        );
+        assert_eq!(
+            req.headers.get("content-type").map(String::as_str),
+            Some("application/octet-stream")
+        );
+    }
+
+    #[tokio::test]
+    async fn put_jcs_sends_user_agent_and_json_content_type() {
+        let (url, server) = capture_one(r#"{"cid":"bafy"}"#).await;
+
+        put_jcs(&service_at(url), serde_json::json!({"a": 1}))
+            .await
+            .unwrap();
+
+        let req = server.await.unwrap();
+        assert!(req.request_line.starts_with("PUT /store/v1/jcs "));
+        assert_eq!(
+            req.headers.get("user-agent").map(String::as_str),
+            Some(user_agent())
+        );
+        assert_eq!(
+            req.headers.get("content-type").map(String::as_str),
+            Some("application/json")
+        );
     }
 }

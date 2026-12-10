@@ -409,6 +409,7 @@ impl Config {
     /// * `Result<()>` - Success or error if config update fails
     pub async fn set_active_signer_async(signer: SignerType, name: Option<String>) -> Result<()> {
         let active_signer_name = name.unwrap_or_else(|| signer.get_did_doc().id.clone());
+        let signer = crate::http::with_sdk_http(signer);
         Config::update_config_async(|ctx| {
             ctx.active_signer = Some(ActiveSigner {
                 name: active_signer_name,
@@ -493,7 +494,7 @@ impl Config {
 
 // No redirects, matching the signer's own connection.
 static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
-    reqwest::Client::builder()
+    crate::http::client_builder()
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .expect("notary HTTP client")
@@ -600,4 +601,102 @@ pub async fn create_vc_for_statement(
         .await?;
 
     Ok(CID::new(vc_id))
+}
+
+#[cfg(test)]
+mod http_tests {
+    use integrity::signer::{
+        load_signer, save_signer, AuthServiceSigner, Ed25519Signer, SignerType,
+    };
+    use pyo3::Python;
+    use pyo3_async_runtimes::tokio::get_runtime;
+
+    use super::{lock_test_config, notary_container_did, Config};
+    use crate::http::{
+        test_server::{capture_one, serve},
+        user_agent,
+    };
+
+    /// A signer loaded from disk has no HTTP client (it isn't serialized).
+    /// Activating it must give it the SDK client, so every signature goes over
+    /// one reused connection and sends the User-Agent (VCO-338, VCO-339).
+    #[test]
+    fn activated_auth_service_signer_reuses_one_connection() {
+        const SIGNATURES: usize = 3;
+        let _config_guard = lock_test_config();
+        let dir = tempfile::tempdir().unwrap();
+        Python::initialize();
+
+        let served = Python::attach(|py| {
+            py.detach(|| {
+                get_runtime().block_on(async {
+                    Config::reset_internal().await.unwrap();
+                    Config::init(dir.path().join("app"), None).await.unwrap();
+
+                    let sig_hex = "00".repeat(64);
+                    let body: &'static str =
+                        Box::leak(format!(r#"{{"signature":"{sig_hex}"}}"#).into_boxed_str());
+                    let (url, server) = serve(body, SIGNATURES).await;
+
+                    let did_doc = SignerType::ED25519(Ed25519Signer::create().unwrap())
+                        .get_did_doc()
+                        .clone();
+                    let signer = SignerType::AuthService(AuthServiceSigner {
+                        api_key: "test-key".to_owned(),
+                        url,
+                        did_doc,
+                        client: None,
+                        headers: Default::default(),
+                    });
+                    save_signer(&signer, dir.path().to_path_buf(), "auth").unwrap();
+                    let loaded = load_signer(dir.path().join("auth")).unwrap();
+                    let SignerType::AuthService(ref s) = loaded else {
+                        panic!("expected an auth service signer");
+                    };
+                    assert!(s.client.is_none(), "client should not survive a reload");
+
+                    Config::set_active_signer_async(loaded, Some("auth".to_owned()))
+                        .await
+                        .unwrap();
+                    // Each statement reads the active signer from the config, as here.
+                    for _ in 0..SIGNATURES {
+                        let active = super::cfg_async().await.active_signer.unwrap().signer;
+                        active.sign(b"data").await.unwrap();
+                    }
+
+                    let served = server.await.unwrap();
+                    Config::reset_internal().await.unwrap();
+                    served
+                })
+            })
+        });
+
+        assert_eq!(served.requests.len(), SIGNATURES);
+        assert_eq!(
+            served.connections, 1,
+            "every signature should reuse one connection"
+        );
+        for req in &served.requests {
+            assert!(req.request_line.starts_with("POST /api/v1/protected/sign "));
+            assert_eq!(
+                req.headers.get("user-agent").map(String::as_str),
+                Some(user_agent())
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn notary_key_check_sends_user_agent() {
+        let (url, server) = capture_one(r#"{"registeredBy":"did:key:z6Mkexample"}"#).await;
+
+        let did = notary_container_did(&url).await.unwrap();
+        assert_eq!(did, "did:key:z6Mkexample");
+
+        let req = server.await.unwrap();
+        assert!(req.request_line.starts_with("GET /get_dids "));
+        assert_eq!(
+            req.headers.get("user-agent").map(String::as_str),
+            Some(user_agent())
+        );
+    }
 }
