@@ -612,17 +612,22 @@ mod http_tests {
     use pyo3_async_runtimes::tokio::get_runtime;
 
     use super::{lock_test_config, notary_container_did, Config};
-    use crate::http::{test_server::capture_one, user_agent};
+    use crate::http::{
+        test_server::{capture_one, serve},
+        user_agent,
+    };
 
-    /// A signer loaded from disk has no HTTP client (it isn't serialized);
-    /// activating it must give it the SDK client, so signing sends the User-Agent.
+    /// A signer loaded from disk has no HTTP client (it isn't serialized).
+    /// Activating it must give it the SDK client, so every signature goes over
+    /// one reused connection and sends the User-Agent (VCO-338, VCO-339).
     #[test]
-    fn activated_auth_service_signer_signs_with_user_agent() {
+    fn activated_auth_service_signer_reuses_one_connection() {
+        const SIGNATURES: usize = 3;
         let _config_guard = lock_test_config();
         let dir = tempfile::tempdir().unwrap();
         Python::initialize();
 
-        let req = Python::attach(|py| {
+        let served = Python::attach(|py| {
             py.detach(|| {
                 get_runtime().block_on(async {
                     Config::reset_internal().await.unwrap();
@@ -631,7 +636,7 @@ mod http_tests {
                     let sig_hex = "00".repeat(64);
                     let body: &'static str =
                         Box::leak(format!(r#"{{"signature":"{sig_hex}"}}"#).into_boxed_str());
-                    let (url, server) = capture_one(body).await;
+                    let (url, server) = serve(body, SIGNATURES).await;
 
                     let did_doc = SignerType::ED25519(Ed25519Signer::create().unwrap())
                         .get_did_doc()
@@ -653,21 +658,31 @@ mod http_tests {
                     Config::set_active_signer_async(loaded, Some("auth".to_owned()))
                         .await
                         .unwrap();
-                    let active = super::cfg_async().await.active_signer.unwrap().signer;
-                    active.sign(b"data").await.unwrap();
+                    // Each statement reads the active signer from the config, as here.
+                    for _ in 0..SIGNATURES {
+                        let active = super::cfg_async().await.active_signer.unwrap().signer;
+                        active.sign(b"data").await.unwrap();
+                    }
 
-                    let req = server.await.unwrap();
+                    let served = server.await.unwrap();
                     Config::reset_internal().await.unwrap();
-                    req
+                    served
                 })
             })
         });
 
-        assert!(req.request_line.starts_with("POST /api/v1/protected/sign "));
+        assert_eq!(served.requests.len(), SIGNATURES);
         assert_eq!(
-            req.headers.get("user-agent").map(String::as_str),
-            Some(user_agent())
+            served.connections, 1,
+            "every signature should reuse one connection"
         );
+        for req in &served.requests {
+            assert!(req.request_line.starts_with("POST /api/v1/protected/sign "));
+            assert_eq!(
+                req.headers.get("user-agent").map(String::as_str),
+                Some(user_agent())
+            );
+        }
     }
 
     #[tokio::test]

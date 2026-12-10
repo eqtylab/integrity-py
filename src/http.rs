@@ -80,14 +80,14 @@ pub(crate) fn with_sdk_http(signer: SignerType) -> SignerType {
     }
 }
 
-/// One-shot local HTTP server for checking the headers SDK requests send.
+/// Local HTTP server for checking what SDK requests send.
 #[cfg(test)]
 pub(crate) mod test_server {
     use std::collections::HashMap;
 
     use tokio::{
         io::{AsyncReadExt, AsyncWriteExt},
-        net::TcpListener,
+        net::{TcpListener, TcpStream},
         task::JoinHandle,
     };
 
@@ -97,63 +97,103 @@ pub(crate) mod test_server {
         pub(crate) headers: HashMap<String, String>,
     }
 
-    /// Serves one request, answering 200 with `response_body` as JSON.
+    /// What a [`serve`] run saw.
+    pub(crate) struct Served {
+        /// TCP connections the client opened.
+        pub(crate) connections: usize,
+        /// Requests received, in order.
+        pub(crate) requests: Vec<CapturedRequest>,
+    }
+
+    /// Serves `count` requests, answering each with 200 and `response_body` as JSON.
     ///
-    /// Returns the server's base URL and a handle that yields the request.
-    pub(crate) async fn capture_one(
+    /// Connections are kept alive, so a client that reuses its connection sends
+    /// every request over one. Returns the base URL and a handle that yields
+    /// what was served once `count` requests have arrived.
+    pub(crate) async fn serve(
         response_body: &'static str,
-    ) -> (String, JoinHandle<CapturedRequest>) {
+        count: usize,
+    ) -> (String, JoinHandle<Served>) {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base_url = format!("http://{}", listener.local_addr().unwrap());
 
         let handle = tokio::spawn(async move {
-            let (mut socket, _) = listener.accept().await.unwrap();
-
-            let mut buf = Vec::new();
-            let mut chunk = [0u8; 4096];
-            let head_end = loop {
-                let n = socket.read(&mut chunk).await.unwrap();
-                assert!(n > 0, "connection closed before headers ended");
-                buf.extend_from_slice(&chunk[..n]);
-                if let Some(i) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
-                    break i;
-                }
+            let mut served = Served {
+                connections: 0,
+                requests: Vec::new(),
             };
-
-            let head = String::from_utf8(buf[..head_end].to_vec()).unwrap();
-            let mut lines = head.split("\r\n");
-            let request_line = lines.next().unwrap().to_owned();
-            let headers: HashMap<String, String> = lines
-                .filter_map(|line| line.split_once(':'))
-                .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_owned()))
-                .collect();
-
-            // Drain the body so the client sees a complete exchange.
-            let body_len: usize = headers
-                .get("content-length")
-                .map_or(0, |v| v.parse().unwrap());
-            let mut body_read = buf.len() - (head_end + 4);
-            while body_read < body_len {
-                let n = socket.read(&mut chunk).await.unwrap();
-                assert!(n > 0, "connection closed before body ended");
-                body_read += n;
+            while served.requests.len() < count {
+                let (mut socket, _) = listener.accept().await.unwrap();
+                served.connections += 1;
+                let mut buf = Vec::new();
+                while served.requests.len() < count {
+                    let Some(request) = read_request(&mut socket, &mut buf).await else {
+                        break; // client closed this connection
+                    };
+                    served.requests.push(request);
+                    let response = format!(
+                        "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\
+                         Content-Length: {}\r\n\r\n{response_body}",
+                        response_body.len()
+                    );
+                    socket.write_all(response.as_bytes()).await.unwrap();
+                }
             }
-
-            let response = format!(
-                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\
-                 Content-Length: {}\r\nConnection: close\r\n\r\n{response_body}",
-                response_body.len()
-            );
-            socket.write_all(response.as_bytes()).await.unwrap();
-            socket.shutdown().await.unwrap();
-
-            CapturedRequest {
-                request_line,
-                headers,
-            }
+            served
         });
 
         (base_url, handle)
+    }
+
+    /// Serves one request and yields it. See [`serve`].
+    pub(crate) async fn capture_one(
+        response_body: &'static str,
+    ) -> (String, JoinHandle<CapturedRequest>) {
+        let (url, server) = serve(response_body, 1).await;
+        let handle = tokio::spawn(async move { server.await.unwrap().requests.remove(0) });
+        (url, handle)
+    }
+
+    /// Reads one request from `socket`, keeping any bytes past it in `buf`.
+    /// Returns `None` if the client closes the connection before a request starts.
+    async fn read_request(socket: &mut TcpStream, buf: &mut Vec<u8>) -> Option<CapturedRequest> {
+        let mut chunk = [0u8; 4096];
+        let head_end = loop {
+            if let Some(i) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                break i;
+            }
+            let n = socket.read(&mut chunk).await.unwrap();
+            if n == 0 {
+                assert!(buf.is_empty(), "connection closed mid-request");
+                return None;
+            }
+            buf.extend_from_slice(&chunk[..n]);
+        };
+
+        let head = String::from_utf8(buf[..head_end].to_vec()).unwrap();
+        let mut lines = head.split("\r\n");
+        let request_line = lines.next().unwrap().to_owned();
+        let headers: HashMap<String, String> = lines
+            .filter_map(|line| line.split_once(':'))
+            .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_owned()))
+            .collect();
+
+        // Drain the body so the next request starts at the front of `buf`.
+        let body_len: usize = headers
+            .get("content-length")
+            .map_or(0, |v| v.parse().unwrap());
+        let request_len = head_end + 4 + body_len;
+        while buf.len() < request_len {
+            let n = socket.read(&mut chunk).await.unwrap();
+            assert!(n > 0, "connection closed before body ended");
+            buf.extend_from_slice(&chunk[..n]);
+        }
+        buf.drain(..request_len);
+
+        Some(CapturedRequest {
+            request_line,
+            headers,
+        })
     }
 }
 
