@@ -47,10 +47,6 @@ changes since the preceding stable tag.
 - Requests to the Integrity Service, the notary and the auth service signer send a
   `User-Agent` of `eqty-sdk-python`.
   ([#134](https://github.com/eqtylab/integrity-py/pull/134))
-- Requests to the Integrity Service, the notary's key check and the auth service
-  signer time out: 10 s to connect, and 300 s per request by default, which
-  `EQTY_HTTP_TIMEOUT_SECS` overrides. Before, a stalled server hung registration
-  forever. ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 
 ## [2.6.0] - 2026-12-01
 

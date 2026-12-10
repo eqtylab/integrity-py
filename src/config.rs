@@ -502,13 +502,7 @@ static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
 
 /// Notary's current signing DID via /get_dids.
 async fn notary_container_did(url: &str) -> Result<String> {
-    // NOTARY_HTTP is built once, so read the timeout per request to honour a later
-    // change to EQTY_HTTP_TIMEOUT_SECS.
-    let res = NOTARY_HTTP
-        .get(format!("{url}/get_dids"))
-        .timeout(crate::http::request_timeout())
-        .send()
-        .await?;
+    let res = NOTARY_HTTP.get(format!("{url}/get_dids")).send().await?;
     if res.status().is_redirection() {
         bail!("notary {url} redirects /get_dids; configure the notary's final URL");
     }
@@ -607,4 +601,25 @@ pub async fn create_vc_for_statement(
         .await?;
 
     Ok(CID::new(vc_id))
+}
+
+#[cfg(test)]
+mod notary_http_tests {
+    use super::notary_container_did;
+    use crate::http::{test_server::capture_one, USER_AGENT};
+
+    #[tokio::test]
+    async fn notary_key_check_sends_user_agent() {
+        let (url, server) = capture_one(r#"{"registeredBy":"did:key:z6Mkexample"}"#).await;
+
+        let did = notary_container_did(&url).await.unwrap();
+        assert_eq!(did, "did:key:z6Mkexample");
+
+        let req = server.await.unwrap();
+        assert!(req.request_line.starts_with("GET /get_dids "));
+        assert_eq!(
+            req.headers.get("user-agent").map(String::as_str),
+            Some(USER_AGENT)
+        );
+    }
 }
