@@ -502,7 +502,13 @@ static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
 
 /// Notary's current signing DID via /get_dids.
 async fn notary_container_did(url: &str) -> Result<String> {
-    let res = NOTARY_HTTP.get(format!("{url}/get_dids")).send().await?;
+    // NOTARY_HTTP is built once, so read the timeout per request to honour a later
+    // change to EQTY_HTTP_TIMEOUT_SECS.
+    let res = NOTARY_HTTP
+        .get(format!("{url}/get_dids"))
+        .timeout(crate::http::request_timeout())
+        .send()
+        .await?;
     if res.status().is_redirection() {
         bail!("notary {url} redirects /get_dids; configure the notary's final URL");
     }

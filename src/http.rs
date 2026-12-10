@@ -33,7 +33,8 @@ pub(crate) fn client() -> reqwest::Client {
     client_builder().build().expect("SDK HTTP client")
 }
 
-fn request_timeout() -> Duration {
+/// Per-request timeout: `EQTY_HTTP_TIMEOUT_SECS` seconds, or 300 by default.
+pub(crate) fn request_timeout() -> Duration {
     let secs = std::env::var("EQTY_HTTP_TIMEOUT_SECS")
         .ok()
         .and_then(|v| v.trim().parse::<u64>().ok())
