@@ -604,9 +604,71 @@ pub async fn create_vc_for_statement(
 }
 
 #[cfg(test)]
-mod notary_http_tests {
-    use super::notary_container_did;
+mod http_tests {
+    use integrity::signer::{
+        load_signer, save_signer, AuthServiceSigner, Ed25519Signer, SignerType,
+    };
+    use pyo3::Python;
+    use pyo3_async_runtimes::tokio::get_runtime;
+
+    use super::{lock_test_config, notary_container_did, Config};
     use crate::http::{test_server::capture_one, USER_AGENT};
+
+    /// A signer loaded from disk has no HTTP client (it isn't serialized);
+    /// activating it must give it the SDK client, so signing sends the User-Agent.
+    #[test]
+    fn activated_auth_service_signer_signs_with_user_agent() {
+        let _config_guard = lock_test_config();
+        let dir = tempfile::tempdir().unwrap();
+        Python::initialize();
+
+        let req = Python::attach(|py| {
+            py.detach(|| {
+                get_runtime().block_on(async {
+                    Config::reset_internal().await.unwrap();
+                    Config::init(dir.path().join("app"), None).await.unwrap();
+
+                    let sig_hex = "00".repeat(64);
+                    let body: &'static str =
+                        Box::leak(format!(r#"{{"signature":"{sig_hex}"}}"#).into_boxed_str());
+                    let (url, server) = capture_one(body).await;
+
+                    let did_doc = SignerType::ED25519(Ed25519Signer::create().unwrap())
+                        .get_did_doc()
+                        .clone();
+                    let signer = SignerType::AuthService(AuthServiceSigner {
+                        api_key: "test-key".to_owned(),
+                        url,
+                        did_doc,
+                        client: None,
+                        headers: Default::default(),
+                    });
+                    save_signer(&signer, dir.path().to_path_buf(), "auth").unwrap();
+                    let loaded = load_signer(dir.path().join("auth")).unwrap();
+                    let SignerType::AuthService(ref s) = loaded else {
+                        panic!("expected an auth service signer");
+                    };
+                    assert!(s.client.is_none(), "client should not survive a reload");
+
+                    Config::set_active_signer_async(loaded, Some("auth".to_owned()))
+                        .await
+                        .unwrap();
+                    let active = super::cfg_async().await.active_signer.unwrap().signer;
+                    active.sign(b"data").await.unwrap();
+
+                    let req = server.await.unwrap();
+                    Config::reset_internal().await.unwrap();
+                    req
+                })
+            })
+        });
+
+        assert!(req.request_line.starts_with("POST /api/v1/protected/sign "));
+        assert_eq!(
+            req.headers.get("user-agent").map(String::as_str),
+            Some(USER_AGENT)
+        );
+    }
 
     #[tokio::test]
     async fn notary_key_check_sends_user_agent() {

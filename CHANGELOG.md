@@ -36,6 +36,9 @@ changes since the preceding stable tag.
   notary URL that redirects (for example HTTP to HTTPS) now fails; configure
   the final URL. A key-rotation refresh reuses the signer's existing
   connection. Via `integrity` v0.0.23's new `NotaryConnection`.
+- An active `auth_service` signer keeps one HTTP client and reuses its connections
+  across signatures, instead of opening a new connection for every signature.
+  ([#134](https://github.com/eqtylab/integrity-py/pull/134))
 
 ### Fixed
 
