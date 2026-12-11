@@ -493,7 +493,7 @@ impl Config {
 
 // No redirects, matching the signer's own connection.
 static NOTARY_HTTP: Lazy<reqwest::Client> = Lazy::new(|| {
-    reqwest::Client::builder()
+    integrity::signer::http::client_builder()
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .expect("notary HTTP client")
