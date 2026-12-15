@@ -42,6 +42,9 @@ changes since the preceding stable tag.
 - `verify_statement` returns `True` for a credential registration whose credential
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- When `Context.register` fails to register a statement (without
+  `EQTY_BATCH_REGISTER`), the error names the statement and gives the service's
+  status and response. Before, its message was only `msg`.
 
 ## [2.6.0] - 2026-12-01
 
