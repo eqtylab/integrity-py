@@ -43,6 +43,20 @@ changes since the preceding stable tag.
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
 
+### Security
+
+- The SDK's HTTP clients (integrity service, notary DID lookup), and the signer
+  and credential status clients from `integrity`, use rustls with the host's
+  root certificates instead of native-tls, through `integrity`'s new
+  `signer::http` helper. rustls-webpki rejects chains through the compromised
+  emSign intermediates
+  ([RUSTSEC-2026-0382](https://rustsec.org/advisories/RUSTSEC-2026-0382)) even
+  on a host that still trusts their root, and private CAs in the host store keep
+  working. rustls accepts only TLS 1.2 and 1.3 and no SHA-1 signatures.
+  ([#115](https://github.com/eqtylab/integrity-py/issues/115))
+- `rustls-webpki` 0.103.13 → 0.103.17 and `webpki-roots` 1.0.6 → 1.0.12 in
+  `Cargo.lock`. ([#115](https://github.com/eqtylab/integrity-py/issues/115))
+
 ## [2.6.0] - 2026-12-01
 
 ### Added

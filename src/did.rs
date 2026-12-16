@@ -98,8 +98,8 @@ fn build_did(
             }
 
             if let Some(blobs) = vcomp_signer.did_blobs {
-                for (_, data) in blobs {
-                    cfg.blob_store.put(data, 0, None).await?;
+                for data in blobs.values() {
+                    cfg.blob_store.put(data.clone(), 0, None).await?;
                 }
             }
 
