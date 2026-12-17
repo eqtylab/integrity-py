@@ -58,10 +58,10 @@ impl Service {
         );
 
         if use_batch_register() {
-            return self
-                .client
+            self.client
                 .create_statement_batch(graph_id, &statements)
-                .await;
+                .await?;
+            return Ok(());
         }
 
         for statement in statements {
@@ -111,7 +111,8 @@ impl Service {
                     multicodec_code,
                 });
             }
-            return self.client.put_blob_batch(&batch).await;
+            self.client.put_blob_batch(&batch).await?;
+            return Ok(());
         }
 
         for (cid, blob) in blob_map {
