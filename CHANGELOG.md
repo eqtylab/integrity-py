@@ -18,6 +18,11 @@ changes since the preceding stable tag.
 
 ### Changed
 
+- `integrity` from `v0.0.23` to `v0.0.25`. `Service` now calls the Integrity
+  Service through integrity's client
+  ([eqtylab/integrity#78](https://github.com/eqtylab/integrity/pull/78)), which
+  gives up on a call after 120 s and doesn't follow redirects.
+  ([#137](https://github.com/eqtylab/integrity-py/pull/137))
 - `integrity` from `v0.0.19` to `v0.0.22`, which includes
   [eqtylab/integrity#70](https://github.com/eqtylab/integrity/pull/70).
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
@@ -42,6 +47,10 @@ changes since the preceding stable tag.
 - `verify_statement` returns `True` for a credential registration whose credential
   has `issuanceDate`. Before, every such registration returned `False`.
   ([#128](https://github.com/eqtylab/integrity-py/pull/128))
+- When `Context.register` fails to register a statement (without
+  `EQTY_BATCH_REGISTER`), the error names the statement and gives the service's
+  status and response. Before, its message was only `msg`.
+  ([#137](https://github.com/eqtylab/integrity-py/pull/137))
 
 ## [2.6.0] - 2026-12-01
 

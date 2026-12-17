@@ -439,16 +439,16 @@ fn persist_vcomp_signer_data(py: Python, vcomp_signer: VCompNotarySigner) -> PyR
     with_cfg!(py, |cfg| {
         if let Some(blobs) = vcomp_signer.did_blobs {
             log::debug!("Saving {} vcomp blobs to store", blobs.len());
-            for (cid, data) in blobs {
-                let codec = get_multicodec(&cid)?;
-                cfg.blob_store.put(data, codec, Some(&cid)).await?;
+            for (cid, data) in blobs.iter() {
+                let codec = get_multicodec(cid)?;
+                cfg.blob_store.put(data.clone(), codec, Some(cid)).await?;
             }
         }
         if let Some(statements) = vcomp_signer.credentials {
             log::debug!("Saving {} vcomp statements to store", statements.len());
-            for (_, statement) in statements {
+            for statement in statements.values() {
                 let id = cfg.default_context.id;
-                let s = serde_json::from_value::<Statement>(statement)?;
+                let s = serde_json::from_value::<Statement>(statement.clone())?;
                 cfg.sql_lite.register_statement(&s, &id).await?;
             }
         }

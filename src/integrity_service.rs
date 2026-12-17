@@ -1,30 +1,16 @@
 use std::collections::HashMap;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Context as _, Result};
 use base64::engine::{general_purpose::STANDARD as BASE64, Engine};
 use integrity::{
     cid::{get_multicodec, multicodec},
     lineage::models::statements::{Statement, StatementTrait},
+    service_client::{BlobBatchEntry, Client, GraphRegistration, GraphStatus},
 };
 use pyo3::prelude::*;
-use serde_json;
 use uuid::Uuid;
 
-use crate::{
-    integrity_service::{
-        blobs::{put_blob, put_blob_batch, put_jcs},
-        graph::create_graph_record,
-        statements::{create_statement, create_statement_batch},
-    },
-    Context,
-};
-
-/// Blob storage operations for the Integrity Service.
-pub mod blobs;
-/// Context creation operations for the Integrity Service.
-pub mod graph;
-/// Statement creation operations for the Integrity Service.
-pub mod statements;
+use crate::Context;
 
 /// Service for connecting to the Integrity Service API.
 #[derive(Debug, Clone)]
@@ -33,14 +19,9 @@ pub struct Service {
     /// Base URL path for the API (e.g., <https://api.example.com>).
     #[pyo3(get)]
     pub base_path: String,
-    /// HTTP client for making requests.
-    pub client: reqwest::Client,
-    /// Optional bearer token for authentication.
-    pub bearer_access_token: Option<String>,
+    /// Client for the Integrity Service API.
+    pub client: Client,
 }
-
-/// Basic authentication credentials as (username, optional password).
-pub type BasicAuth = (String, Option<String>);
 
 #[pymethods]
 impl Service {
@@ -57,9 +38,8 @@ impl Service {
         };
 
         Service {
+            client: Client::new(url.clone(), Some(token)),
             base_path: url,
-            client: reqwest::Client::new(),
-            bearer_access_token: Some(token),
         }
     }
 }
@@ -78,7 +58,9 @@ impl Service {
         );
 
         if use_batch_register() {
-            create_statement_batch(self, graph_id, statements).await?;
+            self.client
+                .create_statement_batch(graph_id, &statements)
+                .await?;
             return Ok(());
         }
 
@@ -86,16 +68,13 @@ impl Service {
             let statement_id = statement.get_id();
             log::debug!("Registering statement: {statement_id:?}");
 
-            match create_statement(self, graph_id, statement).await {
-                Ok(result) => {
-                    log::info!("Registered {statement_id:?} JCS CID {:?}", result.jcs_cid);
-                }
-                Err(e) => {
-                    let msg = format!("Error registering {statement_id:?}: {e:?}");
-                    log::error!("{msg}");
-                    return Err(anyhow!("msg"));
-                }
-            };
+            let result = self
+                .client
+                .create_statement(graph_id, &statement)
+                .await
+                .with_context(|| format!("Error registering {statement_id:?}"))
+                .inspect_err(|e| log::error!("{e:#}"))?;
+            log::info!("Registered {statement_id:?} JCS CID {:?}", result.jcs_cid);
         }
         Ok(())
     }
@@ -105,7 +84,17 @@ impl Service {
         log::info!("Registering graph tree");
         for graph in graphs {
             log::debug!("Registering graph {}", graph.id);
-            create_graph_record(self, graph).await?;
+            let registration = GraphRegistration {
+                graph_id: graph.id,
+                name: graph.name,
+                parent_id: graph.parent,
+            };
+            match self.client.create_graph(&registration).await? {
+                GraphStatus::Created => log::info!("Graph {} created successfully", graph.id),
+                GraphStatus::AlreadyRegistered => {
+                    log::warn!("Graph {} is already registered", graph.id)
+                }
+            }
         }
         Ok(())
     }
@@ -115,10 +104,14 @@ impl Service {
         if use_batch_register() {
             let mut batch = Vec::with_capacity(blob_map.len());
             for (cid, blob) in blob_map {
-                let multicodec = get_multicodec(&cid)?;
-                batch.push((cid, blob, multicodec));
+                let multicodec_code = get_multicodec(&cid)?;
+                batch.push(BlobBatchEntry {
+                    blob,
+                    cid,
+                    multicodec_code,
+                });
             }
-            put_blob_batch(self, batch).await?;
+            self.client.put_blob_batch(&batch).await?;
             return Ok(());
         }
 
@@ -131,26 +124,12 @@ impl Service {
                 let blob = String::from_utf8(decoded_blob.clone())?;
                 log::debug!("Registering jsc blob: {blob}. CID {cid}");
                 let json = serde_json::from_slice(&decoded_blob)?;
-                put_jcs(self, json).await?;
+                self.client.put_jcs(&json).await?;
             } else {
-                put_blob(self, decoded_blob, multicodec).await?;
+                self.client.put_blob(decoded_blob, multicodec).await?;
             }
         }
         Ok(())
-    }
-}
-
-/// Creates a new service
-///
-/// # Returns
-/// A new `Service` with default settings (localhost base path, no auth)
-impl Default for Service {
-    fn default() -> Self {
-        Service {
-            base_path: "http://localhost:3050".to_owned(),
-            client: reqwest::Client::new(),
-            bearer_access_token: None,
-        }
     }
 }
 
